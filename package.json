@@ -1,0 +1,20 @@
+{
+  "name": "hsk1-practice",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "HSK 1 Practice mobile web app for Let's Learn Chinese (@kuai4zi)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "puppeteer-core": "^26.3.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
