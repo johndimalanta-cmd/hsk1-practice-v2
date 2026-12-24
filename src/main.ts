@@ -21,6 +21,7 @@ import {
   wordChars, strokeDataUrl, strokeLookup, parseWriteParams, writeHref, buildWritingDeck, wrapIndex,
   loadWritePrefs, saveWritePrefs, animationSpeed, type WritePrefs,
 } from './phase3';
+import { shareApp, shareFeedback } from './share';
 import { VIDEOS, CHANNEL_URL, SERIES_PLAYLIST_URL, watchUrl, thumbUrl } from './videos';
 
 const storage: StorageLike | null = (() => { try { const s = window.localStorage; s.getItem('x'); return s; } catch { return null; } })();
@@ -160,6 +161,7 @@ const icons: Record<string, string> = {
   phone: '<svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 6.5v6M9 9.5h6"/><path d="M10.8 18.6h2.4"/></svg>',
   copy: '<svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>',
   external: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14.5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V8a1.5 1.5 0 0 1 1.5-1.5H10"/></svg>',
+  share: '<svg viewBox="0 0 24 24"><path d="M12 15V3.5"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5A1.5 1.5 0 0 0 17.5 11H16"/></svg>',
   yt: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>',
 };
 const icon = (n: string, cls = '') => `<span class="ico ${cls}" aria-hidden="true">${icons[n]}</span>`;
@@ -323,8 +325,12 @@ function renderHome() {
         <p><strong>Why HSK 3.0?</strong> The updated HSK 3.0 standard expands Level 1 from the older 150-word list to 300 everyday words—and this app covers all 6 core levels (${ALL_HSK_TOTAL_WORDS.toLocaleString()} verified words across HSK 1–6) so you can grow step by step.</p>
       </div>
     </details>
-    ${homeScreenGuideCard()}
+    <div class="home-install-share">
+      ${homeScreenGuideCard()}
+      ${shareAppCard()}
+    </div>
     ${youtubeQrCard()}`, 'home');
+  bindShareButtons();
   document.getElementById('greet-word')?.addEventListener('click', playGreeting);
   document.getElementById('greet-audio')?.addEventListener('click', playGreeting);
   bindLevelSwitcher(renderHome, 'home');
@@ -342,6 +348,39 @@ function homeScreenGuideCard(): string {
       <span class="install-card-text"><strong>Add App to Home Screen</strong><span>Step-by-step picture guide</span></span>
       <span class="chev" aria-hidden="true">›</span>
     </a>`;
+}
+
+// ---------- Share App (one tap) ----------
+function shareAppCard(): string {
+  return `<button type="button" class="install-card share-card card" id="home-share-btn" data-share-app aria-label="Share App with friends">
+      <span class="install-card-ico share-card-ico">${icon('share')}</span>
+      <span class="install-card-text"><strong data-share-label>Share App</strong><span data-share-sub>Send it to friends in one tap</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </button>`;
+}
+
+const shareLabelTimers = new WeakMap<HTMLElement, number>();
+function bindShareButtons() {
+  app.querySelectorAll<HTMLButtonElement>('[data-share-app]').forEach((btn) => btn.addEventListener('click', async () => {
+    if (btn.dataset.busy === '1') return;
+    btn.dataset.busy = '1';
+    const result = await shareApp();
+    btn.dataset.busy = '';
+    const msg = shareFeedback(result);
+    if (!msg || !btn.isConnected) return;
+    const label = btn.querySelector<HTMLElement>('[data-share-label]');
+    if (label) {
+      if (!label.dataset.orig) label.dataset.orig = label.textContent || '';
+      label.textContent = msg;
+      btn.classList.add('shared-done');
+      clearTimeout(shareLabelTimers.get(btn));
+      shareLabelTimers.set(btn, window.setTimeout(() => {
+        label.textContent = label.dataset.orig || '';
+        btn.classList.remove('shared-done');
+      }, 2500));
+    }
+    toast(msg);
+  }));
 }
 
 function renderInstallGuide() {
@@ -362,7 +401,8 @@ function renderInstallGuide() {
         <p class="install-link-line"><strong>App Link: </strong><a class="install-app-link" href="${APP_URL}" target="_blank" rel="noopener">${APP_URL}</a></p>
         <p class="install-tip"><em>Tip: Listen to the welcome message by tapping the red speaker button next to the Chinese title once loaded.</em></p>
         <div class="install-actions">
-          <button type="button" class="btn btn-primary" id="copy-app-link">${icon('copy')} Copy App Link</button>
+          <button type="button" class="btn btn-primary install-share-btn" id="install-share-btn" data-share-app>${icon('share')} <span data-share-label>Share App with Friends</span></button>
+          <button type="button" class="btn btn-outline" id="copy-app-link">${icon('copy')} Copy App Link</button>
           <a class="btn btn-outline" id="open-standalone" href="./install.html" target="_blank" rel="noopener">${icon('external')} Open Standalone Guide</a>
         </div>
       </div>
@@ -382,6 +422,7 @@ function renderInstallGuide() {
     }
     toast(done ? 'App link copied!' : 'Copy didn’t work — long-press the App Link above to copy it.');
   });
+  bindShareButtons();
 }
 
 function youtubeQrCard(): string {
@@ -872,9 +913,13 @@ function renderProgress() {
       </div>
       ${backupNotice ? `<p class="backup-msg ${backupNotice.ok ? 'ok' : 'bad'}" role="status">${esc(backupNotice.text)}</p>` : ''}
     </div>
-    <p class="progress-install-link"><a href="#/install" id="progress-install-link">${icon('phone')} How to add this app to your Home Screen</a></p>
+    <div class="progress-install-link progress-share-links">
+      <button type="button" class="progress-share-btn" id="progress-share-btn" data-share-app>${icon('share')} <span data-share-label>Share App</span></button>
+      <a href="#/install" id="progress-install-link">${icon('phone')} How to add this app to your Home Screen</a>
+    </div>
     <button class="link-btn danger-link" id="reset-btn">Reset progress</button>`, 'progress');
   bindSpeak();
+  bindShareButtons();
   app.querySelectorAll<HTMLButtonElement>('[data-prog-level]').forEach((b) => b.addEventListener('click', () => {
     const lvl = Number(b.dataset.progLevel) as HskLevel;
     if (lvl >= 1 && lvl <= 6) {

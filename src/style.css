@@ -624,3 +624,23 @@ h1, h2, p { margin: 0; }
   .install-title { font-size: 28px; }
   .install-text { padding: 26px 28px; }
 }
+
+/* ---------- Share App ---------- */
+.home-install-share { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+.home-install-share .install-card { margin-top: 0; }
+.share-card { width: 100%; text-align: left; border: 0; font: inherit; cursor: pointer; }
+.share-card-ico { background: var(--blue-soft); color: var(--blue); }
+.share-card.shared-done .share-card-text strong, .progress-share-btn.shared-done { color: var(--green-ink); }
+.install-share-btn .ico { width: 19px; height: 19px; }
+.install-actions .btn { white-space: nowrap; }
+@media (min-width: 640px) { .install-actions .btn { font-size: 15px; padding-left: 12px; padding-right: 12px; } }
+.install-share-btn.shared-done { background: var(--green); box-shadow: none; }
+.progress-share-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px; }
+.progress-share-links > * { white-space: nowrap; }
+@media (max-width: 420px) { .progress-share-links { gap: 6px 12px; } .progress-share-links > *, .progress-share-links a { font-size: 13.5px; } }
+.progress-share-btn { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14.5px; font-weight: 600; padding: 6px 2px; }
+.progress-share-btn .ico { width: 17px; height: 17px; }
+@media (min-width: 640px) {
+  .home-install-share { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .install-actions .install-share-btn { flex: 1.25 1 0; }
+}
