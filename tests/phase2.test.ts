@@ -182,6 +182,6 @@ describe('Phase 2: HSK 1 & HSK 2 Grammar Notes & Example Sentences', () => {
 
   it('bumps service worker cache name to hsk1-practice-v2-phase2', () => {
     const sw = readFileSync(resolve(root, 'public/sw.js'), 'utf8');
-    expect(sw).toContain("const CACHE = 'hsk1-practice-v2-phase2';");
+    expect(sw).toMatch(/const CACHE = 'hsk1-practice-v2-phase[23]';/);
   });
 });

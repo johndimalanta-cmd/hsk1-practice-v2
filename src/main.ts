@@ -15,7 +15,12 @@ import {
   loadLevelGuides, getCachedLevelGuides, findExampleForWord,
   previewIntervals, reviewSrsWord, dueCount, buildSrsDeck,
   type HskLevel, type LessonGuide, type ExampleSentence, type SrsRating,
+  levelOfWordId,
 } from './phase2';
+import {
+  wordChars, strokeDataUrl, strokeLookup, parseWriteParams, writeHref, buildWritingDeck, wrapIndex,
+  loadWritePrefs, saveWritePrefs, animationSpeed, type WritePrefs,
+} from './phase3';
 import { VIDEOS, CHANNEL_URL, SERIES_PLAYLIST_URL, watchUrl, thumbUrl } from './videos';
 
 const storage: StorageLike | null = (() => { try { const s = window.localStorage; s.getItem('x'); return s; } catch { return null; } })();
@@ -151,6 +156,7 @@ const icons: Record<string, string> = {
   flip: '<svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>',
   clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  pen: '<svg viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m13.5 6.5 3 3"/><path d="M14 20h6"/></svg>',
   yt: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>',
 };
 const icon = (n: string, cls = '') => `<span class="ico ${cls}" aria-hidden="true">${icons[n]}</span>`;
@@ -304,6 +310,7 @@ function renderHome() {
       ${practiceCard('#/mock', 'trophy', 'amber', 'Mock Test', '模拟考试', `40 questions · ${meta.title}`)}
       ${practiceCard('#/progress', 'chart', 'red', 'Progress', '我的进步', `${state.mistakes.length} to review`)}
       ${practiceCard('#/lessons', 'book', 'blue', 'Lessons', '课程', `${meta.lessonCount} lessons · search`)}
+      ${practiceCard('#/write', 'pen', 'green', 'Writing', '写汉字', 'Stroke order · trace')}
     </div>
     ${displayPrefsBar()}
     <details class="hsk-info" id="hsk-info">
@@ -346,6 +353,7 @@ function renderPracticeHub() {
       ${practiceCard('#/reading', 'book', 'green', 'Reading', '阅读', '15 questions')}
       ${practiceCard('#/mock', 'trophy', 'amber', 'Mock Test', '模拟考试', `40 questions · ${meta.title}`)}
       ${practiceCard('#/lessons', 'book', 'blue', 'Lessons', '课程', `${meta.lessonCount} lessons · search`)}
+      ${practiceCard('#/write', 'pen', 'green', 'Writing', '写汉字', 'Stroke order · trace')}
     </div>
     <p class="muted small scope-note">Flashcards, Listening, and Reading use <strong>All ${meta.wordCount} ${meta.title} words</strong> here. To practice one lesson, open <a href="#/lessons">Lessons</a>.</p>
     ${displayPrefsBar()}
@@ -412,6 +420,7 @@ function renderFlash() {
         <div class="english-lg">${esc(shortMeaning(w.english))}</div>
         ${shortMeaning(w.english) !== w.english ? `<p class="muted small">${esc(w.english)}</p>` : ''}
         ${ex ? exampleBlockHtml(ex, true) : ''}
+        ${writeCardLink(w)}
       ` : '<p class="flip-hint">Tap anywhere on the card to reveal</p>'}
     </div>
     ${speedButtons(String(w.id))}
@@ -421,7 +430,7 @@ function renderFlash() {
   bindSpeak();
   bindDisplayPrefs(renderFlash);
   const flip = () => { flash!.flipped = !flash!.flipped; renderFlash(); };
-  document.getElementById('fcard')?.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('button')) flip(); });
+  document.getElementById('fcard')?.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('button, a')) flip(); });
   document.getElementById('fcard')?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
   document.getElementById('btn-flip')?.addEventListener('click', flip);
   const answer = (known: boolean) => {
@@ -496,6 +505,7 @@ function renderSrs() {
         <div class="english-lg">${esc(shortMeaning(w.english))}</div>
         ${shortMeaning(w.english) !== w.english ? `<p class="muted small">${esc(w.english)}</p>` : ''}
         ${ex ? exampleBlockHtml(ex, true) : ''}
+        ${writeCardLink(w)}
       ` : '<p class="flip-hint">Tap to reveal meaning & rate recall</p>'}
     </div>
     ${speedButtons(String(w.id))}
@@ -509,7 +519,7 @@ function renderSrs() {
   bindSpeak();
   bindDisplayPrefs(renderSrs);
   const flip = () => { s.flipped = !s.flipped; renderSrs(); };
-  document.getElementById('srs-card')?.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('button')) flip(); });
+  document.getElementById('srs-card')?.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('button, a')) flip(); });
   document.getElementById('srs-card')?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
   document.getElementById('srs-flip')?.addEventListener('click', flip);
   app.querySelectorAll<HTMLButtonElement>('[data-srs]').forEach((b) => b.addEventListener('click', () => {
@@ -746,9 +756,9 @@ function renderVideos() {
     <a class="playlist card" href="${SERIES_PLAYLIST_URL}" target="_blank" rel="noopener"><span class="pcard-ico red">${icon('play')}</span><div><strong>HSK 3.0 Level 1 Series</strong><span class="muted small">Full playlist on YouTube</span></div><span class="chev">›</span></a>
     ${groups.map((g) => `
       <div class="group-head"><h2>${esc(g.name)} <span class="zh">${esc(g.zh)}</span></h2><a href="${SERIES_PLAYLIST_URL}" target="_blank" rel="noopener">See all</a></div>
-      ${g.items.map((v) => `<a class="video card" href="${watchUrl(v)}" target="_blank" rel="noopener">
+      <div class="video-list">${g.items.map((v) => `<a class="video card" href="${watchUrl(v)}" target="_blank" rel="noopener">
         <span class="thumb"><img src="${thumbUrl(v.id)}" alt="" loading="lazy" onerror="this.style.display='none'"><span class="thumb-play">${icon('playSolid')}</span><span class="dur">${esc(v.duration)}</span></span>
-        <span class="video-text"><strong>${esc(v.title)}</strong><span class="muted small">${esc(v.subtitle)}</span></span></a>`).join('')}`).join('')}
+        <span class="video-text"><strong>${esc(v.title)}</strong><span class="muted small">${esc(v.subtitle)}</span></span></a>`).join('')}</div>`).join('')}
     <p class="muted small center">Videos open on YouTube.</p>
     ${youtubeQrCard()}`, 'videos');
 }
@@ -864,6 +874,7 @@ function wordRow(w: Word, showLesson = false): string {
     </div>
     <button class="round-btn small red-soft" data-speak="normal" data-word="${w.id}" aria-label="Play ${esc(hz(w))}">${icon('speaker')}</button>
     <button class="round-btn small" data-speak="slow" data-word="${w.id}" aria-label="Play ${esc(hz(w))} slowly">${icon('speaker')}<span class="slow-tag">0.8×</span></button>
+    <a class="round-btn small write-link" href="${writeHref(w.id)}" aria-label="Practice writing ${esc(hz(w))}" title="Write">${icon('pen')}</a>
   </div>`;
 }
 
@@ -957,18 +968,371 @@ function renderLessonDetail(lesson: number) {
         <a class="btn btn-primary" href="#/flashcards?lesson=${lesson}">${icon('cards')} Flashcards</a>
         <a class="btn btn-outline" href="#/listening?lesson=${lesson}">${icon('headphones')} Listening Quiz</a>
         <a class="btn btn-outline" href="#/reading?lesson=${lesson}">${icon('book')} Reading Quiz</a>
+        <a class="btn btn-outline" href="${writeHref(null, lesson)}">${icon('pen')} Writing Practice</a>
       </div>
     </div>
     ${displayPrefsBar(switchToggle('pinyin-toggle', 'Hide pinyin', settings.hidePinyin))}
     ${guideHtml}
     <div class="group-head"><h2>Words <span class="zh">生词</span></h2><span class="muted small">${words.length} words</span></div>
-    ${words.map((w) => wordRow(w, false)).join('')}
+    <div class="word-grid-2">${words.map((w) => wordRow(w, false)).join('')}</div>
     <div class="lesson-nav">
       ${lesson > 1 ? `<a class="btn btn-outline" href="#/lesson/${lesson - 1}">← Lesson ${lesson - 1}</a>` : '<span></span>'}
       ${lesson < meta.lessonCount ? `<a class="btn btn-outline" href="#/lesson/${lesson + 1}">Lesson ${lesson + 1} →</a>` : '<span></span>'}
     </div>`);
   bindSpeak();
   bindDisplayPrefs(() => renderLessonDetail(lesson));
+}
+
+// ---------- Writing Practice (Phase 3: stroke order + tracing) ----------
+let writePrefs: WritePrefs = loadWritePrefs(storage);
+interface WriteSession {
+  deck: Word[];
+  index: number;
+  charIndex: number;
+  lesson: number | null;
+  level: HskLevel;
+  key: string;
+  doneChars: number;
+}
+let writeSession: WriteSession | null = null;
+type HWModule = typeof import('hanzi-writer');
+let hwModule: Promise<HWModule['default']> | null = null;
+function loadHanziWriter(): Promise<HWModule['default']> {
+  if (!hwModule) hwModule = import('hanzi-writer').then((m) => m.default).catch((e) => { hwModule = null; throw e; });
+  return hwModule;
+}
+interface WriterLike {
+  animateCharacter(o?: { onComplete?: (r: { canceled: boolean }) => void }): Promise<unknown>;
+  quiz(o?: Record<string, unknown>): Promise<unknown>;
+  cancelQuiz(): void;
+  showOutline(): Promise<unknown>;
+  hideOutline(): Promise<unknown>;
+  showCharacter(): Promise<unknown>;
+  hideCharacter(): Promise<unknown>;
+}
+let activeWriter: WriterLike | null = null;
+let writerToken = 0;
+let autoAdvanceTimer = 0;
+const strokeCache = new Map<string, Promise<unknown>>();
+
+function writeCardLink(w: Word): string {
+  return `<a class="card-write" href="${writeHref(w.id)}" aria-label="Practice writing ${esc(hz(w))}">${icon('pen')} Write ✍️</a>`;
+}
+
+function fetchStrokeData(ch: string): Promise<unknown> {
+  const url = strokeDataUrl(ch);
+  let p = strokeCache.get(url);
+  if (!p) {
+    p = fetch(url).then(async (res) => {
+      if (!res.ok) throw new Error('stroke data ' + res.status);
+      const data = await res.json();
+      if (!data || !Array.isArray(data.strokes) || !data.strokes.length) throw new Error('bad stroke data');
+      return data;
+    }).catch((e) => { strokeCache.delete(url); throw e; });
+    strokeCache.set(url, p);
+  }
+  return p;
+}
+
+function startWrite() {
+  const params = parseWriteParams(location.hash, activeMeta().lessonCount);
+  const pool = activeWords();
+  const deck = buildWritingDeck(pool, { wordId: params.wordId, lesson: params.lesson });
+  const first = deck[0];
+  const chars = first ? wordChars(first, settings.script) : [];
+  const lesson = params.lesson;
+  writeSession = {
+    deck,
+    index: 0,
+    charIndex: params.charIndex !== null ? Math.min(params.charIndex, Math.max(0, chars.length - 1)) : 0,
+    lesson,
+    level: activeLevel,
+    key: location.hash,
+    doneChars: 0,
+  };
+  renderWrite();
+}
+
+function writeScopeText(s: WriteSession): string {
+  if (s.lesson) return `${activeMeta().title} · Lesson ${s.lesson}`;
+  return `All ${activeMeta().title} words`;
+}
+
+function lessonPickerHtml(s: WriteSession): string {
+  const lessons = listLessons([], activeWords());
+  return `<label class="write-lesson"><span class="muted small">Lesson</span>
+    <select id="write-lesson-select" aria-label="Choose lesson for writing practice">
+      <option value="">All ${activeMeta().title} words</option>
+      ${lessons.map((l) => `<option value="${l.lesson}" ${s.lesson === l.lesson ? 'selected' : ''}>${l.lesson}. ${esc(l.lessonZh)} (${l.total})</option>`).join('')}
+    </select></label>`;
+}
+
+function charPillsHtml(chars: string[], active: number): string {
+  if (chars.length < 2) return '';
+  return `<div class="char-pills" role="group" aria-label="Choose a character">${chars.map((c, i) =>
+    `<button type="button" class="char-pill ${i === active ? 'on' : ''}" data-char-index="${i}" aria-pressed="${i === active}" lang="${zhLang()}">${esc(c)}</button>`).join('<span class="pill-sep" aria-hidden="true">|</span>')}</div>`;
+}
+
+function renderWrite() {
+  if (!writeSession || writeSession.level !== activeLevel) return startWrite();
+  const s = writeSession;
+  clearTimeout(autoAdvanceTimer);
+  const token = ++writerToken;
+  activeWriter = null;
+  const meta = activeMeta();
+  const back = s.lesson ? `#/lesson/${s.lesson}` : '#/practice';
+  if (!s.deck.length) {
+    render(`${topbar('Writing Practice', '', back)}<div class="card center empty"><h2>No characters here yet</h2><a class="btn btn-primary" href="#/practice">Back to Practice</a></div>`);
+    return;
+  }
+  s.index = wrapIndex(s.index, s.deck.length);
+  const w = s.deck[s.index];
+  const chars = wordChars(w, settings.script);
+  s.charIndex = Math.min(s.charIndex, Math.max(0, chars.length - 1));
+  const ch = chars[s.charIndex] ?? '';
+  const lookup = strokeLookup(ch);
+  const trace = writePrefs.mode === 'trace';
+  const total = chars.length;
+
+  render(`
+    ${topbar(`Writing · ${meta.title}`, `<span class="count">${s.index + 1}/${s.deck.length}</span>`, back)}
+    ${levelSwitcher()}
+    <div class="write-layout" id="write-layout">
+      <section class="write-stage">
+        <div class="write-grid" id="write-grid" aria-label="Character writing grid for ${esc(ch)}">
+          <svg class="grid-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="1" y="1" width="98" height="98"/>
+            <line x1="50" y1="0" x2="50" y2="100"/><line x1="0" y1="50" x2="100" y2="50"/>
+            <line x1="0" y1="0" x2="100" y2="100"/><line x1="100" y1="0" x2="0" y2="100"/>
+          </svg>
+          <div class="writer-target" id="writer-target"></div>
+          <div class="write-loading" id="write-loading">Loading strokes…</div>
+          <div class="write-fallback hidden" id="write-fallback">
+            <div class="fallback-char" lang="${zhLang()}">${esc(ch)}</div>
+            <p><strong>Stroke guide unavailable</strong></p>
+            <p class="muted small" id="fallback-reason">This character’s stroke data couldn’t load. You can still copy it by eye, or try again when online.</p>
+            <button type="button" class="btn btn-outline" id="write-retry-load">Try again</button>
+          </div>
+        </div>
+        <div class="write-status" id="write-status" aria-live="polite">${trace ? 'Trace each stroke in order with your finger or mouse.' : 'Tap “Animate stroke order” to watch how it is written.'}</div>
+        <div class="write-celebrate hidden" id="write-celebrate" role="status"></div>
+      </section>
+      <section class="write-side">
+        <div class="card write-word">
+          <div class="write-word-top">
+            <span class="badge">${esc(writeScopeText(s))} · L${w.lesson}</span>
+            <button type="button" class="round-btn small red-soft" id="write-listen" aria-label="Listen to ${esc(hz(w))}">${icon('speaker')}</button>
+          </div>
+          <div class="write-hanzi" lang="${zhLang()}">${esc(hz(w))}</div>
+          ${settings.hidePinyin ? '' : `<div class="write-py">${py(w.pinyin)}</div>`}
+          <div class="write-en">${esc(shortMeaning(w.english))}</div>
+          ${charPillsHtml(chars, s.charIndex)}
+          ${total > 1 ? `<p class="muted small char-pos">Character ${s.charIndex + 1} of ${total}${lookup.substituted ? ` · showing standard form ${esc(lookup.dataChar)}` : ''}</p>` : (lookup.substituted ? `<p class="muted small char-pos">Showing standard form ${esc(lookup.dataChar)}</p>` : '')}
+        </div>
+        <div class="write-modes seg" role="group" aria-label="Writing mode">
+          <button type="button" class="seg-btn ${!trace ? 'on' : ''}" data-write-mode="watch" aria-pressed="${!trace}">👀 Watch</button>
+          <button type="button" class="seg-btn ${trace ? 'on' : ''}" data-write-mode="trace" aria-pressed="${trace}">✍️ Trace</button>
+        </div>
+        <div class="write-controls">
+          ${trace ? '' : `<button type="button" class="btn btn-primary" id="write-animate">${icon('playSolid')} Animate stroke order</button>`}
+          <div class="write-toggles">
+            <div class="seg" role="group" aria-label="Animation speed">
+              <button type="button" class="seg-btn ${writePrefs.speed === 'normal' ? 'on' : ''}" data-anim-speed="normal" aria-pressed="${writePrefs.speed === 'normal'}">Normal</button>
+              <button type="button" class="seg-btn ${writePrefs.speed === 'slow' ? 'on' : ''}" data-anim-speed="slow" aria-pressed="${writePrefs.speed === 'slow'}">Slow</button>
+            </div>
+            ${switchToggle('outline-toggle', trace ? 'Show outline' : 'Show outline', writePrefs.outline)}
+          </div>
+          ${trace ? `<button type="button" class="btn btn-outline" id="write-hint">${icon('playSolid')} Watch strokes</button>` : ''}
+          <button type="button" class="btn btn-outline" id="write-clear">${icon('flip')} ${trace ? 'Clear / Retry' : 'Replay'}</button>
+        </div>
+        <div class="write-nav">
+          <button type="button" class="btn btn-outline" id="write-prev">← Prev</button>
+          <button type="button" class="btn btn-primary" id="write-next">Next →</button>
+        </div>
+        ${displayPrefsBar(switchToggle('pinyin-toggle', 'Hide pinyin', settings.hidePinyin))}
+        ${lessonPickerHtml(s)}
+      </section>
+    </div>`, 'practice');
+
+  bindLevelSwitcher(() => { writeSession = null; startWrite(); }, 'practice');
+  bindDisplayPrefs(renderWrite);
+  bindWriteControls(s, ch, token);
+  void mountWriter(s, ch, token);
+}
+
+function setWriteStatus(msg: string) {
+  const el = document.getElementById('write-status');
+  if (el) el.textContent = msg;
+}
+
+function gotoChar(s: WriteSession, dir: 1 | -1) {
+  const chars = wordChars(s.deck[s.index], settings.script);
+  if (dir === 1) {
+    if (s.charIndex + 1 < chars.length) { s.charIndex++; renderWrite(); return; }
+    s.index = wrapIndex(s.index + 1, s.deck.length);
+    s.charIndex = 0;
+  } else {
+    if (s.charIndex > 0) { s.charIndex--; renderWrite(); return; }
+    s.index = wrapIndex(s.index - 1, s.deck.length);
+    s.charIndex = Math.max(0, wordChars(s.deck[s.index], settings.script).length - 1);
+  }
+  renderWrite();
+}
+
+function gotoWord(s: WriteSession, dir: 1 | -1) {
+  s.index = wrapIndex(s.index + dir, s.deck.length);
+  s.charIndex = 0;
+  renderWrite();
+}
+
+async function mountWriter(s: WriteSession, ch: string, token: number) {
+  const grid = document.getElementById('write-grid');
+  const target = document.getElementById('writer-target');
+  if (!grid || !target || !ch) return;
+  const fail = (reason?: string) => {
+    if (token !== writerToken) return;
+    document.getElementById('write-loading')?.classList.add('hidden');
+    const fb = document.getElementById('write-fallback');
+    fb?.classList.remove('hidden');
+    if (reason) { const r = document.getElementById('fallback-reason'); if (r) r.textContent = reason; }
+    setWriteStatus('Stroke guide unavailable for this character.');
+  };
+  try {
+    const [HanziWriter, data] = await Promise.all([loadHanziWriter(), fetchStrokeData(ch)]);
+    if (token !== writerToken || !document.getElementById('writer-target')) return;
+    const size = Math.max(160, Math.floor(grid.clientWidth));
+    target.innerHTML = '';
+    const trace = writePrefs.mode === 'trace';
+    const strokes = (data as { strokes: string[] }).strokes.length;
+    const writer = HanziWriter.create(target, ch, {
+      width: size,
+      height: size,
+      padding: Math.round(size * 0.06),
+      showOutline: writePrefs.outline,
+      showCharacter: !trace,
+      strokeColor: '#2a211e',
+      outlineColor: '#e3d3bf',
+      drawingColor: '#d93a2b',
+      highlightColor: '#e0a020',
+      strokeAnimationSpeed: animationSpeed(writePrefs.speed),
+      delayBetweenStrokes: writePrefs.speed === 'slow' ? 450 : 200,
+      drawingWidth: 28,
+      charDataLoader: (_c: string, onLoad: (d: never) => void) => { onLoad(data as never); },
+    }) as unknown as WriterLike;
+    activeWriter = writer;
+    document.getElementById('write-loading')?.classList.add('hidden');
+    grid.dataset.strokes = String(strokes);
+    grid.dataset.char = ch;
+    if (trace) {
+      setWriteStatus(`Stroke 1 of ${strokes} · trace each stroke in order.`);
+      void writer.quiz({
+        showHintAfterMisses: 2,
+        highlightOnComplete: true,
+        onCorrectStroke: (d: { strokeNum: number; strokesRemaining: number }) => {
+          if (token !== writerToken) return;
+          if (d.strokesRemaining > 0) setWriteStatus(`Stroke ${d.strokeNum + 2} of ${strokes} · nice!`);
+        },
+        onMistake: (d: { strokeNum: number; mistakesOnStroke: number }) => {
+          if (token !== writerToken) return;
+          setWriteStatus(d.mistakesOnStroke >= 2
+            ? `Stroke ${d.strokeNum + 1} of ${strokes} · here’s a hint — follow the highlighted stroke.`
+            : `Stroke ${d.strokeNum + 1} of ${strokes} · try again.`);
+        },
+        onComplete: (sum: { totalMistakes: number }) => {
+          if (token !== writerToken) return;
+          celebrate(s, ch, sum.totalMistakes);
+        },
+      });
+    } else {
+      setWriteStatus(`${strokes} stroke${strokes === 1 ? '' : 's'} · tap “Animate stroke order” to watch.`);
+    }
+  } catch {
+    fail(typeof navigator !== 'undefined' && navigator.onLine === false
+      ? 'You’re offline and this character’s strokes aren’t saved yet. Try again when online.'
+      : undefined);
+  }
+}
+
+function celebrate(s: WriteSession, ch: string, mistakes: number) {
+  s.doneChars++;
+  const chars = wordChars(s.deck[s.index], settings.script);
+  const moreInWord = s.charIndex + 1 < chars.length;
+  const label = moreInWord ? `Next character: ${chars[s.charIndex + 1]}` : 'Next word →';
+  setWriteStatus(`Done! ${mistakes === 0 ? 'Perfect — no mistakes.' : `${mistakes} mistake${mistakes === 1 ? '' : 's'}.`}`);
+  const box = document.getElementById('write-celebrate');
+  if (box) {
+    box.innerHTML = `<span class="celebrate-emoji" aria-hidden="true">🎉</span><strong>太棒了! You wrote ${esc(ch)}</strong><span class="muted small">${mistakes === 0 ? 'Perfect strokes' : `${mistakes} mistake${mistakes === 1 ? '' : 's'}`} · moving on in <span id="celebrate-count">3</span>s</span><button type="button" class="btn btn-primary" id="celebrate-next">${esc(label)}</button>`;
+    box.classList.remove('hidden');
+    document.getElementById('celebrate-next')?.addEventListener('click', () => { clearTimeout(autoAdvanceTimer); gotoChar(s, 1); });
+  }
+  let left = 3;
+  const tick = () => {
+    left--;
+    const c = document.getElementById('celebrate-count');
+    if (c) c.textContent = String(Math.max(0, left));
+    if (left <= 0) { if (route() === 'write') gotoChar(s, 1); return; }
+    autoAdvanceTimer = window.setTimeout(tick, 1000);
+  };
+  clearTimeout(autoAdvanceTimer);
+  autoAdvanceTimer = window.setTimeout(tick, 1000);
+}
+
+function bindWriteControls(s: WriteSession, ch: string, token: number) {
+  const w = s.deck[s.index];
+  document.getElementById('write-listen')?.addEventListener('click', () => playWord(w));
+  app.querySelectorAll<HTMLButtonElement>('[data-char-index]').forEach((b) => b.addEventListener('click', () => {
+    s.charIndex = Number(b.dataset.charIndex) || 0;
+    renderWrite();
+  }));
+  app.querySelectorAll<HTMLButtonElement>('[data-write-mode]').forEach((b) => b.addEventListener('click', () => {
+    writePrefs.mode = b.dataset.writeMode === 'trace' ? 'trace' : 'watch';
+    saveWritePrefs(storage, writePrefs);
+    renderWrite();
+  }));
+  app.querySelectorAll<HTMLButtonElement>('[data-anim-speed]').forEach((b) => b.addEventListener('click', () => {
+    writePrefs.speed = b.dataset.animSpeed === 'slow' ? 'slow' : 'normal';
+    saveWritePrefs(storage, writePrefs);
+    renderWrite();
+  }));
+  document.getElementById('outline-toggle')?.addEventListener('click', () => {
+    writePrefs.outline = !writePrefs.outline;
+    saveWritePrefs(storage, writePrefs);
+    const btn = document.getElementById('outline-toggle');
+    btn?.classList.toggle('on', writePrefs.outline);
+    btn?.setAttribute('aria-checked', String(writePrefs.outline));
+    if (activeWriter) void (writePrefs.outline ? activeWriter.showOutline() : activeWriter.hideOutline());
+  });
+  const animate = async () => {
+    const wr = activeWriter;
+    if (!wr) return;
+    setWriteStatus('Watch the stroke order…');
+    await wr.showCharacter().catch(() => {});
+    await wr.animateCharacter({ onComplete: (r) => { if (!r.canceled && token === writerToken && writePrefs.mode === 'watch') setWriteStatus('Done! Try tracing it yourself with ✍️ Trace.'); } }).catch(() => {});
+  };
+  document.getElementById('write-animate')?.addEventListener('click', () => { void animate(); });
+  document.getElementById('write-hint')?.addEventListener('click', async () => {
+    const wr = activeWriter;
+    if (!wr) return;
+    clearTimeout(autoAdvanceTimer);
+    wr.cancelQuiz();
+    setWriteStatus('Watch the stroke order…');
+    await wr.showCharacter().catch(() => {});
+    await wr.animateCharacter().catch(() => {});
+    if (token === writerToken) renderWrite();
+  });
+  document.getElementById('write-clear')?.addEventListener('click', () => {
+    if (writePrefs.mode === 'trace') renderWrite();
+    else void animate();
+  });
+  document.getElementById('write-retry-load')?.addEventListener('click', () => renderWrite());
+  document.getElementById('write-prev')?.addEventListener('click', () => gotoWord(s, -1));
+  document.getElementById('write-next')?.addEventListener('click', () => gotoWord(s, 1));
+  document.getElementById('write-lesson-select')?.addEventListener('change', (e) => {
+    const v = (e.target as HTMLSelectElement).value;
+    location.hash = v ? `#/write?lesson=${v}` : '#/write';
+    if (!v) { writeSession = null; startWrite(); }
+  });
+  void ch;
 }
 
 // ---------- Router ----------
@@ -982,13 +1346,25 @@ function router() {
   const r = route();
   stopSpeaking();
   if (r !== 'mock') stopMockTimer();
+  if (r === 'write') {
+    const wid = parseWriteParams(location.hash).wordId;
+    const lvl = wid ? levelOfWordId(wid) : null;
+    if (lvl && lvl !== activeLevel) { activeLevel = lvl; saveActiveLevel(storage, activeLevel); }
+  } else if (writeSession) {
+    clearTimeout(autoAdvanceTimer);
+    writerToken++;
+    activeWriter = null;
+  }
   const lessonRoute = lessonFromRoute();
-  const key = r + '|' + activeLevel + '|' + (lessonFromHash() ?? '');
+  const key = r + '|' + activeLevel + '|' + (lessonFromHash() ?? '') + (r === 'write' ? '|' + location.hash : '');
   const run = () => {
     switch (r) {
       case 'home': renderHome(); break;
       case 'practice': renderPracticeHub(); break;
       case 'lessons': renderLessons(); break;
+      case 'write':
+        if (lastRoute !== key || !writeSession || writeSession.level !== activeLevel) startWrite(); else renderWrite();
+        break;
       case 'srs':
         if (lastRoute !== key || !srsSession || srsSession.level !== activeLevel) startSrs(); else renderSrs();
         break;
