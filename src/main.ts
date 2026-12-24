@@ -157,6 +157,9 @@ const icons: Record<string, string> = {
   clock: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   check: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   pen: '<svg viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17z"/><path d="m13.5 6.5 3 3"/><path d="M14 20h6"/></svg>',
+  phone: '<svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M12 6.5v6M9 9.5h6"/><path d="M10.8 18.6h2.4"/></svg>',
+  copy: '<svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg>',
+  external: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14.5V19a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 19V8a1.5 1.5 0 0 1 1.5-1.5H10"/></svg>',
   yt: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>',
 };
 const icon = (n: string, cls = '') => `<span class="ico ${cls}" aria-hidden="true">${icons[n]}</span>`;
@@ -320,11 +323,65 @@ function renderHome() {
         <p><strong>Why HSK 3.0?</strong> The updated HSK 3.0 standard expands Level 1 from the older 150-word list to 300 everyday words—and this app covers all 6 core levels (${ALL_HSK_TOTAL_WORDS.toLocaleString()} verified words across HSK 1–6) so you can grow step by step.</p>
       </div>
     </details>
+    ${homeScreenGuideCard()}
     ${youtubeQrCard()}`, 'home');
   document.getElementById('greet-word')?.addEventListener('click', playGreeting);
   document.getElementById('greet-audio')?.addEventListener('click', playGreeting);
   bindLevelSwitcher(renderHome, 'home');
   bindDisplayPrefs(renderHome);
+}
+
+// ---------- Add to Home Screen guide (John's doc) ----------
+const APP_URL = 'https://johndimalanta-cmd.github.io/hsk1-practice-v2/';
+const INSTALL_GUIDE_IMAGE = './images/add-to-home-screen.jpg';
+const INSTALL_GUIDE_ALT = "A clean, modern visual infographic guide titled 'How to Add Let's Learn Chinese Web App to Your iPhone Home Screen'. Set in a Nano Banana visual style with bright yellow, sleek card layouts, rounded UI panels, and clear step-by-step illustrations for iOS Safari users. Step 1: Open Safari app. Step 2: Tap the tabs/double-square button. Step 3: Tap the plus (+) icon to open a new tab. Step 4: Paste the web link https://johndimalanta-cmd.github.io/hsk1-practice-v2/ into the URL address bar and press Go/Arrow. Step 5: On the website page, tap the 3-line menu button located at the bottom-left of the browser bar. The popup menu card containing options like 'Ask Siri', 'Translate Website...', and 'Share' is positioned neatly to the left side of the screen, keeping the 3-line menu button on the bottom left fully uncovered and clearly visible. Step 6: Select 'Share' from the menu. Step 7: Tap 'View More' if needed and select 'Add to Home Screen'. Step 8: Tap 'Add' at the top right to save the app icon directly to your home screen.";
+
+function homeScreenGuideCard(): string {
+  return `<a class="install-card card" id="home-install-card" href="#/install" aria-label="Add App to Home Screen: how-to guide">
+      <span class="install-card-ico">${icon('phone')}</span>
+      <span class="install-card-text"><strong>Add App to Home Screen</strong><span>Step-by-step picture guide</span></span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>`;
+}
+
+function renderInstallGuide() {
+  render(`
+    ${topbar('Add to Home Screen', '', '#/home')}
+    <article class="install-guide">
+      <div class="card install-text">
+        <h2 class="install-title">How to Add Let’s Learn Chinese App to Your Home Screen</h2>
+        <p class="install-intro">Access the free HSK 1–6 Mandarin practice web app directly on your phone with no sign-up required. Follow this visually guided guide to install it like a native app.</p>
+      </div>
+      <figure class="card install-figure">
+        <a class="install-img-link" href="${INSTALL_GUIDE_IMAGE}" target="_blank" rel="noopener" aria-label="Open the 8-step picture guide full size in a new tab">
+          <img class="install-img" id="install-img" src="${INSTALL_GUIDE_IMAGE}" width="912" height="1168" alt="${esc(INSTALL_GUIDE_ALT)}" decoding="async">
+        </a>
+        <figcaption class="install-caption">${icon('external')} Tap the picture to open it full size</figcaption>
+      </figure>
+      <div class="card install-text">
+        <p class="install-link-line"><strong>App Link: </strong><a class="install-app-link" href="${APP_URL}" target="_blank" rel="noopener">${APP_URL}</a></p>
+        <p class="install-tip"><em>Tip: Listen to the welcome message by tapping the red speaker button next to the Chinese title once loaded.</em></p>
+        <div class="install-actions">
+          <button type="button" class="btn btn-primary" id="copy-app-link">${icon('copy')} Copy App Link</button>
+          <a class="btn btn-outline" id="open-standalone" href="./install.html" target="_blank" rel="noopener">${icon('external')} Open Standalone Guide</a>
+        </div>
+      </div>
+      <a class="btn btn-outline install-back" href="#/home">Back to Home</a>
+    </article>`, 'home');
+  document.getElementById('copy-app-link')?.addEventListener('click', async () => {
+    let done = false;
+    try { await navigator.clipboard.writeText(APP_URL); done = true; } catch { /* fall back below */ }
+    if (!done) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = APP_URL; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        done = document.execCommand('copy');
+        ta.remove();
+      } catch { done = false; }
+    }
+    toast(done ? 'App link copied!' : 'Copy didn’t work — long-press the App Link above to copy it.');
+  });
 }
 
 function youtubeQrCard(): string {
@@ -815,6 +872,7 @@ function renderProgress() {
       </div>
       ${backupNotice ? `<p class="backup-msg ${backupNotice.ok ? 'ok' : 'bad'}" role="status">${esc(backupNotice.text)}</p>` : ''}
     </div>
+    <p class="progress-install-link"><a href="#/install" id="progress-install-link">${icon('phone')} How to add this app to your Home Screen</a></p>
     <button class="link-btn danger-link" id="reset-btn">Reset progress</button>`, 'progress');
   bindSpeak();
   app.querySelectorAll<HTMLButtonElement>('[data-prog-level]').forEach((b) => b.addEventListener('click', () => {
@@ -1396,6 +1454,7 @@ function router() {
       case 'results': renderResults(); break;
       case 'videos': renderVideos(); break;
       case 'progress': renderProgress(); break;
+      case 'install': renderInstallGuide(); break;
       default:
         if (lessonRoute) { renderLessonDetail(lessonRoute); break; }
         location.hash = '#/home'; return;

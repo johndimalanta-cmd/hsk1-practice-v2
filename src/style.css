@@ -590,3 +590,37 @@ h1, h2, p { margin: 0; }
   .char-pill { min-height: 40px; min-width: 40px; font-size: 22px; }
   .write-controls .btn, .write-nav .btn { min-height: 42px; padding: 8px 14px; }
 }
+
+/* ---------- Add to Home Screen guide ---------- */
+.install-card { margin-top: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; background: #fff; text-decoration: none; color: var(--ink); border-radius: 18px; }
+.install-card-ico { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--amber-soft); color: #b57d10; display: grid; place-items: center; }
+.install-card-ico .ico { width: 24px; height: 24px; }
+.install-card-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.install-card-text strong { font-size: 16px; font-weight: 800; line-height: 1.25; }
+.install-card-text span { font-size: 13.5px; color: var(--muted); line-height: 1.35; }
+.install-card .chev { font-size: 24px; }
+.install-guide { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 680px; margin: 0 auto; }
+.install-text { padding: 20px 20px; }
+.install-title { font-size: 24px; line-height: 1.2; font-weight: 800; margin: 0 0 10px; letter-spacing: -0.01em; }
+.install-intro { margin: 0; font-size: 16px; line-height: 1.5; color: #4a3f3a; }
+.install-figure { margin: 0; padding: 12px; }
+.install-img-link { display: block; border-radius: 16px; overflow: hidden; line-height: 0; background: #fff8d6; }
+.install-img { display: block; width: 100%; height: auto; border-radius: 16px; }
+.install-caption { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.install-caption .ico { width: 15px; height: 15px; }
+.install-link-line { margin: 0 0 12px; font-size: 16px; overflow-wrap: anywhere; }
+.install-app-link { color: #1155cc; text-decoration: underline; }
+.install-tip { margin: 0 0 18px; color: #666; font-style: italic; font-size: 15px; line-height: 1.45; }
+.install-actions { display: flex; flex-direction: column; gap: 10px; }
+.install-actions .btn { gap: 8px; min-height: 50px; font-size: 16px; }
+.install-actions .btn .ico { width: 19px; height: 19px; }
+.install-back { margin-top: 4px; }
+.progress-install-link { text-align: center; margin: 22px 0 0; }
+.progress-install-link a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14.5px; font-weight: 600; text-decoration: none; }
+.progress-install-link a .ico { width: 17px; height: 17px; }
+@media (min-width: 640px) {
+  .install-actions { flex-direction: row; }
+  .install-actions .btn { flex: 1; }
+  .install-title { font-size: 28px; }
+  .install-text { padding: 26px 28px; }
+}
