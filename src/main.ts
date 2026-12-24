@@ -49,6 +49,11 @@ function py(pinyin: string): string {
   return parsePinyinTones(pinyin).map((p) => (p.tone === null ? esc(p.text) : `<span class="tone tone-${p.tone}">${esc(p.text)}</span>`)).join('');
 }
 
+function wordNoteHtml(w: Word): string {
+  if (!w.note) return '';
+  return `<p class="word-note" data-word-note="${w.id}">${esc(w.note)}</p>`;
+}
+
 function activeWords(): Word[] {
   return getCachedLevelWords(activeLevel) ?? WORDS;
 }
@@ -383,6 +388,13 @@ function bindShareButtons() {
   }));
 }
 
+function learnerQuoteCard(): string {
+  return `<figure class="card learner-quote" id="learner-quote">
+      <blockquote class="learner-quote-text">“This is very well designed!”</blockquote>
+      <figcaption class="learner-quote-by">— Early HSK 1 learner (30 cards completed in one sitting)</figcaption>
+    </figure>`;
+}
+
 function renderInstallGuide() {
   render(`
     ${topbar('Add to Home Screen', '', '#/home')}
@@ -391,6 +403,7 @@ function renderInstallGuide() {
         <h2 class="install-title">How to Add Let’s Learn Chinese App to Your Home Screen</h2>
         <p class="install-intro">Access the free HSK 1–6 Mandarin practice web app directly on your phone with no sign-up required. Follow this visually guided guide to install it like a native app.</p>
       </div>
+      ${learnerQuoteCard()}
       <figure class="card install-figure">
         <a class="install-img-link" href="${INSTALL_GUIDE_IMAGE}" target="_blank" rel="noopener" aria-label="Open the 8-step picture guide full size in a new tab">
           <img class="install-img" id="install-img" src="${INSTALL_GUIDE_IMAGE}" width="912" height="1168" alt="${esc(INSTALL_GUIDE_ALT)}" decoding="async">
@@ -518,6 +531,7 @@ function renderFlash() {
         <div class="english-lg">${esc(shortMeaning(w.english))}</div>
         ${shortMeaning(w.english) !== w.english ? `<p class="muted small">${esc(w.english)}</p>` : ''}
         ${ex ? exampleBlockHtml(ex, true) : ''}
+        ${wordNoteHtml(w)}
         ${writeCardLink(w)}
       ` : '<p class="flip-hint">Tap anywhere on the card to reveal</p>'}
     </div>
@@ -603,6 +617,7 @@ function renderSrs() {
         <div class="english-lg">${esc(shortMeaning(w.english))}</div>
         ${shortMeaning(w.english) !== w.english ? `<p class="muted small">${esc(w.english)}</p>` : ''}
         ${ex ? exampleBlockHtml(ex, true) : ''}
+        ${wordNoteHtml(w)}
         ${writeCardLink(w)}
       ` : '<p class="flip-hint">Tap to reveal meaning & rate recall</p>'}
     </div>
@@ -968,7 +983,7 @@ function lessonFromRoute(): number | null {
 }
 
 function wordRow(w: Word, showLesson = false): string {
-  return `<div class="card word-row">
+  return `<div class="card word-row${w.note ? ' has-note' : ''}">
     <div class="word-hz" lang="${zhLang()}">${esc(hz(w))}</div>
     <div class="word-info">
       <div class="word-py">${py(w.pinyin)}</div>
@@ -978,6 +993,7 @@ function wordRow(w: Word, showLesson = false): string {
     <button class="round-btn small red-soft" data-speak="normal" data-word="${w.id}" aria-label="Play ${esc(hz(w))}">${icon('speaker')}</button>
     <button class="round-btn small" data-speak="slow" data-word="${w.id}" aria-label="Play ${esc(hz(w))} slowly">${icon('speaker')}<span class="slow-tag">0.8×</span></button>
     <a class="round-btn small write-link" href="${writeHref(w.id)}" aria-label="Practice writing ${esc(hz(w))}" title="Write">${icon('pen')}</a>
+    ${wordNoteHtml(w)}
   </div>`;
 }
 
@@ -1229,6 +1245,7 @@ function renderWrite() {
           <div class="write-hanzi" lang="${zhLang()}">${esc(hz(w))}</div>
           ${settings.hidePinyin ? '' : `<div class="write-py">${py(w.pinyin)}</div>`}
           <div class="write-en">${esc(shortMeaning(w.english))}</div>
+          ${wordNoteHtml(w)}
           ${charPillsHtml(chars, s.charIndex)}
           ${total > 1 ? `<p class="muted small char-pos">Character ${s.charIndex + 1} of ${total}${lookup.substituted ? ` · showing standard form ${esc(lookup.dataChar)}` : ''}</p>` : (lookup.substituted ? `<p class="muted small char-pos">Showing standard form ${esc(lookup.dataChar)}</p>` : '')}
         </div>

@@ -70,11 +70,13 @@ describe('Home Screen guide: files', () => {
   it('public/install.html is the standalone doc, minus the leftover Google Docs scripts', () => {
     const stripped = source.replace(/<script\b[^>]*>[\s\S]*?<\/script>\s*/g, '').replace('</html\n</body>\n</html>', '</html>\n');
     const body = (h: string) => h.slice(h.indexOf('<body'), h.indexOf('</body>'));
-    expect(body(read('public/install.html'))).toBe(body(stripped));
+    // The anonymous learner quote card was added on purpose; everything else must match the Drive copy.
+    const noQuote = (h: string) => h.replace(/<figure class="learner-quote" id="learner-quote">[\s\S]*?<\/figure>/, '');
+    expect(body(noQuote(read('public/install.html')))).toBe(body(stripped));
     expect(read('public/install.html')).not.toContain('<script');
     // visible doc markup + styles identical to the Drive copy
     const doc = (h: string) => h.slice(h.indexOf('<div class="c7 doc-content">'), h.indexOf('</div></div>', h.indexOf('<div class="c7 doc-content">')));
-    expect(doc(read('public/install.html'))).toBe(doc(source));
+    expect(doc(noQuote(read('public/install.html')))).toBe(doc(source));
     const html = read('public/install.html');
     expect(html).toContain(TITLE);
     expect(html).toContain('data:image/jpeg;base64,');

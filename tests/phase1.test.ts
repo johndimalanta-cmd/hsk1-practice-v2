@@ -24,7 +24,7 @@ describe('Traditional mapping', () => {
     const orig = JSON.parse(readFileSync('/workspace/hsk1-practice/src/words.json', 'utf8')) as Record<string, unknown>[];
     expect(orig.length).toBe(300);
     WORDS.forEach((w, i) => {
-      const { traditional, ...rest } = w as unknown as Record<string, unknown>;
+      const { traditional, note, ...rest } = w as unknown as Record<string, unknown>;
       expect(traditional).toBeTruthy();
       expect(rest).toEqual(orig[i]);
     });

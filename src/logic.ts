@@ -12,6 +12,7 @@ export interface Word {
   lessonZh: string;
   lessonEn: string;
   traditional: string; // Traditional characters (verified HSK 3.0 vocabulary data)
+  note?: string; // Optional short usage/tone note shown on cards
 }
 
 export interface SrsCard {
