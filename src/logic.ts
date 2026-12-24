@@ -3,6 +3,7 @@ import wordsJson from './words.json';
 
 export interface Word {
   id: number;
+  level?: number;
   hanzi: string;
   pinyin: string;
   english: string;
@@ -13,10 +14,31 @@ export interface Word {
   traditional: string; // Traditional characters (verified HSK 3.0 vocabulary data)
 }
 
+export interface SrsCard {
+  intervalDays: number;
+  dueAt: string; // YYYY-MM-DD local
+  reps: number;
+  lapses: number;
+}
+
 export const WORDS: Word[] = wordsJson as Word[];
 export const TOTAL_WORDS = WORDS.length;
 export const DAILY_GOAL = 20;
 export const STORAGE_KEY = 'hsk1-practice-v1';
+
+export const LEVEL_ID_RANGES: ReadonlyArray<{ level: 1 | 2 | 3 | 4 | 5 | 6; start: number; end: number }> = [
+  { level: 1, start: 1, end: 300 },
+  { level: 2, start: 20001, end: 20750 },
+  { level: 3, start: 30001, end: 30953 },
+  { level: 4, start: 40001, end: 40972 },
+  { level: 5, start: 50001, end: 51059 },
+  { level: 6, start: 60001, end: 61123 },
+];
+
+export function isValidWordId(id: number): boolean {
+  if (!Number.isInteger(id)) return false;
+  return LEVEL_ID_RANGES.some((r) => id >= r.start && id <= r.end);
+}
 
 export type Rng = () => number;
 
@@ -79,15 +101,15 @@ export function pickQuizWords(count: number, state: Pick<ProgressState, 'mastere
   return [...a, ...b, ...c].slice(0, Math.min(count, pool.length));
 }
 
-export function makeQuiz(kind: QuizKind, count: number, state: Pick<ProgressState, 'mastered' | 'mistakes'>, rng: Rng = Math.random): Question[] {
-  return pickQuizWords(count, state, WORDS, rng).map((w) => makeQuestion(w, kind, WORDS, 4, rng));
+export function makeQuiz(kind: QuizKind, count: number, state: Pick<ProgressState, 'mastered' | 'mistakes'>, rng: Rng = Math.random, pool: readonly Word[] = WORDS): Question[] {
+  return pickQuizWords(count, state, pool, rng).map((w) => makeQuestion(w, kind, pool, 4, rng));
 }
 
-/** Mock test: 20 listening + 20 reading, like the HSK 1 exam sections. */
-export function makeMockTest(perSection = 20, rng: Rng = Math.random): Question[] {
-  const chosen = shuffle(WORDS, rng).slice(0, perSection * 2);
-  const listening = chosen.slice(0, perSection).map((w) => makeQuestion(w, 'listening', WORDS, 3, rng));
-  const reading = chosen.slice(perSection).map((w, i) => makeQuestion(w, 'reading', WORDS, i % 2 === 0 ? 3 : 4, rng));
+/** Mock test: 20 listening + 20 reading, like the HSK exam sections. */
+export function makeMockTest(perSection = 20, rng: Rng = Math.random, pool: readonly Word[] = WORDS): Question[] {
+  const chosen = shuffle(pool, rng).slice(0, perSection * 2);
+  const listening = chosen.slice(0, perSection).map((w) => makeQuestion(w, 'listening', pool, 3, rng));
+  const reading = chosen.slice(perSection).map((w, i) => makeQuestion(w, 'reading', pool, i % 2 === 0 ? 3 : 4, rng));
   return [...listening, ...reading];
 }
 
@@ -101,7 +123,7 @@ export interface ScoreBreakdown {
   scaled: number; // out of 200
   listeningScaled: number; // out of 100
   readingScaled: number; // out of 100
-  passed: boolean; // HSK 1 pass mark is 120/200
+  passed: boolean; // HSK pass mark is 120/200
   wrongWordIds: number[];
 }
 
@@ -127,6 +149,7 @@ export interface ScoreRecord {
   correct: number;
   total: number;
   scaled?: number;
+  level?: number;
   at: string; // ISO time
 }
 
@@ -142,6 +165,7 @@ export interface ProgressState {
   correct: number;
   scores: ScoreRecord[];
   bestMock: number | null;
+  srs?: Record<number, SrsCard>;
 }
 
 export interface StorageLike {
@@ -167,24 +191,53 @@ function daysBetween(a: string, b: string): number {
   return Math.round((Date.UTC(by, bm - 1, bd) - Date.UTC(ay, am - 1, ad)) / 86400000);
 }
 
-const validIds = new Set(WORDS.map((w) => w.id));
-const cleanIds = (v: unknown): number[] => Array.isArray(v) ? [...new Set(v.filter((x): x is number => typeof x === 'number' && validIds.has(x)))] : [];
+const cleanIds = (v: unknown): number[] => Array.isArray(v) ? [...new Set(v.filter((x): x is number => typeof x === 'number' && isValidWordId(x)))] : [];
+
+const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function cleanSrs(v: unknown): Record<number, SrsCard> | undefined {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return undefined;
+  const out: Record<number, SrsCard> = {};
+  let count = 0;
+  for (const [k, raw] of Object.entries(v as Record<string, unknown>)) {
+    const id = Number(k);
+    if (!isValidWordId(id) || !raw || typeof raw !== 'object' || Array.isArray(raw)) continue;
+    const c = raw as Partial<SrsCard>;
+    if (
+      typeof c.intervalDays === 'number' && Number.isFinite(c.intervalDays) && c.intervalDays >= 1 &&
+      typeof c.dueAt === 'string' && DAY_RE.test(c.dueAt) &&
+      typeof c.reps === 'number' && Number.isFinite(c.reps) && c.reps >= 0 &&
+      typeof c.lapses === 'number' && Number.isFinite(c.lapses) && c.lapses >= 0
+    ) {
+      out[id] = {
+        intervalDays: Math.round(c.intervalDays),
+        dueAt: c.dueAt,
+        reps: Math.floor(c.reps),
+        lapses: Math.floor(c.lapses),
+      };
+      count++;
+    }
+  }
+  return count > 0 ? out : undefined;
+}
 
 /** Cleans a parsed progress object (from storage or a backup file) into a valid state. */
 export function sanitizeState(input: unknown): ProgressState {
-    const p = (input && typeof input === 'object' ? input : {}) as Partial<ProgressState>;
-    const s = emptyState();
-    s.mastered = cleanIds(p.mastered);
-    s.mistakes = cleanIds(p.mistakes).filter((id) => !s.mastered.includes(id));
-    s.streak = typeof p.streak === 'number' && p.streak >= 0 ? Math.floor(p.streak) : 0;
-    s.lastStudyDay = typeof p.lastStudyDay === 'string' ? p.lastStudyDay : null;
-    s.todayDay = typeof p.todayDay === 'string' ? p.todayDay : null;
-    s.todayWords = cleanIds(p.todayWords);
-    s.answered = typeof p.answered === 'number' && p.answered >= 0 ? p.answered : 0;
-    s.correct = typeof p.correct === 'number' && p.correct >= 0 ? p.correct : 0;
-    s.scores = Array.isArray(p.scores) ? p.scores.filter((r) => r && typeof r.correct === 'number' && typeof r.total === 'number').slice(0, 50) : [];
-    s.bestMock = typeof p.bestMock === 'number' ? p.bestMock : null;
-    return s;
+  const p = (input && typeof input === 'object' ? input : {}) as Partial<ProgressState>;
+  const s = emptyState();
+  s.mastered = cleanIds(p.mastered);
+  s.mistakes = cleanIds(p.mistakes).filter((id) => !s.mastered.includes(id));
+  s.streak = typeof p.streak === 'number' && p.streak >= 0 ? Math.floor(p.streak) : 0;
+  s.lastStudyDay = typeof p.lastStudyDay === 'string' ? p.lastStudyDay : null;
+  s.todayDay = typeof p.todayDay === 'string' ? p.todayDay : null;
+  s.todayWords = cleanIds(p.todayWords);
+  s.answered = typeof p.answered === 'number' && p.answered >= 0 ? p.answered : 0;
+  s.correct = typeof p.correct === 'number' && p.correct >= 0 ? p.correct : 0;
+  s.scores = Array.isArray(p.scores) ? p.scores.filter((r) => r && typeof r.correct === 'number' && typeof r.total === 'number').slice(0, 50) : [];
+  s.bestMock = typeof p.bestMock === 'number' ? p.bestMock : null;
+  const srs = cleanSrs(p.srs);
+  if (srs) s.srs = srs;
+  return s;
 }
 
 export function loadState(storage: StorageLike | null): ProgressState {
@@ -263,7 +316,7 @@ export function accuracy(state: ProgressState): number | null {
 export function readiness(state: ProgressState): number {
   const mastery = state.mastered.length / TOTAL_WORDS;
   const acc = state.answered ? state.correct / state.answered : 0;
-  return Math.round((mastery * 0.7 + acc * 0.3) * 100);
+  return Math.round((Math.min(1, mastery) * 0.7 + acc * 0.3) * 100);
 }
 
 export function formatClock(totalSeconds: number): string {

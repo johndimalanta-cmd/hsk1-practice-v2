@@ -1,0 +1,85 @@
+{
+  "version": 2,
+  "source": "HSK 3.0 (Level 1 curated from Let's Learn Chinese; Levels 2–6 from drkameleon/complete-hsk-vocabulary, Traditional cross-checked with CC-CEDICT)",
+  "totalWords": 5157,
+  "levels": [
+    {
+      "level": 1,
+      "title": "HSK 1",
+      "zh": "一级",
+      "subtitle": "Foundations & everyday greetings",
+      "cefr": "Pre-A1",
+      "guidesFile": "data/hsk-1-guides.json",
+      "wordCount": 300,
+      "lessonCount": 20,
+      "idStart": 1,
+      "idEnd": 300,
+      "file": "data/hsk-1.json"
+    },
+    {
+      "level": 2,
+      "title": "HSK 2",
+      "zh": "二级",
+      "subtitle": "Daily life & basic conversations",
+      "cefr": "A1",
+      "guidesFile": "data/hsk-2-guides.json",
+      "wordCount": 750,
+      "lessonCount": 38,
+      "idStart": 20001,
+      "idEnd": 20750,
+      "file": "data/hsk-2.json"
+    },
+    {
+      "level": 3,
+      "title": "HSK 3",
+      "zh": "三级",
+      "subtitle": "Travel, study & work topics",
+      "cefr": "A2",
+      "guidesFile": null,
+      "wordCount": 953,
+      "lessonCount": 48,
+      "idStart": 30001,
+      "idEnd": 30953,
+      "file": "data/hsk-3.json"
+    },
+    {
+      "level": 4,
+      "title": "HSK 4",
+      "zh": "四级",
+      "subtitle": "Fluent discussion on everyday themes",
+      "cefr": "B1",
+      "guidesFile": null,
+      "wordCount": 972,
+      "lessonCount": 49,
+      "idStart": 40001,
+      "idEnd": 40972,
+      "file": "data/hsk-4.json"
+    },
+    {
+      "level": 5,
+      "title": "HSK 5",
+      "zh": "五级",
+      "subtitle": "Reading news & expressing viewpoints",
+      "cefr": "B2",
+      "guidesFile": null,
+      "wordCount": 1059,
+      "lessonCount": 53,
+      "idStart": 50001,
+      "idEnd": 51059,
+      "file": "data/hsk-5.json"
+    },
+    {
+      "level": 6,
+      "title": "HSK 6",
+      "zh": "六级",
+      "subtitle": "Advanced comprehension & expression",
+      "cefr": "C1",
+      "guidesFile": null,
+      "wordCount": 1123,
+      "lessonCount": 57,
+      "idStart": 60001,
+      "idEnd": 61123,
+      "file": "data/hsk-6.json"
+    }
+  ]
+}

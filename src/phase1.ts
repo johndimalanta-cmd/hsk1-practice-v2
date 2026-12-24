@@ -244,6 +244,9 @@ export function parseBackup(text: string, sanitize: (p: Partial<ProgressState>) 
   if (Array.isArray(p.scores) && !p.scores.every((r) => r && typeof r === 'object' && isCount((r as Record<string, unknown>).correct) && isCount((r as Record<string, unknown>).total) && typeof (r as Record<string, unknown>).at === 'string' && ['listening', 'reading', 'mock'].includes(String((r as Record<string, unknown>).type)))) {
     return { ok: false, error: 'The backup has an invalid score history.' };
   }
+  if (p.srs !== undefined && (!p.srs || typeof p.srs !== 'object' || Array.isArray(p.srs))) {
+    return { ok: false, error: 'The backup has invalid spaced-repetition data.' };
+  }
   const state = sanitize(p as Partial<ProgressState>);
   return { ok: true, state, exportedAt };
 }

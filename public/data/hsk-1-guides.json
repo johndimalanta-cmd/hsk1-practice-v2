@@ -1,0 +1,900 @@
+[
+  {
+    "lesson": 1,
+    "grammarTitle": "Polite Greetings & Softeners (请 / 您)",
+    "grammarNote": "Put 请 (qǐng, 'please') right before a verb to make any request polite, and use 您 (nín) instead of 你 when addressing elders, teachers, or strangers.",
+    "pattern": "请 + Verb ... / 请问 + Question?",
+    "examples": [
+      {
+        "hanzi": "您好！请问您找谁？",
+        "traditional": "您好！請問您找誰？",
+        "pinyin": "Nín hǎo! Qǐngwèn nín zhǎo shéi?",
+        "english": "Hello! May I ask who you are looking for?",
+        "words": [
+          "您好",
+          "您",
+          "请问",
+          "你好"
+        ]
+      },
+      {
+        "hanzi": "谢谢你！— 不客气。",
+        "traditional": "謝謝你！— 不客氣。",
+        "pinyin": "Xièxie nǐ! — Bú kèqi.",
+        "english": "Thank you! — You're welcome.",
+        "words": [
+          "谢谢",
+          "不客气"
+        ]
+      },
+      {
+        "hanzi": "对不起！— 没关系，没事。",
+        "traditional": "對不起！— 沒關係，沒事。",
+        "pinyin": "Duìbuqǐ! — Méi guānxi, méishì.",
+        "english": "I'm sorry! — No problem, it's fine.",
+        "words": [
+          "对不起",
+          "没关系",
+          "没事",
+          "再见"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 2,
+    "grammarTitle": "Yes/No Questions with 吗 & Follow-ups with 呢",
+    "grammarNote": "To turn any statement into a yes/no question, just add 吗 (ma) at the end without changing word order. Use 呢 (ne) after a pronoun to bounce the same question back ('And you?').",
+    "pattern": "Subject + 是 / 不是 + Noun + 吗？",
+    "examples": [
+      {
+        "hanzi": "你是老师吗？— 我不是老师，我是学生。",
+        "traditional": "你是老師嗎？— 我不是老師，我是學生。",
+        "pinyin": "Nǐ shì lǎoshī ma? — Wǒ bú shì lǎoshī, wǒ shì xuésheng.",
+        "english": "Are you a teacher? — I'm not a teacher, I'm a student.",
+        "words": [
+          "你",
+          "是",
+          "吗",
+          "我",
+          "不"
+        ]
+      },
+      {
+        "hanzi": "我很好，你呢？",
+        "traditional": "我很好，你呢？",
+        "pinyin": "Wǒ hěn hǎo, nǐ ne?",
+        "english": "I'm doing well, and you?",
+        "words": [
+          "我",
+          "你",
+          "呢"
+        ]
+      },
+      {
+        "hanzi": "他们是我们的朋友。",
+        "traditional": "他們是我們的朋友。",
+        "pinyin": "Tāmen shì wǒmen de péngyou.",
+        "english": "They are our friends.",
+        "words": [
+          "他们",
+          "我们",
+          "是",
+          "他",
+          "她"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 3,
+    "grammarTitle": "Possession with 的 & Introducing Names with 叫",
+    "grammarNote": "Place 的 (de) between the owner and the thing owned (我的名字 = my name). Use 叫 (jiào) to give your name, and 认识 (rènshi) when meeting someone for the first time.",
+    "pattern": "Owner + 的 + Noun / 我叫 + Name",
+    "examples": [
+      {
+        "hanzi": "大家好！我叫大卫，很高兴认识你们。",
+        "traditional": "大家好！我叫大衛，很高興認識你們。",
+        "pinyin": "Dàjiā hǎo! Wǒ jiào Dàwèi, hěn gāoxìng rènshi nǐmen.",
+        "english": "Hello everyone! My name is David, very glad to meet you all.",
+        "words": [
+          "大家",
+          "叫",
+          "高兴",
+          "认识"
+        ]
+      },
+      {
+        "hanzi": "她是我的中国朋友。",
+        "traditional": "她是我的中國朋友。",
+        "pinyin": "Tā shì wǒ de Zhōngguó péngyou.",
+        "english": "She is my Chinese friend.",
+        "words": [
+          "的",
+          "中国",
+          "朋友",
+          "人"
+        ]
+      },
+      {
+        "hanzi": "我喜欢学汉语，也喜欢写汉字。",
+        "traditional": "我喜歡學漢語，也喜歡寫漢字。",
+        "pinyin": "Wǒ xǐhuan xué Hànyǔ, yě xǐhuan xiě Hànzì.",
+        "english": "I like studying Mandarin and also writing Chinese characters.",
+        "words": [
+          "汉语",
+          "汉字",
+          "中文",
+          "字",
+          "名字"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 4,
+    "grammarTitle": "Numbers, Measure Word 个, and 二 vs. 两",
+    "grammarNote": "When counting things, always put a measure word like 个 (gè) between the number and noun. Use 两 (liǎng) instead of 二 (èr) before a measure word (两个人 = two people), and add 第 (dì) before a number for ordinals (第一 = first).",
+    "pattern": "Number + 个 + Noun / 第 + Number",
+    "examples": [
+      {
+        "hanzi": "我有两个弟弟和一个妹妹。",
+        "traditional": "我有兩個弟弟和一個妹妹。",
+        "pinyin": "Wǒ yǒu liǎng gè dìdi hé yí gè mèimei.",
+        "english": "I have two younger brothers and one younger sister.",
+        "words": [
+          "两",
+          "个",
+          "一"
+        ]
+      },
+      {
+        "hanzi": "这是我第一次来中国。",
+        "traditional": "這是我第一次來中國。",
+        "pinyin": "Zhè shì wǒ dì-yī cì lái Zhōngguó.",
+        "english": "This is my first time coming to China.",
+        "words": [
+          "第",
+          "一"
+        ]
+      },
+      {
+        "hanzi": "这本书一百二十块钱。",
+        "traditional": "這本書一百二十塊錢。",
+        "pinyin": "Zhè běn shū yìbǎi èrshí kuài qián.",
+        "english": "This book costs 120 yuan.",
+        "words": [
+          "百",
+          "二",
+          "十",
+          "半",
+          "千"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 5,
+    "grammarTitle": "Having & Not Having (有 / 没有) + Family Counter 口",
+    "grammarNote": "Never say 不有! The negative of 有 (yǒu, 'to have') is always 没有 (méiyǒu). Use 口 (kǒu) to count family members, and 岁 (suì) to state someone's age without needing 是.",
+    "pattern": "Subject + 有 / 没有 + Noun / Subject + Number + 岁",
+    "examples": [
+      {
+        "hanzi": "你家有几口人？— 我家有四口人。",
+        "traditional": "你家有幾口人？— 我家有四口人。",
+        "pinyin": "Nǐ jiā yǒu jǐ kǒu rén? — Wǒ jiā yǒu sì kǒu rén.",
+        "english": "How many people are in your family? — There are four people in my family.",
+        "words": [
+          "家",
+          "有",
+          "口",
+          "家人"
+        ]
+      },
+      {
+        "hanzi": "我没有哥哥，只有一个姐姐。",
+        "traditional": "我沒有哥哥，只有一個姐姐。",
+        "pinyin": "Wǒ méiyǒu gēge, zhǐ yǒu yí gè jiějie.",
+        "english": "I don't have an older brother, only an older sister.",
+        "words": [
+          "没有",
+          "哥哥",
+          "姐姐",
+          "爸爸",
+          "妈妈"
+        ]
+      },
+      {
+        "hanzi": "我女儿今年八岁了。",
+        "traditional": "我女兒今年八歲了。",
+        "pinyin": "Wǒ nǚ'ér jīnnián bā suì le.",
+        "english": "My daughter is eight years old this year.",
+        "words": [
+          "女儿",
+          "岁",
+          "儿子",
+          "孩子"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 6,
+    "grammarTitle": "Question Words Stay in Place (什么 / 谁 / 哪)",
+    "grammarNote": "Unlike English, Mandarin question words do not move to the front of the sentence. Put 什么 (what), 谁 (who), or 哪儿 (where) right where the answer belongs.",
+    "pattern": "Subject + Verb + 什么 / 谁 / 哪儿？",
+    "examples": [
+      {
+        "hanzi": "这是什么？— 那是我的中文书。",
+        "traditional": "這是什麼？— 那是我的中文書。",
+        "pinyin": "Zhè shì shénme? — Nà shì wǒ de Zhōngwén shū.",
+        "english": "What is this? — That is my Chinese book.",
+        "words": [
+          "这",
+          "什么",
+          "那",
+          "这个",
+          "那个"
+        ]
+      },
+      {
+        "hanzi": "那位老师是谁？",
+        "traditional": "那位老師是誰？",
+        "pinyin": "Nà wèi lǎoshī shì shéi?",
+        "english": "Who is that teacher?",
+        "words": [
+          "谁",
+          "那"
+        ]
+      },
+      {
+        "hanzi": "你是哪国人？你住在哪里？",
+        "traditional": "你是哪國人？你住在哪裡？",
+        "pinyin": "Nǐ shì nǎ guó rén? Nǐ zhù zài nǎlǐ?",
+        "english": "What country are you from? Where do you live?",
+        "words": [
+          "哪",
+          "哪里",
+          "哪儿",
+          "一些",
+          "这些"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 7,
+    "grammarTitle": "Telling Time (点 / 分 / 半) & Time-First Word Order",
+    "grammarNote": "Put time expressions (上午, 晚上, 现在) before the verb—either before or right after the subject. Say hours with 点 (diǎn) and minutes with 分 (fēn).",
+    "pattern": "Subject + Time + Verb / 现在 + Hour + 点 + Minute + 分",
+    "examples": [
+      {
+        "hanzi": "请问现在几点？— 现在上午九点半。",
+        "traditional": "請問現在幾點？— 現在上午九點半。",
+        "pinyin": "Qǐngwèn xiànzài jǐ diǎn? — Xiànzài shàngwǔ jiǔ diǎn bàn.",
+        "english": "Excuse me, what time is it now? — It's 9:30 in the morning.",
+        "words": [
+          "现在",
+          "几",
+          "点",
+          "上午"
+        ]
+      },
+      {
+        "hanzi": "我每天早上七点起床。",
+        "traditional": "我每天早上七點起床。",
+        "pinyin": "Wǒ měitiān zǎoshang qī diǎn qǐchuáng.",
+        "english": "I get up at 7:00 every morning.",
+        "words": [
+          "早上",
+          "早",
+          "点"
+        ]
+      },
+      {
+        "hanzi": "你下午有时间吗？我们聊二十分钟吧。",
+        "traditional": "你下午有時間嗎？我們聊二十分鐘吧。",
+        "pinyin": "Nǐ xiàwǔ yǒu shíjiān ma? Wǒmen liáo èrshí fēnzhōng ba.",
+        "english": "Do you have time this afternoon? Let's chat for twenty minutes.",
+        "words": [
+          "下午",
+          "时间",
+          "分钟",
+          "小时",
+          "晚上",
+          "中午"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 8,
+    "grammarTitle": "Dates Go Biggest to Smallest (年 → 月 → 号)",
+    "grammarNote": "Mandarin dates always move from largest unit to smallest: Year (年), Month (月), Day (号 in speech / 日 in writing), then Day of the week (星期).",
+    "pattern": "Year + 年 + Month + 月 + Day + 号 + 星期 + Number",
+    "examples": [
+      {
+        "hanzi": "今天几月几号？— 今天十二月二十三号。",
+        "traditional": "今天幾月幾號？— 今天十二月二十三號。",
+        "pinyin": "Jīntiān jǐ yuè jǐ hào? — Jīntiān shí'èr yuè èrshísān hào.",
+        "english": "What is today's date? — Today is December 23.",
+        "words": [
+          "今天",
+          "月",
+          "号",
+          "日"
+        ]
+      },
+      {
+        "hanzi": "明天星期四，我们学校见。",
+        "traditional": "明天星期四，我們學校見。",
+        "pinyin": "Míngtiān xīngqīsì, wǒmen xuéxiào jiàn.",
+        "english": "Tomorrow is Thursday; see you at school.",
+        "words": [
+          "明天",
+          "星期",
+          "见",
+          "星期天"
+        ]
+      },
+      {
+        "hanzi": "我去年去了北京，明年还想去。",
+        "traditional": "我去年去了北京，明年還想去。",
+        "pinyin": "Wǒ qùnián qù le Běijīng, míngnián hái xiǎng qù.",
+        "english": "I went to Beijing last year, and I want to go again next year.",
+        "words": [
+          "去年",
+          "明年",
+          "今年",
+          "年",
+          "昨天"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 9,
+    "grammarTitle": "Location with 在 (zài) & Position Words",
+    "grammarNote": "Use 在 + Place to say where someone or something is. When adding a position word (上 on, 下 under, 里 inside, 前 in front, 后 behind), place it AFTER the noun: 桌子上 = on the table.",
+    "pattern": "Subject + 在 + Place (+ Position Word)",
+    "examples": [
+      {
+        "hanzi": "你的手机在桌子上，书在包里。",
+        "traditional": "你的手機在桌子上，書在包裡。",
+        "pinyin": "Nǐ de shǒujī zài zhuōzi shàng, shū zài bāo lǐ.",
+        "english": "Your phone is on the table, and your book is inside the bag.",
+        "words": [
+          "在",
+          "上",
+          "里"
+        ]
+      },
+      {
+        "hanzi": "我在这儿，你在那边吗？",
+        "traditional": "我在這兒，你在那邊嗎？",
+        "pinyin": "Wǒ zài zhèr, nǐ zài nàbiān ma?",
+        "english": "I'm right here—are you over there?",
+        "words": [
+          "这儿",
+          "这边",
+          "那边",
+          "那儿",
+          "这里"
+        ]
+      },
+      {
+        "hanzi": "小猫在椅子下边，小狗在外边。",
+        "traditional": "小貓在椅子下邊，小狗在外邊。",
+        "pinyin": "Xiǎomāo zài yǐzi xiàbiān, xiǎogǒu zài wàibiān.",
+        "english": "The kitten is under the chair, and the puppy is outside.",
+        "words": [
+          "下",
+          "外边",
+          "外",
+          "边",
+          "前",
+          "后"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 10,
+    "grammarTitle": "Living Somewhere (住在) & Pet Measure Word 只",
+    "grammarNote": "Combine 住 (zhù, 'to live') directly with 在 + Place to say where you live. Use 只 (zhī) as the measure word for cats, dogs, and many small animals.",
+    "pattern": "Subject + 住在 + Place / Number + 只 + Animal",
+    "examples": [
+      {
+        "hanzi": "我住在纽约，我的房间不大，但是很干净。",
+        "traditional": "我住在紐約，我的房間不大，但是很乾淨。",
+        "pinyin": "Wǒ zhù zài Niǔyuē, wǒ de fángjiān bú dà, dànshì hěn gānjìng.",
+        "english": "I live in New York; my room isn't big, but it's very clean.",
+        "words": [
+          "住",
+          "房间"
+        ]
+      },
+      {
+        "hanzi": "我家有一只猫和一只狗。",
+        "traditional": "我家有一隻貓和一隻狗。",
+        "pinyin": "Wǒ jiā yǒu yì zhī māo hé yì zhī gǒu.",
+        "english": "My family has one cat and one dog.",
+        "words": [
+          "只",
+          "猫",
+          "狗"
+        ]
+      },
+      {
+        "hanzi": "你在找什么东西？电脑在桌子上。",
+        "traditional": "你在找什麼東西？電腦在桌子上。",
+        "pinyin": "Nǐ zài zhǎo shénme dōngxi? Diànnǎo zài zhuōzi shàng.",
+        "english": "What are you looking for? The computer is on the desk.",
+        "words": [
+          "找",
+          "东西",
+          "电脑",
+          "桌子",
+          "椅子",
+          "电视"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 11,
+    "grammarTitle": "Describing with 很 (No 是!) & 太…了",
+    "grammarNote": "Do not use 是 before adjectives! Connect a subject to an adjective with 很 (hěn), 非常 (fēicháng, 'extremely'), or 真 (zhēn, 'really'). Use 太 + Adj + 了 for 'so/too...!'",
+    "pattern": "Subject + 很 / 非常 + Adjective / 太 + Adjective + 了",
+    "examples": [
+      {
+        "hanzi": "今天天气怎么样？— 今天有点儿冷，不太热。",
+        "traditional": "今天天氣怎麼樣？— 今天有點兒冷，不太熱。",
+        "pinyin": "Jīntiān tiānqì zěnmeyàng? — Jīntiān yǒudiǎnr lěng, bú tài rè.",
+        "english": "How is the weather today? — Today is a little cold, not too hot.",
+        "words": [
+          "怎么样",
+          "有点儿",
+          "冷",
+          "太",
+          "热"
+        ]
+      },
+      {
+        "hanzi": "这件新衣服非常漂亮，也不贵。",
+        "traditional": "這件新衣服非常漂亮，也不貴。",
+        "pinyin": "Zhè jiàn xīn yīfu fēicháng piàoliang, yě bú guì.",
+        "english": "This new outfit is very pretty, and not expensive either.",
+        "words": [
+          "新",
+          "非常",
+          "漂亮",
+          "贵",
+          "便宜"
+        ]
+      },
+      {
+        "hanzi": "我最近很忙，真想休息一点儿。",
+        "traditional": "我最近很忙，真想休息一點兒。",
+        "pinyin": "Wǒ zuìjìn hěn máng, zhēn xiǎng xiūxi yìdiǎnr.",
+        "english": "I've been very busy lately and really want to rest a bit.",
+        "words": [
+          "很",
+          "忙",
+          "真",
+          "一点儿",
+          "好"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 12,
+    "grammarTitle": "Everyday Food & Drink (吃 / 喝 / 好吃)",
+    "grammarNote": "In Mandarin, 吃 (chī) is for eating food and 喝 (hē) is for drinking liquids (including soup!). 'Have you eaten?' (吃饭了吗？) is also a warm everyday greeting.",
+    "pattern": "Subject + 吃 / 喝 + Food or Drink / Food + 很好吃",
+    "examples": [
+      {
+        "hanzi": "你吃早饭了吗？— 我吃了鸡蛋和面包，喝了牛奶。",
+        "traditional": "你吃早飯了嗎？— 我吃了雞蛋和麵包，喝了牛奶。",
+        "pinyin": "Nǐ chī zǎofàn le ma? — Wǒ chī le jīdàn hé miànbāo, hē le niúnǎi.",
+        "english": "Have you eaten breakfast? — I ate eggs and bread, and drank milk.",
+        "words": [
+          "吃",
+          "早饭",
+          "鸡蛋",
+          "面包",
+          "喝",
+          "牛奶"
+        ]
+      },
+      {
+        "hanzi": "这家店的饺子和面条儿都非常好吃！",
+        "traditional": "這家店的餃子和麵條兒都非常好吃！",
+        "pinyin": "Zhè jiā diàn de jiǎozi hé miàntiáor dōu fēicháng hǎochī!",
+        "english": "This shop's dumplings and noodles are both super delicious!",
+        "words": [
+          "饺子",
+          "面条儿",
+          "好吃",
+          "包子",
+          "米饭"
+        ]
+      },
+      {
+        "hanzi": "请喝一杯热茶，再来点儿水果吧。",
+        "traditional": "請喝一杯熱茶，再來點兒水果吧。",
+        "pinyin": "Qǐng hē yì bēi rè chá, zài lái diǎnr shuǐguǒ ba.",
+        "english": "Please have a cup of hot tea, and some fruit too.",
+        "words": [
+          "喝",
+          "茶",
+          "水果",
+          "水",
+          "杯子",
+          "苹果",
+          "做饭"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 13,
+    "grammarTitle": "Asking Prices (多少钱) & Money Units (块 / 元)",
+    "grammarNote": "Use 多少钱 (duōshao qián) to ask how much something costs. In everyday conversation say 块 (kuài) for Chinese currency, and 元 (yuán) on written price tags. Use 件 (jiàn) for tops and clothing.",
+    "pattern": "Item + 多少钱？ / Number + 块(钱)",
+    "examples": [
+      {
+        "hanzi": "请问这件衣服多少钱？— 两百块。",
+        "traditional": "請問這件衣服多少錢？— 兩百塊。",
+        "pinyin": "Qǐngwèn zhè jiàn yīfu duōshao qián? — Liǎngbǎi kuài.",
+        "english": "Excuse me, how much is this piece of clothing? — 200 yuan.",
+        "words": [
+          "件",
+          "衣服",
+          "多少",
+          "钱",
+          "块"
+        ]
+      },
+      {
+        "hanzi": "我想去超市买水果，再去书店买两本书。",
+        "traditional": "我想去超市買水果，再去書店買兩本書。",
+        "pinyin": "Wǒ xiǎng qù chāoshì mǎi shuǐguǒ, zài qù shūdiàn mǎi liǎng běn shū.",
+        "english": "I want to go to the supermarket to buy fruit, then to the bookstore to buy two books.",
+        "words": [
+          "超市",
+          "买",
+          "书店",
+          "商店",
+          "店"
+        ]
+      },
+      {
+        "hanzi": "给你五十元，谢谢！",
+        "traditional": "給你五十元，謝謝！",
+        "pinyin": "Gěi nǐ wǔshí yuán, xièxie!",
+        "english": "Here is 50 yuan for you, thank you!",
+        "words": [
+          "给",
+          "元",
+          "卖",
+          "穿",
+          "饭店"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 14,
+    "grammarTitle": "Transport Before Destination (坐…去 / 开车去)",
+    "grammarNote": "In Mandarin, HOW you travel comes BEFORE where you go: 坐 + Vehicle + 去 + Place (literally 'sit taxi go airport'). Use 坐 (zuò) as a passenger and 开 (kāi) when driving.",
+    "pattern": "Subject + 坐 + Transport + 去 / 来 + Destination",
+    "examples": [
+      {
+        "hanzi": "我坐出租车去火车站。",
+        "traditional": "我坐計程車去火車站。",
+        "pinyin": "Wǒ zuò chūzūchē qù huǒchēzhàn.",
+        "english": "I'm taking a taxi to the train station.",
+        "words": [
+          "坐",
+          "出租车",
+          "去",
+          "火车"
+        ]
+      },
+      {
+        "hanzi": "明天我们坐飞机回北京。",
+        "traditional": "明天我們坐飛機回北京。",
+        "pinyin": "Míngtiān wǒmen zuò fēijī huí Běijīng.",
+        "english": "Tomorrow we are flying back to Beijing.",
+        "words": [
+          "坐",
+          "飞机",
+          "回"
+        ]
+      },
+      {
+        "hanzi": "他每天开车去公司，八点半就到。",
+        "traditional": "他每天開車去公司，八點半就到。",
+        "pinyin": "Tā měitiān kāichē qù gōngsī, bā diǎn bàn jiù dào.",
+        "english": "He drives to the company every day and arrives at 8:30.",
+        "words": [
+          "开车",
+          "开",
+          "车",
+          "到",
+          "来"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 15,
+    "grammarTitle": "Action Locations: 在 + Place Comes BEFORE the Verb",
+    "grammarNote": "Whenever an action happens at a place, put 在 + Place BEFORE the verb—never at the end like English ('I at university study' = 我在大学学习).",
+    "pattern": "Subject + 在 + Place + Verb (+ Object)",
+    "examples": [
+      {
+        "hanzi": "我在大学学习中文，我的同学都很友好。",
+        "traditional": "我在大學學習中文，我的同學都很友好。",
+        "pinyin": "Wǒ zài dàxué xuéxí Zhōngwén, wǒ de tóngxué dōu hěn yǒuhǎo.",
+        "english": "I study Chinese at university, and my classmates are all very friendly.",
+        "words": [
+          "大学",
+          "学习",
+          "同学",
+          "大学生",
+          "学"
+        ]
+      },
+      {
+        "hanzi": "早上八点上课，中午十二点下课。",
+        "traditional": "早上八點上課，中午十二點下課。",
+        "pinyin": "Zǎoshang bā diǎn shàngkè, zhōngwǔ shí'èr diǎn xiàkè.",
+        "english": "Class starts at 8:00 a.m. and ends at 12:00 noon.",
+        "words": [
+          "上课",
+          "下课",
+          "课",
+          "学校"
+        ]
+      },
+      {
+        "hanzi": "老师让我每天读一本书，写十个汉字。",
+        "traditional": "老師讓我每天讀一本書，寫十個漢字。",
+        "pinyin": "Lǎoshī ràng wǒ měitiān dú yì běn shū, xiě shí gè Hànzì.",
+        "english": "The teacher asks me to read a book and write ten characters every day.",
+        "words": [
+          "老师",
+          "读",
+          "本",
+          "书",
+          "写",
+          "学生",
+          "读书"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 16,
+    "grammarTitle": "Daily Routine Pairs (起床 / 上班 / 下班 / 睡觉)",
+    "grammarNote": "Many daily routine words are verb-object pairs: 上班 (start work) / 下班 (get off work), 上学 (go to school), 起床 (get up), 睡觉 (sleep). Put time right before them.",
+    "pattern": "Subject + Time + Routine Verb",
+    "examples": [
+      {
+        "hanzi": "你每天几点上班，几点下班？",
+        "traditional": "你每天幾點上班，幾點下班？",
+        "pinyin": "Nǐ měitiān jǐ diǎn shàngbān, jǐ diǎn xiàbān?",
+        "english": "What time do you start work and get off work every day?",
+        "words": [
+          "上班",
+          "下班",
+          "工作",
+          "公司"
+        ]
+      },
+      {
+        "hanzi": "今天我有很多事要做，晚上十一点才能睡觉。",
+        "traditional": "今天我有很多事要做，晚上十一點才能睡覺。",
+        "pinyin": "Jīntiān wǒ yǒu hěn duō shì yào zuò, wǎnshang shíyī diǎn cái néng shuìjiào.",
+        "english": "I have a lot to do today and can't go to sleep until 11 p.m.",
+        "words": [
+          "事",
+          "做",
+          "睡觉",
+          "睡"
+        ]
+      },
+      {
+        "hanzi": "周末我想多休息，不想早起床。",
+        "traditional": "週末我想多休息，不想早起床。",
+        "pinyin": "Zhōumò wǒ xiǎng duō xiūxi, bù xiǎng zǎo qǐchuáng.",
+        "english": "On the weekend I want to rest more and not wake up early.",
+        "words": [
+          "休息",
+          "起床",
+          "上学"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 17,
+    "grammarTitle": "会 vs. 能 vs. 可以, and 想 vs. 要",
+    "grammarNote": "Use 会 (huì) for a learned skill ('know how to speak Chinese'), 能 (néng) for ability/possibility, and 可以 (kěyǐ) for permission ('May I...?'). 想 (xiǎng) means 'would like to', while 要 (yào) is stronger ('want/need to'); 不要 means 'don't!'.",
+    "pattern": "Subject + 会 / 能 / 可以 / 想 / 要 + Verb",
+    "examples": [
+      {
+        "hanzi": "我会说一点儿中文，也会做中国菜。",
+        "traditional": "我會說一點兒中文，也會做中國菜。",
+        "pinyin": "Wǒ huì shuō yìdiǎnr Zhōngwén, yě huì zuò Zhōngguó cài.",
+        "english": "I can speak a little Chinese, and I also know how to cook Chinese food.",
+        "words": [
+          "会",
+          "喜欢",
+          "爱"
+        ]
+      },
+      {
+        "hanzi": "请问我可以坐在这儿吗？— 当然可以！",
+        "traditional": "請問我可以坐在這兒嗎？— 當然可以！",
+        "pinyin": "Qǐngwèn wǒ kěyǐ zuò zài zhèr ma? — Dāngrán kěyǐ!",
+        "english": "Excuse me, may I sit here? — Of course you may!",
+        "words": [
+          "可以",
+          "能"
+        ]
+      },
+      {
+        "hanzi": "我不知道，我觉得你不要太晚睡。",
+        "traditional": "我不知道，我覺得你不要太晚睡。",
+        "pinyin": "Wǒ bù zhīdào, wǒ juéde nǐ búyào tài wǎn shuì.",
+        "english": "I don't know—I think you shouldn't go to bed too late.",
+        "words": [
+          "知道",
+          "觉得",
+          "不要",
+          "想",
+          "要"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 18,
+    "grammarTitle": "Action vs. Result: 看 vs. 看见 & 听 vs. 听见",
+    "grammarNote": "看 (kàn) means 'to look/watch' and 听 (tīng) means 'to listen'. Adding 见 (jiàn) shows the result succeeded: 看见 ('saw') and 听见 ('heard'). 好 + Verb makes fun adjectives: 好看 (good-looking/good to watch), 好听 (pleasant to listen to), 好玩儿 (fun).",
+    "pattern": "看 / 听 (action) → 看见 / 听见 (result)",
+    "examples": [
+      {
+        "hanzi": "周末我们去电影院看电影吧，这部电影很好看！",
+        "traditional": "週末我們去電影院看電影吧，這部電影很好看！",
+        "pinyin": "Zhōumò wǒmen qù diànyǐngyuàn kàn diànyǐng ba, zhè bù diànyǐng hěn hǎokàn!",
+        "english": "Let's go to the cinema this weekend—this movie is really good!",
+        "words": [
+          "电影院",
+          "看",
+          "电影",
+          "好看"
+        ]
+      },
+      {
+        "hanzi": "你听见了吗？她唱的歌真好听。",
+        "traditional": "你聽見了嗎？她唱的歌真好聽。",
+        "pinyin": "Nǐ tīngjiàn le ma? Tā chàng de gē zhēn hǎotīng.",
+        "english": "Did you hear that? The song she sang sounds really lovely.",
+        "words": [
+          "听见",
+          "听",
+          "唱",
+          "歌",
+          "好听"
+        ]
+      },
+      {
+        "hanzi": "我看见他了，我们一起去玩儿吧，那儿很好玩儿。",
+        "traditional": "我看見他了，我們一起去玩兒吧，那兒很好玩兒。",
+        "pinyin": "Wǒ kànjiàn tā le, wǒmen yìqǐ qù wánr ba, nàr hěn hǎowánr.",
+        "english": "I saw him—let's go hang out together, that place is really fun.",
+        "words": [
+          "看见",
+          "玩",
+          "好玩儿"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 19,
+    "grammarTitle": "Completed Action 了, Softening with 一下, and Suggestions with 吧",
+    "grammarNote": "Add 了 (le) to mark a completed action or new situation (我生病了 = I've gotten sick). Put 一下 (yíxià) after a verb to make it casual ('give it a quick look/ask'), and end with 吧 (ba) for friendly suggestions.",
+    "pattern": "Verb + 了 / Verb + 一下 / Sentence + 吧",
+    "examples": [
+      {
+        "hanzi": "我生病了，今天得去医院看病。",
+        "traditional": "我生病了，今天得去醫院看病。",
+        "pinyin": "Wǒ shēngbìng le, jīntiān děi qù yīyuàn kànbìng.",
+        "english": "I'm sick and have to go to the hospital to see a doctor today.",
+        "words": [
+          "生病",
+          "了",
+          "医院",
+          "看病",
+          "病",
+          "医生"
+        ]
+      },
+      {
+        "hanzi": "我一会儿用手机给你打电话吧。",
+        "traditional": "我一會兒用手機給你打電話吧。",
+        "pinyin": "Wǒ yíhuìr yòng shǒujī gěi nǐ dǎ diànhuà ba.",
+        "english": "I'll call you on my cell phone in a bit, okay?",
+        "words": [
+          "手机",
+          "打电话",
+          "电话",
+          "吧"
+        ]
+      },
+      {
+        "hanzi": "请问一下，这个问题怎么回答？",
+        "traditional": "請問一下，這個問題怎麼回答？",
+        "pinyin": "Qǐngwèn yíxià, zhège wèntí zěnme huídá?",
+        "english": "Quick question—how do you answer this question?",
+        "words": [
+          "一下",
+          "问",
+          "问题",
+          "怎么",
+          "说",
+          "说话",
+          "对"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 20,
+    "grammarTitle": "Ongoing Actions with 正在 & Adverbs Before Verbs (都 / 也 / 还)",
+    "grammarNote": "Put 正在 (zhèngzài) right before a verb for '-ing' actions happening right now (正在下雨 = it is raining). Adverbs like 都 (all), 也 (also), and 还 (still/also) ALWAYS go before the verb—never at the start or end.",
+    "pattern": "正在 + Verb / Subject + 都 / 也 / 还 + Verb",
+    "examples": [
+      {
+        "hanzi": "外面正在下雨，今天的天气有点儿冷。",
+        "traditional": "外面正在下雨，今天的天氣有點兒冷。",
+        "pinyin": "Wàimiàn zhèngzài xiàyǔ, jīntiān de tiānqì yǒudiǎnr lěng.",
+        "english": "It's raining outside right now, and today's weather is a bit chilly.",
+        "words": [
+          "正在",
+          "下雨",
+          "雨",
+          "天气"
+        ]
+      },
+      {
+        "hanzi": "我和我朋友都很喜欢看雪。",
+        "traditional": "我和我朋友都很喜歡看雪。",
+        "pinyin": "Wǒ hé wǒ péngyou dōu hěn xǐhuan kàn xuě.",
+        "english": "My friend and I both really like watching the snow.",
+        "words": [
+          "和",
+          "都",
+          "雪"
+        ]
+      },
+      {
+        "hanzi": "我也想去，明天我们再去一次吧，还带伞。",
+        "traditional": "我也想去，明天我們再去一次吧，還帶傘。",
+        "pinyin": "Wǒ yě xiǎng qù, míngtiān wǒmen zài qù yí cì ba, hái dài sǎn.",
+        "english": "I want to go too—let's go one more time tomorrow, and bring an umbrella as well.",
+        "words": [
+          "也",
+          "再",
+          "还"
+        ]
+      }
+    ]
+  }
+]

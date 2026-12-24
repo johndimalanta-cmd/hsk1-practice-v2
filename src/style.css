@@ -361,3 +361,61 @@ h1, h2, p { margin: 0; }
 .backup-msg { margin-top: 12px; font-weight: 600; font-size: 14.5px; }
 .backup-msg.ok { color: var(--green-ink); }
 .backup-msg.bad { color: var(--red); }
+
+
+/* ---------- Phase 2: HSK 1-6 Level Switcher, Smart Review (SRS), Grammar & Examples ---------- */
+.level-bar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
+.level-pill { border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 12px; padding: 8px 2px; font-weight: 800; font-size: 13px; text-align: center; min-height: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; transition: background .15s, color .15s, border-color .15s; }
+.level-pill small { font-size: 10px; font-weight: 600; color: var(--muted); }
+.level-pill.on { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 4px 10px rgba(217, 56, 41, 0.22); }
+.level-pill.on small { color: rgba(255, 255, 255, 0.88); }
+.level-sub { font-size: 13px; color: var(--muted); margin: -4px 2px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.srs-banner { padding: 14px 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: linear-gradient(135deg, #fffdf8 0%, #fff4e0 100%); border: 1px solid #f0d7a7; }
+.srs-banner-left { min-width: 0; }
+.srs-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: #9a5b00; background: #fde7b8; padding: 3px 9px; border-radius: 999px; margin-bottom: 4px; }
+.srs-badge.clear { color: var(--green-ink); background: #dcf5e5; }
+.srs-banner h3 { font-size: 17px; margin: 2px 0; }
+.srs-banner p { font-size: 13.5px; color: var(--muted); margin: 0; }
+.srs-go { flex: none; padding: 10px 14px; min-height: 44px; font-size: 14.5px; white-space: nowrap; }
+
+.srs-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+.srs-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 16px; padding: 12px 6px; min-height: 58px; font-weight: 800; font-size: 15px; border: 1.5px solid transparent; }
+.srs-btn small { font-size: 12px; font-weight: 700; opacity: 0.85; }
+.srs-btn.again { background: #fdecec; color: var(--red); border-color: #f6c4c0; }
+.srs-btn.good { background: #fff4df; color: #9a5b00; border-color: #f1d08e; }
+.srs-btn.easy { background: #e6f6ec; color: var(--green-ink); border-color: #b4e2c5; }
+
+.guide-card { padding: 16px; margin-bottom: 14px; }
+.guide-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.guide-tag { font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--red); background: var(--red-soft); padding: 3px 9px; border-radius: 999px; }
+.guide-title { font-size: 18px; margin: 4px 0 6px; line-height: 1.3; }
+.guide-pattern { display: inline-block; font-size: 13.5px; font-weight: 700; color: #7c4a00; background: #fff4df; border: 1px solid #f0d7a7; border-radius: 10px; padding: 5px 10px; margin: 2px 0 8px; max-width: 100%; overflow-wrap: anywhere; }
+.guide-note { font-size: 14.5px; line-height: 1.5; color: var(--ink); margin: 0 0 12px; }
+.ex-list { display: flex; flex-direction: column; gap: 10px; }
+.ex-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border-radius: 14px; background: #faf5ec; border: 1px solid var(--line); }
+.ex-body { flex: 1; min-width: 0; }
+.ex-zh { font-size: 19px; font-weight: 700; line-height: 1.4; color: var(--ink); font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "PingFang TC", "Noto Sans TC", sans-serif; }
+.ex-py { font-size: 14.5px; font-weight: 600; color: var(--red); margin-top: 2px; line-height: 1.4; }
+.ex-en { font-size: 13.5px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+.ex-audio { flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--red-soft); color: var(--red); display: grid; place-items: center; }
+.ex-audio .ico { width: 18px; height: 18px; }
+
+.card-ex { margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: #faf5ec; border: 1px solid var(--line); text-align: left; width: 100%; }
+.card-ex-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.card-ex-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.card-ex .ex-zh { font-size: 16.5px; }
+.card-ex .ex-py { font-size: 13.5px; }
+.card-ex .ex-en { font-size: 13px; }
+.card-ex .ex-audio { width: 32px; height: 32px; }
+
+.levels-progress { padding: 16px; margin-bottom: 14px; }
+.levels-progress h2 { font-size: 18px; margin: 0 0 10px; }
+.lvl-prog-row { width: 100%; text-align: left; background: transparent; border: 0; padding: 8px 4px; border-radius: 12px; display: block; cursor: pointer; }
+.lvl-prog-row.active { background: #faf3e6; padding: 8px 10px; margin: 0 -6px; width: calc(100% + 12px); }
+.lvl-prog-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; margin-bottom: 5px; gap: 8px; }
+.lvl-prog-top strong { color: var(--ink); }
+.lvl-prog-top span { color: var(--muted); font-size: 13px; }
+
+.loading-card { padding: 28px 18px; text-align: center; }
+.loading-card p { margin: 6px 0 0; }

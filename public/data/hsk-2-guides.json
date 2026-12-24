@@ -1,0 +1,1163 @@
+[
+  {
+    "lesson": 1,
+    "grammarTitle": "Conditionals & Contrast (如果…就… / 但…)",
+    "grammarNote": "Use 如果 (rúguǒ, 'if') in the first clause and 就 (jiù, 'then') before the verb in the second clause. Use 已经 (yǐjīng, 'already') right before the verb phrase.",
+    "pattern": "如果 + Condition, Subject + 就 + Result / 已经 + Verb + 了",
+    "examples": [
+      {
+        "hanzi": "如果你已经准备好了，我们就这样开始吧。",
+        "traditional": "如果你已經準備好了，我們就這樣開始吧。",
+        "pinyin": "Rúguǒ nǐ yǐjīng zhǔnbèi hǎo le, wǒmen jiù zhèyàng kāishǐ ba.",
+        "english": "If you're already ready, let's start like this.",
+        "words": [
+          "如果",
+          "已经",
+          "这样"
+        ]
+      },
+      {
+        "hanzi": "这件事有点儿难，但让我自己试试吧。",
+        "traditional": "這件事有點兒難，但讓我自己試試吧。",
+        "pinyin": "Zhè jiàn shì yǒudiǎnr nán, dàn ràng wǒ zìjǐ shìshi ba.",
+        "english": "This is a bit hard, but let me try it myself.",
+        "words": [
+          "但",
+          "让",
+          "自己"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 2,
+    "grammarTitle": "Giving Opinions & Advice (我认为 / 应该 / 所以)",
+    "grammarNote": "Introduce your viewpoint politely with 我认为 (wǒ rènwéi, 'I think/believe'), give advice with 应该 (yīnggāi, 'should'), and state results with 所以 (suǒyǐ, 'therefore').",
+    "pattern": "我认为 + Clause / Subject + 应该 + Verb",
+    "examples": [
+      {
+        "hanzi": "我认为你应该带一把伞，所以别忘了。",
+        "traditional": "我認為你應該帶一把傘，所以別忘了。",
+        "pinyin": "Wǒ rènwéi nǐ yīnggāi dài yì bǎ sǎn, suǒyǐ bié wàng le.",
+        "english": "I think you should bring an umbrella, so don't forget.",
+        "words": [
+          "认为",
+          "应该",
+          "带",
+          "所以"
+        ]
+      },
+      {
+        "hanzi": "这位老师像朋友一样关心我们。",
+        "traditional": "這位老師像朋友一樣關心我們。",
+        "pinyin": "Zhè wèi lǎoshī xiàng péngyou yíyàng guānxīn wǒmen.",
+        "english": "This teacher cares about us just like a friend.",
+        "words": [
+          "位",
+          "像"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 3,
+    "grammarTitle": "Adding Emphasis & Sequence (而且 / 必须 / 然后)",
+    "grammarNote": "Use 而且 (érqiě, 'moreover') to add a stronger point, 必须 (bìxū, 'must') for strict necessity, and 然后 (ránhòu, 'then/afterwards') to connect actions in order.",
+    "pattern": "Clause 1, 而且 + Clause 2 / 先…, 然后…",
+    "examples": [
+      {
+        "hanzi": "这条路很长，而且我们必须先办完这件事情，然后再走。",
+        "traditional": "這條路很長，而且我們必須先辦完這件事情，然後再走。",
+        "pinyin": "Zhè tiáo lù hěn cháng, érqiě wǒmen bìxū xiān bàn wán zhè jiàn shìqing, ránhòu zài zǒu.",
+        "english": "This road is long, and we must finish this matter first and then leave.",
+        "words": [
+          "条",
+          "长",
+          "而且",
+          "必须",
+          "事情",
+          "然后"
+        ]
+      },
+      {
+        "hanzi": "所有其他同学都觉得他能成为好医生。",
+        "traditional": "所有其他同學都覺得他能成為好醫生。",
+        "pinyin": "Suǒyǒu qítā tóngxué dōu juéde tā néng chéngwéi hǎo yīshēng.",
+        "english": "All the other classmates feel he can become a great doctor.",
+        "words": [
+          "所有",
+          "其他",
+          "成为",
+          "感觉"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 4,
+    "grammarTitle": "Choices with 或者 & Result Complement 完",
+    "grammarNote": "Use 或者 (huòzhě, 'or') in statements (save 还是 for questions). Attach 完 (wán) directly after a verb to mean 'finish doing' (做完 = finish doing).",
+    "pattern": "A 或者 B / Verb + 完 + 了",
+    "examples": [
+      {
+        "hanzi": "这个机会很不错，你可以参加或者再想想。",
+        "traditional": "這個機會很不錯，你可以參加或者再想想。",
+        "pinyin": "Zhège jīhuì hěn búcuò, nǐ kěyǐ cānjiā huòzhě zài xiǎngxiang.",
+        "english": "This opportunity is quite good; you can join or think it over.",
+        "words": [
+          "机会",
+          "不错",
+          "参加",
+          "或者"
+        ]
+      },
+      {
+        "hanzi": "我已经完全写完了，结果也很安全。",
+        "traditional": "我已經完全寫完了，結果也很安全。",
+        "pinyin": "Wǒ yǐjīng wánquán xiě wán le, jiéguǒ yě hěn ānquán.",
+        "english": "I've completely finished writing, and the outcome is safe too.",
+        "words": [
+          "完全",
+          "完",
+          "结果",
+          "安全"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 5,
+    "grammarTitle": "Although (虽然…但是…) & As Long As (只要…就…)",
+    "grammarNote": "Mandarin pairs conjunctions in both clauses: 虽然 (although) pairs with 但是 (but), and 只要 (as long as) pairs with 就 (then).",
+    "pattern": "虽然…, 但是… / 只要…, 就…",
+    "examples": [
+      {
+        "hanzi": "虽然我们的看法不同，但我接受你的原因。",
+        "traditional": "雖然我們的看法不同，但我接受你的原因。",
+        "pinyin": "Suīrán wǒmen de kànfǎ bùtóng, dàn wǒ jiēshòu nǐ de yuányīn.",
+        "english": "Although our views differ, I accept your reason.",
+        "words": [
+          "虽然",
+          "不同",
+          "接受",
+          "原因"
+        ]
+      },
+      {
+        "hanzi": "只要每天练习二十分钟，人们就能进步。",
+        "traditional": "只要每天練習二十分鐘，人們就能進步。",
+        "pinyin": "Zhǐyào měitiān liànxí èrshí fēnzhōng, rénmen jiù néng jìnbù.",
+        "english": "As long as you practice twenty minutes a day, you can improve.",
+        "words": [
+          "只要",
+          "分钟",
+          "人们"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 6,
+    "grammarTitle": "Past Time with 以前 & Result Complement 掉",
+    "grammarNote": "Put 以前 (yǐqián, 'before/in the past') after an event or by itself at the start of a sentence. Add 掉 (diào) after a verb to mean 'away/off/completely' (忘掉 = forget completely).",
+    "pattern": "Event + 以前 / Verb + 掉",
+    "examples": [
+      {
+        "hanzi": "离开以前，他讲了一个特别好的办法。",
+        "traditional": "離開以前，他講了一個特別好的辦法。",
+        "pinyin": "Líkāi yǐqián, tā jiǎng le yí gè tèbié hǎo de bànfǎ.",
+        "english": "Before leaving, he explained an especially good method.",
+        "words": [
+          "离开",
+          "以前",
+          "讲",
+          "特别",
+          "办法"
+        ]
+      },
+      {
+        "hanzi": "这只是问题的一部分，真正要改变的还很多。",
+        "traditional": "這只是問題的一部分，真正要改變的還很多。",
+        "pinyin": "Zhè zhǐ shì wèntí de yí bùfen, zhēnzhèng yào gǎibiàn de hái hěn duō.",
+        "english": "This is only part of the problem; what truly needs to change is still a lot.",
+        "words": [
+          "部分",
+          "真正",
+          "改变"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 7,
+    "grammarTitle": "Uncertainty with 也许 & Recent Time with 最近",
+    "grammarNote": "Put 也许 (yěxǔ, 'maybe/perhaps') before the subject or before the verb. 最近 (zuìjìn, 'recently') goes at the start of the sentence or right after the subject.",
+    "pattern": "也许 + Clause / 最近 + Subject + Verb",
+    "examples": [
+      {
+        "hanzi": "最近我收到了一份很重要的活动信息。",
+        "traditional": "最近我收到了一份很重要的活動信息。",
+        "pinyin": "Zuìjìn wǒ shōudào le yí fèn hěn zhòngyào de huódòng xìnxī.",
+        "english": "Recently I received a very important piece of event information.",
+        "words": [
+          "最近",
+          "份",
+          "活动",
+          "信息"
+        ]
+      },
+      {
+        "hanzi": "这句话也许会永远影响我。",
+        "traditional": "這句話也許會永遠影響我。",
+        "pinyin": "Zhè jù huà yěxǔ huì yǒngyuǎn yǐngxiǎng wǒ.",
+        "english": "This sentence might influence me forever.",
+        "words": [
+          "句",
+          "也许",
+          "永远",
+          "影响"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 8,
+    "grammarTitle": "Directional Verbs 过来 & 带来 + Vehicle Counter 辆",
+    "grammarNote": "Adding 来 (lái) to a verb means movement toward the speaker: 过来 (come over here), 带来 (bring here). Use 辆 (liàng) for cars, bikes, and buses.",
+    "pattern": "Verb + 来 (toward speaker) / Number + 辆 + Vehicle",
+    "examples": [
+      {
+        "hanzi": "你快过来看看，这辆新车真让我开心！",
+        "traditional": "你快過來看看，這輛新車真讓我開心！",
+        "pinyin": "Nǐ kuài guòlái kànkan, zhè liàng xīn chē zhēn ràng wǒ kāixīn!",
+        "english": "Come over and take a look—this new car really makes me happy!",
+        "words": [
+          "过来",
+          "辆",
+          "开心"
+        ]
+      },
+      {
+        "hanzi": "他的行动给大家带来了好消息，我都懂了。",
+        "traditional": "他的行動給大家帶來了好消息，我都懂了。",
+        "pinyin": "Tā de xíngdòng gěi dàjiā dàilái le hǎo xiāoxi, wǒ dōu dǒng le.",
+        "english": "His action brought everyone good news; I understand now.",
+        "words": [
+          "行动",
+          "带来",
+          "懂"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 9,
+    "grammarTitle": "Casual Degree Adverb 挺…的 & 好像 ('Seems Like')",
+    "grammarNote": "In spoken Mandarin, 挺 + Adjective + 的 (tǐng ... de, 'quite/pretty') sounds much more natural than 很. Use 好像 (hǎoxiàng) for 'it seems like / looks like'.",
+    "pattern": "挺 + Adjective + 的 / 好像 + Clause",
+    "examples": [
+      {
+        "hanzi": "这家餐厅的服务挺好的，我很愿意再来。",
+        "traditional": "這家餐廳的服務挺好的，我很願意再來。",
+        "pinyin": "Zhè jiā cāntīng de fúwù tǐng hǎo de, wǒ hěn yuànyì zài lái.",
+        "english": "This restaurant's service is pretty great; I'm glad to come back.",
+        "words": [
+          "服务",
+          "挺",
+          "愿意"
+        ]
+      },
+      {
+        "hanzi": "我好像在哪里听过这首音乐，真感谢你告诉我！",
+        "traditional": "我好像在哪裡聽過這首音樂，真感謝你告訴我！",
+        "pinyin": "Wǒ hǎoxiàng zài nǎlǐ tīngguo zhè shǒu yīnyuè, zhēn gǎnxiè nǐ gàosu wǒ!",
+        "english": "It seems like I've heard this music somewhere before—thank you for telling me!",
+        "words": [
+          "好像",
+          "音乐",
+          "感谢"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 10,
+    "grammarTitle": "Sudden Realization with 原来 & Everyday 一般",
+    "grammarNote": "Use 原来 (yuánlái, 'so it turns out / originally') when you discover the truth behind something. 一般 (yìbān) means 'usually/generally' before a verb, or 'so-so' as an adjective.",
+    "pattern": "原来 + Clause / 一般 + Verb",
+    "examples": [
+      {
+        "hanzi": "原来这只小猫是你的，它真可爱！",
+        "traditional": "原來這隻小貓是你的，它真可愛！",
+        "pinyin": "Yuánlái zhè zhī xiǎomāo shì nǐ de, tā zhēn kě'ài!",
+        "english": "So this kitten is yours—it's so cute!",
+        "words": [
+          "原来",
+          "可爱"
+        ]
+      },
+      {
+        "hanzi": "欢迎来我家做客！我一般不喝酒。",
+        "traditional": "歡迎來我家做客！我一般不喝酒。",
+        "pinyin": "Huānyíng lái wǒ jiā zuòkè! Wǒ yìbān bù hē jiǔ.",
+        "english": "Welcome to visit my home! I generally don't drink alcohol.",
+        "words": [
+          "欢迎",
+          "一般",
+          "酒"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 11,
+    "grammarTitle": "Frequency with 经常 & Only Option with 只能",
+    "grammarNote": "Put 经常 (jīngcháng, 'often') right before the verb. Use 只能 (zhǐnéng, 'can only / have no choice but to') when there's just one option left.",
+    "pattern": "Subject + 经常 + Verb / Subject + 只能 + Verb",
+    "examples": [
+      {
+        "hanzi": "我上班经常经过那个漂亮的公园。",
+        "traditional": "我上班經常經過那個漂亮的公園。",
+        "pinyin": "Wǒ shàngbān jīngcháng jīngguò nàge piàoliang de gōngyuán.",
+        "english": "On my way to work I often pass by that pretty park.",
+        "words": [
+          "经常",
+          "经过",
+          "漂亮"
+        ]
+      },
+      {
+        "hanzi": "别怕，错了我只能重新做一遍。",
+        "traditional": "別怕，錯了我只能重新做一遍。",
+        "pinyin": "Bié pà, cuò le wǒ zhǐnéng chóngxīn zuò yí biàn.",
+        "english": "Don't worry—if it's wrong I can just redo it once.",
+        "words": [
+          "怕",
+          "只能",
+          "重新"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 12,
+    "grammarTitle": "Gradual Change with 越来越 ('More and More')",
+    "grammarNote": "Put 越来越 (yuèláiyuè) right before an adjective or feeling verb to express steady change over time—no 很 needed!",
+    "pattern": "Subject + 越来越 + Adjective / Feeling Verb",
+    "examples": [
+      {
+        "hanzi": "身边的朋友越来越多了，我也有了不少好意见。",
+        "traditional": "身邊的朋友越來越多了，我也有了不少好意見。",
+        "pinyin": "Shēnbiān de péngyou yuèláiyuè duō le, wǒ yě yǒu le bùshǎo hǎo yìjiàn.",
+        "english": "I have more and more friends around me, and quite a few good suggestions too.",
+        "words": [
+          "身边",
+          "越来越",
+          "不少",
+          "意见"
+        ]
+      },
+      {
+        "hanzi": "这个词是什么意思？我查一下。",
+        "traditional": "這個詞是什麼意思？我查一下。",
+        "pinyin": "Zhège cí shì shénme yìsi? Wǒ chá yíxià.",
+        "english": "What does this word mean? Let me look it up.",
+        "words": [
+          "意思",
+          "查"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 13,
+    "grammarTitle": "Strong Degree with 十分 ('Very / Fully')",
+    "grammarNote": "十分 (shífēn) means 'very/extremely'—a slightly more expressive alternative to 很 or 非常, placed right before an adjective.",
+    "pattern": "Subject + 十分 + Adjective",
+    "examples": [
+      {
+        "hanzi": "这里的条件十分好，年轻人也很喜欢。",
+        "traditional": "這裡的條件十分好，年輕人也很喜歡。",
+        "pinyin": "Zhèlǐ de tiáojiàn shífēn hǎo, niánqīngrén yě hěn xǐhuan.",
+        "english": "The conditions here are really great, and young people like it too.",
+        "words": [
+          "条件",
+          "十分",
+          "年轻"
+        ]
+      },
+      {
+        "hanzi": "夜深了，早点儿休息吧，晚安！",
+        "traditional": "夜深了，早點兒休息吧，晚安！",
+        "pinyin": "Yè shēn le, zǎodiǎnr xiūxi ba, wǎn'ān!",
+        "english": "It's late at night—get some rest early, good night!",
+        "words": [
+          "夜",
+          "晚安"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 14,
+    "grammarTitle": "Result Complement 到 (收到) & 够 ('Enough')",
+    "grammarNote": "Adding 到 (dào) to a verb shows reaching a goal: 收到 (received), 找到 (found). 够 (gòu, 'enough') can stand as a predicate ('时间够了') or precede a verb.",
+    "pattern": "Verb + 到 / Noun + 够(了)",
+    "examples": [
+      {
+        "hanzi": "我收到你的信了，谢谢你一直关心我！",
+        "traditional": "我收到你的信了，謝謝你一直關心我！",
+        "pinyin": "Wǒ shōudào nǐ de xìn le, xièxie nǐ yìzhí guānxīn wǒ!",
+        "english": "I received your letter—thank you for always caring about me!",
+        "words": [
+          "收到",
+          "关心"
+        ]
+      },
+      {
+        "hanzi": "这正是我们想要的教育方向。",
+        "traditional": "這正是我們想要的教育方向。",
+        "pinyin": "Zhè zhèngshì wǒmen xiǎng yào de jiàoyù fāngxiàng.",
+        "english": "This is precisely the educational direction we want.",
+        "words": [
+          "正是",
+          "教育",
+          "方向"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 15,
+    "grammarTitle": "Hearsay with 听说 ('Heard That') & Habits (习惯)",
+    "grammarNote": "Open a sentence with 听说 (tīngshuō, 'I heard that...') to share news you heard from others. 习惯 works as both a noun ('a habit') and a verb ('to be used to').",
+    "pattern": "听说 + Clause / 习惯 + Noun or Verb",
+    "examples": [
+      {
+        "hanzi": "听说这个周末有一个国际科学展，你去吗？",
+        "traditional": "聽說這個週末有一個國際科學展，你去嗎？",
+        "pinyin": "Tīngshuō zhège zhōumò yǒu yí gè guójì kēxuézhǎn, nǐ qù ma?",
+        "english": "I heard there's an international science expo this weekend—are you going?",
+        "words": [
+          "听说",
+          "周末",
+          "国际",
+          "科学"
+        ]
+      },
+      {
+        "hanzi": "我习惯早上喝茶，这样心情会很好。",
+        "traditional": "我習慣早上喝茶，這樣心情會很好。",
+        "pinyin": "Wǒ xíguàn zǎoshang hē chá, zhèyàng xīnqíng huì hěn hǎo.",
+        "english": "I'm used to drinking tea in the morning; it puts me in a great mood.",
+        "words": [
+          "习惯",
+          "心情"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 16,
+    "grammarTitle": "Plans with 打算 & Inclusive 咱们 ('We / Us')",
+    "grammarNote": "Use 打算 (dǎsuàn, 'plan to') before a verb for concrete plans. 咱们 (zánmen) means 'we' specifically INCLUDING the person you are talking to.",
+    "pattern": "Subject + 打算 + Verb / 怎么办？",
+    "examples": [
+      {
+        "hanzi": "咱们打算下个月举行一次活动，你有什么想法？",
+        "traditional": "咱們打算下個月舉行一次活動，你有什麼想法？",
+        "pinyin": "Zánmen dǎsuàn xià gè yuè jǔxíng yí cì huódòng, nǐ yǒu shénme xiǎngfǎ?",
+        "english": "We're planning to hold an event next month—what ideas do you have?",
+        "words": [
+          "咱们",
+          "打算",
+          "举行",
+          "想法"
+        ]
+      },
+      {
+        "hanzi": "时间不够了，怎么办？别着急，小心一点儿。",
+        "traditional": "時間不夠了，怎麼辦？別著急，小心一點兒。",
+        "pinyin": "Shíjiān búgòu le, zěnmebàn? Bié zháojí, xiǎoxīn yìdiǎnr.",
+        "english": "We're running out of time—what should we do? Don't panic, just be careful.",
+        "words": [
+          "不够",
+          "怎么办",
+          "小心"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 17,
+    "grammarTitle": "Recalling with 想起 & Measure Word 封 for Letters",
+    "grammarNote": "想起 (xiǎngqǐ) means 'to suddenly remember/recall'. Use 封 (fēng) to count letters or emails (一封信).",
+    "pattern": "想起 + Person / Thing / Number + 封 + 信",
+    "examples": [
+      {
+        "hanzi": "我突然想起还没写完那封信，纸在哪儿？",
+        "traditional": "我突然想起還沒寫完那封信，紙在哪兒？",
+        "pinyin": "Wǒ tūrán xiǎngqǐ hái méi xiě wán nà fēng xìn, zhǐ zài nǎr?",
+        "english": "I suddenly remembered I haven't finished that letter—where's the paper?",
+        "words": [
+          "想起",
+          "封",
+          "纸"
+        ]
+      },
+      {
+        "hanzi": "他取得了很好的成绩，天上的蓝鸟也在飞。",
+        "traditional": "他取得了很好的成績，天上的藍鳥也在飛。",
+        "pinyin": "Tā qǔdé le hěn hǎo de chéngjì, tiānshang de lán niǎo yě zài fēi.",
+        "english": "He achieved great results, and blue birds are flying in the sky.",
+        "words": [
+          "取得",
+          "蓝",
+          "鸟"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 18,
+    "grammarTitle": "Improving with 提高 & Articles Counter 篇",
+    "grammarNote": "提高 (tígāo, 'to raise/improve') takes abstract objects like 水平 (level), 成绩 (grades), or 速度 (speed). Use 篇 (piān) for essays, articles, or blog posts.",
+    "pattern": "提高 + Noun / Number + 篇 + Article",
+    "examples": [
+      {
+        "hanzi": "这篇关于交通的文章帮助我提高了中文水平。",
+        "traditional": "這篇關於交通的文章幫助我提高了中文水平。",
+        "pinyin": "Zhè piān guānyú jiāotōng de wénzhāng bāngzhù wǒ tígāo le Zhōngwén shuǐpíng.",
+        "english": "This article about transportation helped me improve my Chinese level.",
+        "words": [
+          "篇",
+          "交通",
+          "提高"
+        ]
+      },
+      {
+        "hanzi": "我们马上出发吧，出口就在前面，味道真香！",
+        "traditional": "我們馬上出發吧，出口就在前面，味道真香！",
+        "pinyin": "Wǒmen mǎshàng chūfā ba, chūkǒu jiù zài qiánmiàn, wèidao zhēn xiāng!",
+        "english": "Let's head out right away—the exit is just ahead, and it smells delicious!",
+        "words": [
+          "出发",
+          "出口",
+          "味道"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 19,
+    "grammarTitle": "Exclamations with 多么 ('How...!') & 什么样 ('What Kind')",
+    "grammarNote": "Put 多么 (duōme) before an adjective for heartfelt exclamations ('How beautiful!'). Ask 'what kind of...' with 什么样的 + Noun.",
+    "pattern": "多么 + Adjective (+ 啊) / 什么样的 + Noun",
+    "examples": [
+      {
+        "hanzi": "地球上的语言和颜色是多么丰富啊！",
+        "traditional": "地球上的語言和顏色是多麼豐富啊！",
+        "pinyin": "Dìqiú shàng de yǔyán hé yánsè shì duōme fēngfù a!",
+        "english": "How rich the languages and colors on Earth are!",
+        "words": [
+          "地球",
+          "语言",
+          "颜色",
+          "多么"
+        ]
+      },
+      {
+        "hanzi": "大部分学生都喜欢在这个网站看成绩。",
+        "traditional": "大部分學生都喜歡在這個網站看成績。",
+        "pinyin": "Dàbùfen xuésheng dōu xǐhuan zài zhège wǎngzhàn kàn chéngjì.",
+        "english": "Most students like checking their grades on this website.",
+        "words": [
+          "大部分",
+          "网站",
+          "成绩"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 20,
+    "grammarTitle": "Anytime with 随时 & Fitting with 合适",
+    "grammarNote": "Put 随时 (suíshí, 'at any time') before the verb. 合适 (héshì, 'suitable/fitting') works for clothes, times, jobs, and people.",
+    "pattern": "随时 + Verb / Subject + 很合适",
+    "examples": [
+      {
+        "hanzi": "大多数高中生都学英语，有问题可以随时问我。",
+        "traditional": "大多數高中生都學英語，有問題可以隨時問我。",
+        "pinyin": "Dàduōshù gāozhōngshēng dōu xué Yīngyǔ, yǒu wèntí kěyǐ suíshí wèn wǒ.",
+        "english": "Most high school students study English; feel free to ask me anytime.",
+        "words": [
+          "大多数",
+          "高中",
+          "英语",
+          "随时"
+        ]
+      },
+      {
+        "hanzi": "这里空气真好，这个时间也挺合适的。",
+        "traditional": "這裡空氣真好，這個時間也挺合適的。",
+        "pinyin": "Zhèlǐ kōngqì zhēn hǎo, zhège shíjiān yě tǐng héshì de.",
+        "english": "The air here is great, and this time is quite suitable too.",
+        "words": [
+          "空气",
+          "合适",
+          "随便"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 21,
+    "grammarTitle": "Informal 'If' with …的话 & Already Long Ago (早就)",
+    "grammarNote": "In spoken Mandarin, putting 的话 (de huà) at the END of a condition clause means 'if...' (with or without 如果 at the start). 早就 (zǎojiù) emphasizes 'long ago / already'.",
+    "pattern": "(如果) + Condition + 的话, Result / 早就 + Verb + 了",
+    "examples": [
+      {
+        "hanzi": "如果你有不同观点的话，可以公平地提出来。",
+        "traditional": "如果你有不同觀點的話，可以公平地提出來。",
+        "pinyin": "Rúguǒ nǐ yǒu bùtóng guāndiǎn de huà, kěyǐ gōngpíng de tíchūlái.",
+        "english": "If you have a different viewpoint, you can bring it up fairly.",
+        "words": [
+          "的话",
+          "观点",
+          "公平"
+        ]
+      },
+      {
+        "hanzi": "他早就看完今天的报纸，骑车去河边了。",
+        "traditional": "他早就看完今天的報紙，騎車去河邊了。",
+        "pinyin": "Tā zǎojiù kàn wán jīntiān de bàozhǐ, qíchē qù hébiān le.",
+        "english": "He finished reading today's newspaper long ago and biked to the river.",
+        "words": [
+          "早就",
+          "报纸",
+          "骑",
+          "河"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 22,
+    "grammarTitle": "Colors (黑色 / 绿色) & Building Confidence (有信心)",
+    "grammarNote": "Add 色 (sè) to color words when describing nouns (黑色的车, 绿色的树). Say 对…有信心 (duì ... yǒu xìnxīn) for 'have confidence in...'.",
+    "pattern": "对 + Target + 有信心 / Color + 的 + Noun",
+    "examples": [
+      {
+        "hanzi": "我穿黑色的外套，沿着这条绿色道路去旅行。",
+        "traditional": "我穿黑色的外套，沿著這條綠色道路去旅行。",
+        "pinyin": "Wǒ chuān hēisè de wàitào, yánzhe zhè tiáo lǜsè dàolù qù lǚxíng.",
+        "english": "I'm wearing a black coat and traveling along this green road.",
+        "words": [
+          "黑色",
+          "绿色",
+          "道路",
+          "旅行"
+        ]
+      },
+      {
+        "hanzi": "他对这次考试很有信心，不是故意迟到的。",
+        "traditional": "他對這次考試很有信心，不是故意遲到的。",
+        "pinyin": "Tā duì zhè cì kǎoshì hěn yǒu xìnxīn, búshì gùyì chídào de.",
+        "english": "He is very confident about this exam and wasn't late on purpose.",
+        "words": [
+          "信心",
+          "故意"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 23,
+    "grammarTitle": "Benefits (对…有好处) & School Life Vocabulary",
+    "grammarNote": "Use 对 + Person/Thing + 有好处 (yǒu hǎochu) to say something is good for someone. 旅游 (lǚyóu) focuses on sightseeing/vacationing.",
+    "pattern": "A + 对 + B + 有好处",
+    "examples": [
+      {
+        "hanzi": "多读中文小说对学习有很多好处。",
+        "traditional": "多讀中文小說對學習有很多好處。",
+        "pinyin": "Duō dú Zhōngwén xiǎoshuō duì xuéxí yǒu hěn duō hǎochu.",
+        "english": "Reading more Chinese novels has many benefits for studying.",
+        "words": [
+          "小说",
+          "好处"
+        ]
+      },
+      {
+        "hanzi": "家长和教师都很关心学生的作业和理想。",
+        "traditional": "家長和教師都很關心學生的作業和理想。",
+        "pinyin": "Jiāzhǎng hé jiàoshī dōu hěn guānxīn xuésheng de zuòyè hé lǐxiǎng.",
+        "english": "Both parents and teachers care deeply about students' homework and ideals.",
+        "words": [
+          "家长",
+          "教师",
+          "作业",
+          "理想"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 24,
+    "grammarTitle": "Giving Examples (比如说) & Polite Excuse Me (不好意思)",
+    "grammarNote": "Use 比如说 (bǐrú shuō, 'for example') to introduce concrete examples. 不好意思 (bù hǎoyìsi) is the #1 everyday phrase for 'excuse me / sorry to bother you / I'm embarrassed'.",
+    "pattern": "比如说 + Example / 不好意思, + Request",
+    "examples": [
+      {
+        "hanzi": "不好意思，请问我可以把这份礼物送给客人吗？",
+        "traditional": "不好意思，請問我可以把這份禮物送給客人嗎？",
+        "pinyin": "Bù hǎoyìsi, qǐngwèn wǒ kěyǐ bǎ zhè fèn lǐwù sònggěi kèrén ma?",
+        "english": "Excuse me, may I give this gift to the guest?",
+        "words": [
+          "不好意思",
+          "送给",
+          "客人"
+        ]
+      },
+      {
+        "hanzi": "我平时喜欢运动，比如说跑步和游泳。",
+        "traditional": "我平時喜歡運動，比如說跑步和游泳。",
+        "pinyin": "Wǒ píngshí xǐhuan yùndòng, bǐrú shuō pǎobù hé yóuyǒng.",
+        "english": "I usually like working out—for example, running and swimming.",
+        "words": [
+          "平时",
+          "比如说"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 25,
+    "grammarTitle": "'Besides / Except' with 除了…以外",
+    "grammarNote": "Wrap an item with 除了…以外 (chúle ... yǐwài). Follow with 都 for 'except' or 还/也 for 'in addition to'.",
+    "pattern": "除了 + A + 以外, Subject + 还 / 都 + Verb",
+    "examples": [
+      {
+        "hanzi": "除了坐地铁以外，我早晨出门也常走路。",
+        "traditional": "除了坐地鐵以外，我早晨出門也常走路。",
+        "pinyin": "Chúle zuò dìtiě yǐwài, wǒ zǎochén chūmén yě cháng zǒulù.",
+        "english": "Besides taking the subway, I also often walk when heading out in the morning.",
+        "words": [
+          "以外",
+          "地铁",
+          "早晨",
+          "出门"
+        ]
+      },
+      {
+        "hanzi": "这位作家书里的图片和做法都很有意思。",
+        "traditional": "這位作家書裡的圖片和做法都很有意思。",
+        "pinyin": "Zhè wèi zuòjiā shū lǐ de túpiàn hé zuòfǎ dōu hěn yǒuyìsi.",
+        "english": "The pictures and approaches in this author's book are all very interesting.",
+        "words": [
+          "作家",
+          "图片",
+          "做法",
+          "有意思"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 26,
+    "grammarTitle": "Large Numbers with 亿 & Speaking Loudly (大声)",
+    "grammarNote": "亿 (yì) equals 100 million (10,000 × 10,000). Put 大声 (dàshēng, 'loudly') before a speaking verb to tell someone to speak up.",
+    "pattern": "大声 + Verb / Number + 亿",
+    "examples": [
+      {
+        "hanzi": "请大家大声读这段对话，校长也在听。",
+        "traditional": "請大家大聲讀這段對話，校長也在聽。",
+        "pinyin": "Qǐng dàjiā dàshēng dú zhè duàn duìhuà, xiàozhǎng yě zài tīng.",
+        "english": "Please read this dialogue aloud—the principal is listening too.",
+        "words": [
+          "大声",
+          "对话",
+          "校长"
+        ]
+      },
+      {
+        "hanzi": "冬天云很多，在这儿不能随便停车。",
+        "traditional": "冬天雲很多，在這兒不能隨便停車。",
+        "pinyin": "Dōngtiān yún hěn duō, zài zhèr bù néng suíbiàn tíngchē.",
+        "english": "There are lots of clouds in winter, and you can't just park anywhere here.",
+        "words": [
+          "冬天",
+          "云",
+          "停车"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 27,
+    "grammarTitle": "Looking Ahead with 今后 & Emphasizing with 大大",
+    "grammarNote": "今后 (jīnhòu, 'from now on') opens a forward-looking plan. 大大 (dàdà, 'greatly') precedes verbs like 提高 (improve) or 增加 (increase).",
+    "pattern": "今后 + Subject + Verb / 大大 + Verb",
+    "examples": [
+      {
+        "hanzi": "今后我会更加重视健康，每天打篮球后都洗澡。",
+        "traditional": "今後我會更加重視健康，每天打籃球後都洗澡。",
+        "pinyin": "Jīnhòu wǒ huì gèngjiā zhòngshì jiànkāng, měitiān dǎ lánqiú hòu dōu xǐzǎo.",
+        "english": "From now on I'll value my health even more and shower after playing basketball every day.",
+        "words": [
+          "今后",
+          "重视",
+          "篮球",
+          "洗澡"
+        ]
+      },
+      {
+        "hanzi": "这位姓李的科学家大大提高了实验速度，晚餐我们一起庆祝。",
+        "traditional": "這位姓李的科學家大大提高了實驗速度，晚餐我們一起慶祝。",
+        "pinyin": "Zhè wèi xìng Lǐ de kēxuéjiā dàdà tígāo le shíyàn sùdù, wǎncān wǒmen yìqǐ qìngzhù.",
+        "english": "This scientist surnamed Li greatly increased the experiment's speed—let's celebrate at dinner.",
+        "words": [
+          "姓",
+          "科学家",
+          "大大",
+          "晚餐"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 28,
+    "grammarTitle": "'Not Only… But Also…' (不但…而且…)",
+    "grammarNote": "Connect two positive or parallel qualities with 不但 (búdàn, 'not only') in the first clause and 而且 (érqiě, 'but also') in the second.",
+    "pattern": "Subject + 不但…, 而且…",
+    "examples": [
+      {
+        "hanzi": "对面那家店不但东西便宜，而且可以用信用卡。",
+        "traditional": "對面那家店不但東西便宜，而且可以用信用卡。",
+        "pinyin": "Duìmiàn nà jiā diàn búdàn dōngxi piányi, érqiě kěyǐ yòng xìnyòngkǎ.",
+        "english": "The shop across the street is not only inexpensive, it also accepts credit cards.",
+        "words": [
+          "对面",
+          "不但",
+          "信用卡"
+        ]
+      },
+      {
+        "hanzi": "他平常很爱讲笑话，半夜天气有点儿凉。",
+        "traditional": "他平常很愛講笑話，半夜天氣有點兒涼。",
+        "pinyin": "Tā píngcháng hěn ài jiǎng xiàohua, bànyè tiānqì yǒudiǎnr liáng.",
+        "english": "He normally loves telling jokes, and the weather gets a bit cool at midnight.",
+        "words": [
+          "平常",
+          "笑话",
+          "半夜",
+          "凉"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 29,
+    "grammarTitle": "Sudden Events with 忽然 & Seasons (春天)",
+    "grammarNote": "Put 忽然 (hūrán, 'suddenly') right before the verb (or before the subject) when something unexpected happens.",
+    "pattern": "Subject + 忽然 + Verb",
+    "examples": [
+      {
+        "hanzi": "春天假期里，我忽然想去超市买点儿吃的。",
+        "traditional": "春天假期裡，我忽然想去超市買點兒吃的。",
+        "pinyin": "Chūntiān jiàqī lǐ, wǒ hūrán xiǎng qù chāoshì mǎi diǎnr chī de.",
+        "english": "During spring break, I suddenly felt like going to the supermarket to buy snacks.",
+        "words": [
+          "春天",
+          "假期",
+          "忽然",
+          "超市"
+        ]
+      },
+      {
+        "hanzi": "球场里有很多座位，你先坐那把椅子吧。",
+        "traditional": "球場裡有很多座位，你先坐那把椅子吧。",
+        "pinyin": "Qiúchǎng lǐ yǒu hěn duō zuòwèi, nǐ xiān zuò nà bǎ yǐzi ba.",
+        "english": "There are plenty of seats at the court—take that chair first.",
+        "words": [
+          "球场",
+          "座位",
+          "椅子"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 30,
+    "grammarTitle": "Imminent Action with 快要…了 ('About To')",
+    "grammarNote": "Wrap a verb or event with 快要…了 (kuàiyào ... le) to say something is just about to happen—no specific time needed.",
+    "pattern": "Subject + 快要 + Verb + 了",
+    "examples": [
+      {
+        "hanzi": "快要上课了，大家快进教室吧，老师举个例子。",
+        "traditional": "快要上課了，大家快進教室吧，老師舉個例子。",
+        "pinyin": "Kuàiyào shàngkè le, dàjiā kuài jìn jiàoshì ba, lǎoshī jǔ gè lìzi.",
+        "english": "Class is about to start—hurry into the classroom, the teacher is giving an example.",
+        "words": [
+          "快要",
+          "教室",
+          "例子"
+        ]
+      },
+      {
+        "hanzi": "北方今晚多云，但还是能看见几颗星星。",
+        "traditional": "北方今晚多雲，但還是能看見幾顆星星。",
+        "pinyin": "Běifāng jīnwǎn duōyún, dàn háishi néng kànjiàn jǐ kē xīngxing.",
+        "english": "It's cloudy in the north tonight, yet you can still see a few stars.",
+        "words": [
+          "北方",
+          "多云",
+          "星星"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 31,
+    "grammarTitle": "Complaining About Habits with 老是 ('Always')",
+    "grammarNote": "老是 (lǎoshì, 'always/constantly') goes before the verb and usually carries a mildly frustrated or playful tone ('always forgetting!').",
+    "pattern": "Subject + 老是 + Verb",
+    "examples": [
+      {
+        "hanzi": "他这学期老是忘带大衣，这时候天已经冷了。",
+        "traditional": "他這學期老是忘帶大衣，這時候天已經冷了。",
+        "pinyin": "Tā zhè xuéqī lǎoshì wàng dài dàyī, zhè shíhou tiān yǐjīng lěng le.",
+        "english": "This semester he keeps forgetting his coat, and it's already cold by now.",
+        "words": [
+          "学期",
+          "老是",
+          "大衣",
+          "这时候"
+        ]
+      },
+      {
+        "hanzi": "路边有很多旅客在等出租车。",
+        "traditional": "路邊有很多旅客在等計程車。",
+        "pinyin": "Lùbiān yǒu hěn duō lǚkè zài děng chūzūchē.",
+        "english": "There are many travelers waiting for taxis along the roadside.",
+        "words": [
+          "路边",
+          "旅客",
+          "出租"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 32,
+    "grammarTitle": "Result Complement 出 (找出) & Classroom Actions",
+    "grammarNote": "Adding 出 (chū) after a verb means 'out / to uncover': 找出 (find out / pick out), 想出 (think up).",
+    "pattern": "Verb + 出 + Object",
+    "examples": [
+      {
+        "hanzi": "课堂上如果有问题请举手，我们一起找出答案。",
+        "traditional": "課堂上如果有問題請舉手，我們一起找出答案。",
+        "pinyin": "Kètáng shàng rúguǒ yǒu wèntí qǐng jǔshǒu, wǒmen yìqǐ zhǎochū dá'àn.",
+        "english": "If you have a question in class, please raise your hand and we'll find the answer together.",
+        "words": [
+          "课堂",
+          "举手",
+          "找出"
+        ]
+      },
+      {
+        "hanzi": "秋天我打算出国学习，现在每天认真复习，争取高分数。",
+        "traditional": "秋天我打算出國學習，現在每天認真複習，爭取高分數。",
+        "pinyin": "Qiūtiān wǒ dǎsuàn chūguó xuéxí, xiànzài měitiān rènzhēn fùxí, zhēngqǔ gāo fēnshù.",
+        "english": "I plan to study abroad in autumn, so I'm reviewing diligently every day for a high score.",
+        "words": [
+          "秋天",
+          "出国",
+          "复习",
+          "分数"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 33,
+    "grammarTitle": "Speaking Softly (小声) & Verb + 开 (走开)",
+    "grammarNote": "Pair 小声 (xiǎoshēng, 'quietly') with speaking verbs (小声说 = whisper). Adding 开 (kāi) to a motion verb means 'away/apart' (走开 = walk away).",
+    "pattern": "小声 + Verb / Verb + 开",
+    "examples": [
+      {
+        "hanzi": "在体育馆里见到老朋友，我们小声聊了很久。",
+        "traditional": "在體育館裡見到老朋友，我們小聲聊了很久。",
+        "pinyin": "Zài tǐyùguǎn lǐ jiàndào lǎo péngyou, wǒmen xiǎoshēng liáo le hěn jiǔ.",
+        "english": "I ran into an old friend at the gym and we chatted quietly for a long time.",
+        "words": [
+          "体育馆",
+          "老朋友",
+          "小声"
+        ]
+      },
+      {
+        "hanzi": "爷爷今天出院了，我记了笔记，晚上看菜单点些清淡的菜。",
+        "traditional": "爺爺今天出院了，我記了筆記，晚上看菜單點些清淡的菜。",
+        "pinyin": "Yéye jīntiān chūyuàn le, wǒ jì le bǐjì, wǎnshang kàn càidān diǎn xiē qīngdàn de cài.",
+        "english": "Grandpa was discharged from the hospital today; I took notes and will check the menu for light dishes tonight.",
+        "words": [
+          "出院",
+          "笔记",
+          "菜单"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 34,
+    "grammarTitle": "Directional Complement 进 (走进) & Everyday 请客",
+    "grammarNote": "Attach 进 (jìn, 'enter') to a motion verb to show going inside: 走进 (walk into). 请客 (qǐngkè) means 'to treat someone to a meal/drinks'.",
+    "pattern": "Verb + 进 + Place / Subject + 请客",
+    "examples": [
+      {
+        "hanzi": "今天天晴了，开学第一天班长走进教室就说他请客！",
+        "traditional": "今天天晴了，開學第一天班長走進教室就說他請客！",
+        "pinyin": "Jīntiān tiānqíng le, kāixué dì-yī tiān bānzhǎng zǒujìn jiàoshì jiù shuō tā qǐngkè!",
+        "english": "It cleared up today, and on the first day of school the class monitor walked into the classroom and said it's his treat!",
+        "words": [
+          "晴",
+          "开学",
+          "班长",
+          "走进",
+          "请客"
+        ]
+      },
+      {
+        "hanzi": "看电影前请把手机关机，里头很安静。",
+        "traditional": "看電影前請把手機關機，裡頭很安靜。",
+        "pinyin": "Kàn diànyǐng qián qǐng bǎ shǒujī guānjī, lǐtou hěn ānjìng.",
+        "english": "Please power off your phone before the movie; it's very quiet inside.",
+        "words": [
+          "关机",
+          "里头"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 35,
+    "grammarTitle": "有点儿 + Adjective & Meeting by Chance (碰见)",
+    "grammarNote": "Put 有点儿 (yǒudiǎnr, 'a bit') BEFORE an adjective—usually for something slightly undesirable (有点儿累, 有点儿远). 碰见 (pèngjiàn) means 'to bump into someone'.",
+    "pattern": "有点儿 + Adjective / 碰见 + Person",
+    "examples": [
+      {
+        "hanzi": "我在地铁站碰见了同学，一起去吃了饺子。",
+        "traditional": "我在地鐵站碰見了同學，一起去吃了餃子。",
+        "pinyin": "Wǒ zài dìtiězhàn pèngjiàn le tóngxué, yìqǐ qù chī le jiǎozi.",
+        "english": "I bumped into a classmate at the subway station and we went for dumplings together.",
+        "words": [
+          "地铁站",
+          "碰见",
+          "饺子"
+        ]
+      },
+      {
+        "hanzi": "公共汽车有点儿慢，我查一下字典再点快餐。",
+        "traditional": "公車有點兒慢，我查一下字典再點速食。",
+        "pinyin": "Gōnggòng qìchē yǒudiǎnr màn, wǒ chá yíxià zìdiǎn zài diǎn kuàicān.",
+        "english": "The bus is a bit slow; I'll check the dictionary and then order fast food.",
+        "words": [
+          "公共汽车",
+          "有点儿",
+          "字典",
+          "快餐"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 36,
+    "grammarTitle": "Wishing Safe Travels (一路顺风) & Describing Fluency (流利)",
+    "grammarNote": "Say 一路顺风 (yílù shùnfēng, literally 'fair winds all the way') to wish someone a safe trip. Use 难 + Verb (难听 = unpleasant to hear) as the opposite of 好 + Verb.",
+    "pattern": "祝你一路顺风！/ 说得很流利",
+    "examples": [
+      {
+        "hanzi": "她的中文说得很流利，也很容易交朋友。",
+        "traditional": "她的中文說得很流利，也很容易交朋友。",
+        "pinyin": "Tā de Zhōngwén shuō de hěn liúlì, yě hěn róngyì jiāo péngyou.",
+        "english": "She speaks Chinese very fluently and makes friends easily too.",
+        "words": [
+          "流利",
+          "交朋友"
+        ]
+      },
+      {
+        "hanzi": "今晚懒得去饭馆，点外卖吧！祝你明天一路顺风！",
+        "traditional": "今晚懶得去飯館，點外賣吧！祝你明天一路順風！",
+        "pinyin": "Jīnwǎn lǎnde qù fànguǎn, diǎn wàimài ba! Zhù nǐ míngtiān yílù shùnfēng!",
+        "english": "Too lazy to go to a restaurant tonight—let's order takeout! Wishing you a safe trip tomorrow!",
+        "words": [
+          "饭馆",
+          "外卖",
+          "一路顺风"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 37,
+    "grammarTitle": "Small Quantity (一点点) & Holiday Greetings (春节)",
+    "grammarNote": "一点点 (yìdiǎndiǎn, 'just a tiny bit') softens quantities or progress humbly. 春节 (Chūnjié) is Chinese New Year / Spring Festival.",
+    "pattern": "只有一点点 + Noun / 认真听讲",
+    "examples": [
+      {
+        "hanzi": "留学生们在课堂上认真听讲，春节快到了！",
+        "traditional": "留學生們在課堂上認真聽講，春節快到了！",
+        "pinyin": "Liúxuéshēngmen zài kètáng shàng rènzhēn tīngjiǎng, Chūnjié kuài dào le!",
+        "english": "The international students are listening attentively in class, and Spring Festival is almost here!",
+        "words": [
+          "留学生",
+          "听讲",
+          "春节"
+        ]
+      },
+      {
+        "hanzi": "今天阴天，我只吃了一点点药片，感觉好多了。",
+        "traditional": "今天陰天，我只吃了一點點藥片，感覺好多了。",
+        "pinyin": "Jīntiān yīntiān, wǒ zhǐ chī le yìdiǎndiǎn yàopiàn, gǎnjué hǎo duō le.",
+        "english": "It's overcast today; I only took a tiny bit of medicine and feel much better.",
+        "words": [
+          "阴天",
+          "一点点",
+          "药片"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 38,
+    "grammarTitle": "Past Experience with 过 (见过) & Making Plans (有空儿)",
+    "grammarNote": "Put 过 (guò) right after a verb to say you have had the experience at least once (见过 = have met/seen before). Ask 'Are you free?' with 你有空儿吗？",
+    "pattern": "Subject + Verb + 过 (+ Object) / 有空儿吗？",
+    "examples": [
+      {
+        "hanzi": "我好像见过他！你下周有空儿吗？我们一起吃饭吧。",
+        "traditional": "我好像見過他！你下週有空兒嗎？我們一起吃飯吧。",
+        "pinyin": "Wǒ hǎoxiàng jiànguo tā! Nǐ xiàzhōu yǒukòngr ma? Wǒmen yìqǐ chīfàn ba.",
+        "english": "I think I've met him before! Are you free next week? Let's grab a meal together.",
+        "words": [
+          "见过",
+          "下周",
+          "有空儿"
+        ]
+      },
+      {
+        "hanzi": "快点儿吧，公交车来了！别忘了带银行卡，这儿挺好的。",
+        "traditional": "快點兒吧，公車來了！別忘了帶銀行卡，這兒挺好的。",
+        "pinyin": "Kuàidiǎnr ba, gōngjiāochē lái le! Bié wàng le dài yínhángkǎ, zhèr tǐng hǎo de.",
+        "english": "Hurry up, the bus is here! Don't forget your bank card—it's really nice here.",
+        "words": [
+          "快点儿",
+          "公交车",
+          "银行卡",
+          "挺好"
+        ]
+      }
+    ]
+  }
+]

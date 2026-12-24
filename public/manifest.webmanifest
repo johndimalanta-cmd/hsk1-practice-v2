@@ -1,7 +1,7 @@
 {
-  "name": "HSK 1 Practice · Let's Learn Chinese",
-  "short_name": "HSK 1 Practice",
-  "description": "Practice HSK 1 vocabulary with flashcards, listening, reading, and mock tests.",
+  "name": "HSK 1–6 Practice · Let's Learn Chinese",
+  "short_name": "HSK Practice",
+  "description": "Practice HSK 1–6 vocabulary with spaced repetition, grammar notes, flashcards, listening, reading, and mock tests.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
