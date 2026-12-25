@@ -30,7 +30,7 @@ describe('YouTube channel QR card', () => {
 
   it('shows the requested title, subtitle and tappable channel link', () => {
     expect(card).toContain("Let's Learn Chinese on YouTube");
-    expect(card).toContain('Scan or tap for HSK 3.0 lessons &amp; Playlists 101–105');
+    expect(card).toContain('Scan or tap for HSK 3.0 lessons &amp; Playlists 101–106');
     expect(card).toContain("${icon('yt')} youtube.com/@kuai4zi</a>");
     expect(card).toContain(`const YT = "${YT}"`);
     const links = card.match(/<a [^>]*>/g) ?? [];

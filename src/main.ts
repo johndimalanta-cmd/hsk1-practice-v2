@@ -442,7 +442,7 @@ function youtubeQrCard(): string {
   const YT = "https://youtube.com/@kuai4zi";
   return `<section class="yt-qr card" aria-label="Let's Learn Chinese on YouTube">
       <a class="yt-qr-img" href="${YT}" target="_blank" rel="noopener noreferrer" aria-label="Open Let's Learn Chinese on YouTube"><img src="./youtube-qr.png" width="112" height="112" alt="QR code for youtube.com/@kuai4zi" decoding="async"></a>
-      <div class="yt-qr-text"><strong>Let's Learn Chinese on YouTube</strong><span class="yt-qr-sub">Scan or tap for HSK 3.0 lessons &amp; Playlists 101–105</span><a class="yt-qr-link" href="${YT}" target="_blank" rel="noopener noreferrer">${icon('yt')} youtube.com/@kuai4zi</a></div>
+      <div class="yt-qr-text"><strong>Let's Learn Chinese on YouTube</strong><span class="yt-qr-sub">Scan or tap for HSK 3.0 lessons &amp; Playlists 101–106</span><a class="yt-qr-link" href="${YT}" target="_blank" rel="noopener noreferrer">${icon('yt')} youtube.com/@kuai4zi</a></div>
     </section>`;
 }
 

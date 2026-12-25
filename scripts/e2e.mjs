@@ -212,7 +212,7 @@ const qrInfo = async () => page.evaluate(async () => {
     overflow: document.documentElement.scrollWidth > innerWidth,
   };
 });
-const qrOk = (q) => q.count === 1 && q.visible && q.loaded && q.title === "Let's Learn Chinese on YouTube" && q.sub === 'Scan or tap for HSK 3.0 lessons & Playlists 101–105' && q.links.length === 2 && q.links.every((l) => l.href === 'https://youtube.com/@kuai4zi' && l.target === '_blank' && l.rel === 'noopener noreferrer') && !q.overflow;
+const qrOk = (q) => q.count === 1 && q.visible && q.loaded && q.title === "Let's Learn Chinese on YouTube" && q.sub === 'Scan or tap for HSK 3.0 lessons & Playlists 101–106' && q.links.length === 2 && q.links.every((l) => l.href === 'https://youtube.com/@kuai4zi' && l.target === '_blank' && l.rel === 'noopener noreferrer') && !q.overflow;
 await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await go('#/home');
 const qh = await qrInfo();
