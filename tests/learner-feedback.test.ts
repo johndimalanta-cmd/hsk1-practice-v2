@@ -35,11 +35,12 @@ describe('喂 spoken-tone note', () => {
 });
 
 describe('Anonymous early-learner quote on the Home Screen guide', () => {
-  it('public/install.html shows the quote and has zero <script> tags', () => {
+  it('public/install.html shows the quote; only GoatCounter scripts', () => {
     const html = read('public/install.html');
     expect(html).toContain(QUOTE);
     expect(html).toContain(BY);
-    expect(html).not.toMatch(/<script/i);
+    expect(html.match(/<script/g)).toHaveLength(2);
+    expect(html).toContain('gc.zgo.at/count.js');
     // quote sits right after the intro, before the infographic
     const intro = html.indexOf('Follow this visually guided guide to install it like a native app.');
     const quote = html.indexOf('id="learner-quote"');

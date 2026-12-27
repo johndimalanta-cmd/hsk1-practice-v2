@@ -22,6 +22,9 @@ import {
   loadWritePrefs, saveWritePrefs, animationSpeed, type WritePrefs,
 } from './phase3';
 import { shareApp, shareFeedback } from './share';
+import { initAnalytics, canPromptInstall, promptInstall } from './analytics';
+
+initAnalytics();
 import { VIDEOS, CHANNEL_URL, SERIES_PLAYLIST_URL, watchUrl, thumbUrl } from './videos';
 
 const storage: StorageLike | null = (() => { try { const s = window.localStorage; s.getItem('x'); return s; } catch { return null; } })();
@@ -402,14 +405,32 @@ function renderInstallGuide() {
       <div class="card install-text">
         <h2 class="install-title">How to Add Let’s Learn Chinese App to Your Home Screen</h2>
         <p class="install-intro">Access the free HSK 1–6 Mandarin practice web app directly on your phone with no sign-up required. Follow this visually guided guide to install it like a native app.</p>
+        <div class="install-platforms">
+          <button type="button" class="btn btn-outline" data-scroll-to="install-iphone">iPhone / iPad</button>
+          <button type="button" class="btn btn-outline" data-scroll-to="install-android">Android</button>
+        </div>
       </div>
       ${learnerQuoteCard()}
+      <h3 class="install-platform-title" id="install-iphone">iPhone / iPad</h3>
       <figure class="card install-figure">
         <a class="install-img-link" href="${INSTALL_GUIDE_IMAGE}" target="_blank" rel="noopener" aria-label="Open the 8-step picture guide full size in a new tab">
           <img class="install-img" id="install-img" src="${INSTALL_GUIDE_IMAGE}" width="912" height="1168" alt="${esc(INSTALL_GUIDE_ALT)}" decoding="async">
         </a>
         <figcaption class="install-caption">${icon('external')} Tap the picture to open it full size</figcaption>
       </figure>
+      <div class="card install-text" id="install-android">
+        <h3 class="install-platform-title">Android</h3>
+        <p class="install-intro">Use Chrome on your Android phone:</p>
+        <ol class="install-steps">
+          <li>Open the app in Chrome: <a class="install-app-link" href="${APP_URL}" target="_blank" rel="noopener">${APP_URL}</a></li>
+          <li>Tap the <strong>⋮</strong> menu next to the address bar.</li>
+          <li>Tap <strong>Install and create shortcut</strong>. Older Chrome says <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+          <li>Tap <strong>Install</strong> if Chrome offers it. If not, tap <strong>Create shortcut</strong>, then <strong>Add</strong>.</li>
+          <li>Open the new icon on your Home Screen once to check it works.</li>
+        </ol>
+        <p class="install-tip">Choose <strong>Install</strong> when Chrome offers it, so the app opens on its own like a native app. Menu names can vary a little by phone and Chrome version. In Samsung Internet, tap the menu, then <strong>Add page to</strong>, then <strong>Home screen</strong>.</p>
+        <button type="button" class="btn btn-primary" id="android-install-btn" ${canPromptInstall() ? '' : 'hidden'}>Install App</button>
+      </div>
       <div class="card install-text">
         <p class="install-link-line"><strong>App Link: </strong><a class="install-app-link" href="${APP_URL}" target="_blank" rel="noopener">${APP_URL}</a></p>
         <p class="install-tip"><em>Tip: Listen to the welcome message by tapping the red speaker button next to the Chinese title once loaded.</em></p>
@@ -421,6 +442,12 @@ function renderInstallGuide() {
       </div>
       <a class="btn btn-outline install-back" href="#/home">Back to Home</a>
     </article>`, 'home');
+  app.querySelectorAll<HTMLButtonElement>('[data-scroll-to]').forEach((b) => b.addEventListener('click', () => {
+    document.getElementById(b.dataset.scrollTo || '')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  document.getElementById('android-install-btn')?.addEventListener('click', async () => {
+    if (await promptInstall()) toast('App installed. Open it from your Home Screen.');
+  });
   document.getElementById('copy-app-link')?.addEventListener('click', async () => {
     let done = false;
     try { await navigator.clipboard.writeText(APP_URL); done = true; } catch { /* fall back below */ }

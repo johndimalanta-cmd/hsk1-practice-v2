@@ -67,13 +67,22 @@ describe('Home Screen guide: files', () => {
     expect(Buffer.compare(img, Buffer.from(m![1], 'base64'))).toBe(0);
     expect(img.readUInt16BE(0) && img.length).toBeGreaterThan(300000);
   });
-  it('public/install.html is the standalone doc, minus the leftover Google Docs scripts', () => {
+  it('public/install.html is the standalone doc, minus Google Docs scripts, plus deliberate additions', () => {
     const stripped = source.replace(/<script\b[^>]*>[\s\S]*?<\/script>\s*/g, '').replace('</html\n</body>\n</html>', '</html>\n');
     const body = (h: string) => h.slice(h.indexOf('<body'), h.indexOf('</body>'));
-    // The anonymous learner quote card was added on purpose; everything else must match the Drive copy.
-    const noQuote = (h: string) => h.replace(/<figure class="learner-quote" id="learner-quote">[\s\S]*?<\/figure>/, '');
+    // Deliberate additions on top of the Drive copy: learner quote, platform
+    // links/headings, the Android section, and the GoatCounter script.
+    // Everything else must match the Drive copy.
+    const noQuote = (h: string) => h
+      .replace(/<figure class="learner-quote" id="learner-quote">[\s\S]*?<\/figure>/, '')
+      .replace(/<p class="platform-links">[\s\S]*?<\/p>/, '')
+      .replace(/<h2 class="platform-title" id="iphone">iPhone \/ iPad<\/h2>/, '')
+      .replace(/<section class="android-guide" id="android">[\s\S]*?<\/section>\n/, '')
+      .replace(/<script>window\.goatcounter=[\s\S]*?<\/script>\n<script data-goatcounter=[\s\S]*?<\/script>\n/, '');
     expect(body(noQuote(read('public/install.html')))).toBe(body(stripped));
-    expect(read('public/install.html')).not.toContain('<script');
+    // Only the two GoatCounter scripts; no leftover Google Docs scripts.
+    expect(read('public/install.html').match(/<script/g)).toHaveLength(2);
+    expect(read('public/install.html')).toContain('gc.zgo.at/count.js');
     // visible doc markup + styles identical to the Drive copy
     const doc = (h: string) => h.slice(h.indexOf('<div class="c7 doc-content">'), h.indexOf('</div></div>', h.indexOf('<div class="c7 doc-content">')));
     expect(doc(noQuote(read('public/install.html')))).toBe(doc(source));
@@ -81,11 +90,11 @@ describe('Home Screen guide: files', () => {
     expect(html).toContain(TITLE);
     expect(html).toContain('data:image/jpeg;base64,');
   });
-  it('service worker precaches the guide page and image, cache name unchanged', () => {
+  it('service worker precaches the guide page and image, cache bumped for the Android section', () => {
     const sw = read('public/sw.js');
     expect(sw).toContain("'./install.html'");
     expect(sw).toContain("'./images/add-to-home-screen.jpg'");
-    expect(sw).toContain("const CACHE = 'hsk1-practice-v2-phase3';");
+    expect(sw).toContain("const CACHE = 'hsk1-practice-v2-phase4';");
   });
   it('image is styled responsive', () => {
     const css = read('src/style.css');
