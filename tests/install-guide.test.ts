@@ -90,11 +90,38 @@ describe('Home Screen guide: files', () => {
     expect(html).toContain(TITLE);
     expect(html).toContain('data:image/jpeg;base64,');
   });
-  it('service worker precaches the guide page and image, cache bumped for the Android section', () => {
+  it('service worker precaches the guide page and images, cache bumped for the Android infographic', () => {
     const sw = read('public/sw.js');
     expect(sw).toContain("'./install.html'");
     expect(sw).toContain("'./images/add-to-home-screen.jpg'");
-    expect(sw).toContain("const CACHE = 'hsk1-practice-v2-phase4';");
+    expect(sw).toContain("'./images/add-to-home-screen-android.svg'");
+    expect(sw).toContain("const CACHE = 'hsk1-practice-v2-phase5';");
+  });
+  it('shows the Android infographic in-app, tappable full size', () => {
+    const fn = main.slice(main.indexOf('function renderInstallGuide'), main.indexOf('function youtubeQrCard'));
+    expect(main).toContain("const INSTALL_GUIDE_ANDROID_IMAGE = './images/add-to-home-screen-android.svg';");
+    expect(fn).toMatch(/href="\$\{INSTALL_GUIDE_ANDROID_IMAGE\}" target="_blank"/);
+    expect(fn).toContain('id="android-install-img"');
+    expect(fn.indexOf('id="install-android"')).toBeLessThan(fn.indexOf('id="android-install-img"'));
+  });
+  it('standalone guide embeds the Android infographic in the Android section', () => {
+    const html = read('public/install.html');
+    const section = html.slice(html.indexOf('<section class="android-guide" id="android">'), html.indexOf('</section>', html.indexOf('id="android"')));
+    expect(section).toContain('src="./images/add-to-home-screen-android.svg"');
+    expect(section).toContain('href="./images/add-to-home-screen-android.svg" target="_blank"');
+    expect(section).toContain('id="android-install-img"');
+  });
+  it('Android infographic SVG carries the approved title and steps, no scripts or external refs', () => {
+    const svg = read('public/images/add-to-home-screen-android.svg');
+    expect(svg).toContain('viewBox="0 0 1824 2336"');
+    expect(svg).toContain("How to Add Let's Learn Chinese Web App");
+    expect(svg).toContain('to Your Android Home Screen');
+    for (const step of ['Step 1:', 'Step 2:', 'Step 3:', 'Step 4:', 'Step 5:', 'Samsung:']) {
+      expect(svg).toContain(step);
+    }
+    expect(svg).toContain('johndimalanta-cmd.github.io/hsk1-practice-v2/');
+    expect(svg).not.toContain('<script');
+    expect(svg).not.toMatch(/href="https?:/);
   });
   it('image is styled responsive', () => {
     const css = read('src/style.css');

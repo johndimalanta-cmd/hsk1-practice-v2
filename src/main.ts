@@ -348,6 +348,8 @@ function renderHome() {
 // ---------- Add to Home Screen guide (John's doc) ----------
 const APP_URL = 'https://johndimalanta-cmd.github.io/hsk1-practice-v2/';
 const INSTALL_GUIDE_IMAGE = './images/add-to-home-screen.jpg';
+const INSTALL_GUIDE_ANDROID_IMAGE = './images/add-to-home-screen-android.svg';
+const INSTALL_GUIDE_ANDROID_ALT = "Visual infographic guide titled 'How to Add Let's Learn Chinese Web App to Your Android Home Screen'. Step 1: Open the app in Chrome: johndimalanta-cmd.github.io/hsk1-practice-v2/. Step 2: Tap the ⋮ menu next to the address bar. Step 3: Tap 'Install and create shortcut'. Older Chrome says 'Add to Home screen' or 'Install app'. Step 4: Tap 'Install' if Chrome offers it. If not, tap 'Create shortcut', then 'Add'. Step 5: Open the new icon on your Home Screen once to check it works. Samsung: In Samsung Internet, tap the menu, then 'Add page to', then 'Home screen'.";
 const INSTALL_GUIDE_ALT = "A clean, modern visual infographic guide titled 'How to Add Let's Learn Chinese Web App to Your iPhone Home Screen'. Set in a Nano Banana visual style with bright yellow, sleek card layouts, rounded UI panels, and clear step-by-step illustrations for iOS Safari users. Step 1: Open Safari app. Step 2: Tap the tabs/double-square button. Step 3: Tap the plus (+) icon to open a new tab. Step 4: Paste the web link https://johndimalanta-cmd.github.io/hsk1-practice-v2/ into the URL address bar and press Go/Arrow. Step 5: On the website page, tap the 3-line menu button located at the bottom-left of the browser bar. The popup menu card containing options like 'Ask Siri', 'Translate Website...', and 'Share' is positioned neatly to the left side of the screen, keeping the 3-line menu button on the bottom left fully uncovered and clearly visible. Step 6: Select 'Share' from the menu. Step 7: Tap 'View More' if needed and select 'Add to Home Screen'. Step 8: Tap 'Add' at the top right to save the app icon directly to your home screen.";
 
 function homeScreenGuideCard(): string {
@@ -429,6 +431,12 @@ function renderInstallGuide() {
           <li>Open the new icon on your Home Screen once to check it works.</li>
         </ol>
         <p class="install-tip">Choose <strong>Install</strong> when Chrome offers it, so the app opens on its own like a native app. Menu names can vary a little by phone and Chrome version. In Samsung Internet, tap the menu, then <strong>Add page to</strong>, then <strong>Home screen</strong>.</p>
+        <figure class="install-figure">
+          <a class="install-img-link" href="${INSTALL_GUIDE_ANDROID_IMAGE}" target="_blank" rel="noopener" aria-label="Open the Android picture guide full size in a new tab">
+            <img class="install-img" id="android-install-img" src="${INSTALL_GUIDE_ANDROID_IMAGE}" width="912" height="1168" alt="${esc(INSTALL_GUIDE_ANDROID_ALT)}" decoding="async">
+          </a>
+          <figcaption class="install-caption">${icon('external')} Tap the picture to open it full size</figcaption>
+        </figure>
         <button type="button" class="btn btn-primary" id="android-install-btn" ${canPromptInstall() ? '' : 'hidden'}>Install App</button>
       </div>
       <div class="card install-text">
