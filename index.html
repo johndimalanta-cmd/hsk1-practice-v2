@@ -14,11 +14,24 @@
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
     <title>HSK 1–6 Practice · Let's Learn Chinese</title>
-    <script type="module" crossorigin src="./assets/index-EQ_aQ-Wk.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-TgCyIPq2.css">
+    <script type="module" crossorigin src="./assets/index-5AQOnH48.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C83jlZyK.css">
   </head>
   <body>
     <div id="app"></div>
     <noscript>HSK 1–6 Practice needs JavaScript.</noscript>
+    <script>
+      // GoatCounter (cookieless): count browser tries separately from
+      // home-screen opens. See src/analytics.ts for the install events.
+      window.goatcounter = {
+        path: function () {
+          var standalone =
+            window.matchMedia('(display-mode: standalone)').matches ||
+            window.navigator.standalone === true;
+          return standalone ? '/hsk1-practice-v2/home-screen' : '/hsk1-practice-v2/browser';
+        },
+      };
+    </script>
+    <script data-goatcounter="https://letslearnchinese.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   </body>
 </html>
