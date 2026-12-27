@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1824 2336" width="1824" height="2336" role="img" aria-label="How to Add Let's Learn Chinese Web App to Your Android Home Screen">
+<style>text{font-family:Arial,Helvetica,'DejaVu Sans',sans-serif}</style>
+<rect x="0" y="0" width="1824" height="2336" fill="#facd14"/>
+<text x="912" y="118.32" font-size="76" font-weight="700" text-anchor="middle">How to Add Let's Learn Chinese Web App</text>
+<text x="912" y="202.32" font-size="76" font-weight="700" text-anchor="middle">to Your Android Home Screen</text>
+<defs>
+<g id="phone">
+<rect x="0" y="0" width="536" height="780" rx="64" fill="#0f0f0f"/>
+<rect x="14" y="14" width="508" height="752" rx="52" fill="#fbf5ea"/>
+<circle cx="268" cy="47" r="13" fill="#0f0f0f"/>
+<text x="44" y="56.6" font-size="30" font-weight="700">9:41</text>
+<rect x="386" y="52" width="9" height="4" fill="#0f0f0f"/>
+<rect x="402" y="46" width="9" height="10" fill="#0f0f0f"/>
+<rect x="418" y="40" width="9" height="16" fill="#0f0f0f"/>
+<rect x="434" y="34" width="9" height="22" fill="#0f0f0f"/>
+<rect x="458" y="36" width="38" height="20" rx="5" fill="none" stroke="#0f0f0f" stroke-width="3"/>
+<rect x="462" y="40" width="22" height="12" fill="#0f0f0f"/>
+</g>
+<g id="app">
+<rect x="40" y="88" width="456" height="68" rx="34" fill="#ffffff" stroke="#e1e1e1" stroke-width="3"/>
+<text x="66" y="128.14" font-size="27" fill="#6e6e6e">johndimalanta-cmd.github.io</text>
+<rect x="14" y="176" width="508" height="96" fill="#fcde5a"/>
+<text x="50" y="231.52" font-size="36" font-weight="700">Let's Learn Chinese</text>
+<rect x="40" y="306" width="456" height="104" rx="20" fill="#ffffff"/>
+<text x="62" y="365.16" font-size="38" font-weight="700" fill="#d4a020">1</text>
+<text x="118" y="356.44" font-size="42" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">你好</text>
+<text x="118" y="391.32" font-size="26" fill="#6e6e6e">nǐ hǎo — hello</text>
+<rect x="40" y="432" width="456" height="104" rx="20" fill="#ffffff"/>
+<text x="62" y="491.16" font-size="38" font-weight="700" fill="#d4a020">2</text>
+<text x="118" y="482.44" font-size="42" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">谢谢</text>
+<text x="118" y="517.32" font-size="26" fill="#6e6e6e">xièxie — thank you</text>
+<rect x="40" y="558" width="456" height="104" rx="20" fill="#ffffff"/>
+<text x="62" y="617.16" font-size="38" font-weight="700" fill="#d4a020">3</text>
+<text x="118" y="608.44" font-size="42" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">中文</text>
+<text x="118" y="643.32" font-size="26" fill="#6e6e6e">Zhōngwén — Chinese</text>
+<rect x="40" y="684" width="456" height="104" rx="20" fill="#ffffff"/>
+<text x="62" y="743.16" font-size="38" font-weight="700" fill="#d4a020">4</text>
+<text x="118" y="734.44" font-size="42" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">朋友</text>
+<text x="118" y="769.32" font-size="26" fill="#6e6e6e">péngyou — friend</text>
+</g>
+<g id="dots">
+<circle cx="466" cy="106" r="10" fill="#0f0f0f"/>
+<circle cx="466" cy="130" r="10" fill="#0f0f0f"/>
+<circle cx="466" cy="154" r="10" fill="#0f0f0f"/>
+</g>
+</defs>
+<g transform="translate(64,262)">
+<use href="#phone"/><use href="#app"/>
+<circle cx="164" cy="122" r="62" fill="none" stroke="#d66e0a" stroke-width="9"/>
+<line x1="314" y1="224" x2="219" y2="164" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+<line x1="219" y1="164" x2="262.674" y2="169.343" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+<line x1="219" y1="164" x2="242.591" y2="201.141" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+</g>
+<text x="64" y="1099.16" font-size="38" font-weight="700">Step 1: Open the app in</text>
+<text x="64" y="1147.16" font-size="38" font-weight="700">Chrome:</text>
+<text x="64" y="1195.16" font-size="38" font-weight="700">johndimalanta-cmd.github.io/hsk1-practice-v2/</text>
+<g transform="translate(644,262)">
+<use href="#phone"/><use href="#app"/><use href="#dots"/>
+<circle cx="466" cy="122" r="54" fill="none" stroke="#d66e0a" stroke-width="9"/>
+<line x1="332" y1="244" x2="427" y2="159" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+<line x1="427" y1="159" x2="409.894" y2="199.539" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+<line x1="427" y1="159" x2="384.816" y2="171.51" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+</g>
+<text x="644" y="1099.16" font-size="38" font-weight="700">Step 2: Tap the ⋮ menu next</text>
+<text x="644" y="1147.16" font-size="38" font-weight="700">to the address bar.</text>
+<g transform="translate(1224,262)">
+<use href="#phone"/><use href="#app"/><use href="#dots"/>
+<rect x="84" y="174" width="408" height="412" rx="18" fill="#ffffff" stroke="#e1e1e1" stroke-width="3"/>
+<text x="118" y="223.88" font-size="34">New tab</text>
+<text x="118" y="287.88" font-size="34">History</text>
+<text x="118" y="351.88" font-size="34">Downloads</text>
+<rect x="92" y="382" width="392" height="62" fill="#fff0c8"/>
+<text x="118" y="415.88" font-size="34" font-weight="700">Install and</text>
+<rect x="92" y="446" width="392" height="62" fill="#fff0c8"/>
+<text x="118" y="479.88" font-size="34" font-weight="700">create shortcut</text>
+<text x="118" y="543.88" font-size="34">Settings</text>
+<rect x="88" y="378" width="400" height="136" rx="24" fill="none" stroke="#d66e0a" stroke-width="9"/>
+<line x1="74" y1="644" x2="144" y2="574" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+<line x1="144" y1="574" x2="129.169" y2="615.425" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+<line x1="144" y1="574" x2="102.575" y2="588.831" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+</g>
+<text x="1224" y="1099.16" font-size="38" font-weight="700">Step 3: Tap 'Install and</text>
+<text x="1224" y="1147.16" font-size="38" font-weight="700">create shortcut'. Older</text>
+<text x="1224" y="1195.16" font-size="38" font-weight="700">Chrome says 'Add to Home</text>
+<text x="1224" y="1243.16" font-size="38" font-weight="700">screen' or 'Install app'.</text>
+<g transform="translate(64,1288)">
+<use href="#phone"/><use href="#app"/>
+<rect x="54" y="344" width="428" height="310" rx="28" fill="#ffffff" stroke="#e1e1e1" stroke-width="3"/>
+<rect x="90" y="380" width="100" height="100" rx="22" fill="#1b2a52"/>
+<text x="106" y="442.08" font-size="44" fill="#fcde5a" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">中文</text>
+<text x="214" y="423.52" font-size="36" font-weight="700">Let's Learn</text>
+<text x="214" y="469.52" font-size="36" font-weight="700">Chinese</text>
+<text x="90" y="532.24" font-size="32" fill="#6e6e6e">Install app?</text>
+<rect x="90" y="562" width="174" height="68" rx="34" fill="none" stroke="#6e6e6e" stroke-width="3"/>
+<text x="126" y="604.24" font-size="32" font-weight="700" fill="#6e6e6e">Cancel</text>
+<rect x="272" y="562" width="174" height="68" rx="34" fill="#1b2a52"/>
+<text x="310" y="604.24" font-size="32" font-weight="700" fill="#ffffff">Install</text>
+<circle cx="359" cy="596" r="74" fill="none" stroke="#d66e0a" stroke-width="9"/>
+<line x1="192" y1="714" x2="297" y2="639" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+<line x1="297" y1="639" x2="275.56" y2="677.423" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+<line x1="297" y1="639" x2="253.7" y2="646.819" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+</g>
+<text x="64" y="2125.16" font-size="38" font-weight="700">Step 4: Tap 'Install' if</text>
+<text x="64" y="2173.16" font-size="38" font-weight="700">Chrome offers it. If not, tap</text>
+<text x="64" y="2221.16" font-size="38" font-weight="700">'Create shortcut', then</text>
+<text x="64" y="2269.16" font-size="38" font-weight="700">'Add'.</text>
+<g transform="translate(644,1288)">
+<use href="#phone"/>
+<rect x="14" y="14" width="508" height="752" rx="52" fill="#f0c83c"/>
+<circle cx="268" cy="47" r="13" fill="#0f0f0f"/>
+<text x="58" y="70.6" font-size="30" font-weight="700">9:41</text>
+<rect x="66" y="144" width="92" height="92" rx="24" fill="#5aa0dc"/>
+<text x="112" y="202.08" font-size="44" fill="#ffffff" text-anchor="middle">✉</text>
+<rect x="184" y="144" width="92" height="92" rx="24" fill="#ffffff"/>
+<text x="230" y="202.08" font-size="44" fill="#ffffff" text-anchor="middle">◷</text>
+<rect x="302" y="144" width="92" height="92" rx="24" fill="#f0783c"/>
+<text x="348" y="202.08" font-size="44" fill="#ffffff" text-anchor="middle">▣</text>
+<rect x="420" y="144" width="92" height="92" rx="24" fill="#c83c5a"/>
+<text x="466" y="202.08" font-size="44" fill="#ffffff" text-anchor="middle">♪</text>
+<rect x="66" y="294" width="92" height="92" rx="24" fill="#46b45a"/>
+<text x="112" y="352.08" font-size="44" fill="#ffffff" text-anchor="middle">☎</text>
+<rect x="184" y="294" width="92" height="92" rx="24" fill="#7878c8"/>
+<text x="230" y="352.08" font-size="44" fill="#ffffff" text-anchor="middle">◎</text>
+<rect x="302" y="294" width="92" height="92" rx="24" fill="#fab428"/>
+<text x="348" y="352.08" font-size="44" fill="#ffffff" text-anchor="middle">✎</text>
+<rect x="420" y="294" width="92" height="92" rx="24" fill="#969696"/>
+<text x="466" y="352.08" font-size="44" fill="#ffffff" text-anchor="middle">⚙</text>
+<rect x="184" y="474" width="92" height="92" rx="24" fill="#1b2a52"/>
+<text x="196" y="530.8" font-size="40" fill="#fcde5a" font-family="'Noto Sans SC','Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">中文</text>
+<text x="158" y="617.32" font-size="26" font-weight="700">Let's Learn</text>
+<circle cx="230" cy="520" r="78" fill="none" stroke="#d66e0a" stroke-width="9"/>
+<line x1="394" y1="664" x2="289" y2="574" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+<line x1="289" y1="574" x2="331.441" y2="585.61" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+<line x1="289" y1="574" x2="306.965" y2="614.166" stroke="#d66e0a" stroke-width="10" stroke-linecap="round"/>
+</g>
+<text x="644" y="2125.16" font-size="38" font-weight="700">Step 5: Open the new icon</text>
+<text x="644" y="2173.16" font-size="38" font-weight="700">on your Home Screen once</text>
+<text x="644" y="2221.16" font-size="38" font-weight="700">to check it works.</text>
+<g transform="translate(1224,1288)">
+<use href="#phone"/><use href="#app"/>
+<rect x="74" y="314" width="418" height="284" rx="18" fill="#ffffff" stroke="#e1e1e1" stroke-width="3"/>
+<rect x="82" y="330" width="402" height="62" fill="#fff0c8"/>
+<text x="108" y="363.88" font-size="34" font-weight="700">Add page to</text>
+<rect x="82" y="394" width="402" height="62" fill="#fff0c8"/>
+<text x="108" y="427.88" font-size="34" font-weight="700">→ Home screen</text>
+<text x="108" y="491.88" font-size="34">Bookmarks</text>
+<text x="108" y="555.88" font-size="34">Settings</text>
+<rect x="78" y="326" width="410" height="136" rx="24" fill="none" stroke="#d66e0a" stroke-width="9"/>
+</g>
+<text x="1224" y="2125.16" font-size="38" font-weight="700">Samsung: In Samsung</text>
+<text x="1224" y="2173.16" font-size="38" font-weight="700">Internet, tap the menu,</text>
+<text x="1224" y="2221.16" font-size="38" font-weight="700">then 'Add page to', then</text>
+<text x="1224" y="2269.16" font-size="38" font-weight="700">'Home screen'.</text>
+</svg>
