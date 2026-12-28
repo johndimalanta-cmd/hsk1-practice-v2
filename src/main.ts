@@ -411,6 +411,7 @@ function hskCertCard(): string {
     + '</ol>'
     + '<p class="hsk-cert-pass-marks"><strong>Pass marks:</strong> HSK 1 requires <strong>120 / 200</strong>; HSK 2–4 require <strong>180 / 300</strong>.</p>'
     + hskCertSampleToggle()
+    + '<p class="hsk-cert-faq"><a class="hsk-cert-link" href="./faq.html">Have questions about fees, speaking tests, or retakes? Read the HSK Exam FAQ &rarr;</a></p>'
     + '</div></details>';
 }
 
@@ -469,7 +470,12 @@ function renderHome() {
       ${homeScreenGuideCard()}
       ${shareAppCard()}
     </div>
-    ${youtubeQrCard()}`, 'home');
+    ${youtubeQrCard()}
+    <nav class="app-footer" aria-label="More from Let's Learn Chinese">
+      <a href="#/install" id="footer-install-link">Add to Home Screen</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="./faq.html" id="footer-faq-link">HSK Exam FAQ</a>
+    </nav>`, 'home');
   bindShareButtons();
   document.getElementById('greet-word')?.addEventListener('click', playGreeting);
   document.getElementById('greet-audio')?.addEventListener('click', playGreeting);
@@ -1100,6 +1106,7 @@ function renderProgress() {
     <div class="progress-install-link progress-share-links">
       <button type="button" class="progress-share-btn" id="progress-share-btn" data-share-app>${icon('share')} <span data-share-label>Share App</span></button>
       <a href="#/install" id="progress-install-link">${icon('phone')} How to add this app to your Home Screen</a>
+      <a href="./faq.html" id="progress-faq-link">HSK Exam FAQ</a>
     </div>
     <button class="link-btn danger-link" id="reset-btn">Reset progress</button>`, 'progress');
   bindSpeak();

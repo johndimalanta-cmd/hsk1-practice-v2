@@ -687,3 +687,9 @@ h1, h2, p { margin: 0; }
 .hsk-cert-pass { margin-top: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; border: 1px solid #cfe8d9; background: linear-gradient(180deg, #f4fbf7 0%, #ffffff 100%); }
 .hsk-cert-pass-title { font-size: 16.5px; color: var(--green-ink); }
 .hsk-cert-pass p { font-size: 14.5px; color: #4a3f3a; }
+
+/* HSK Exam FAQ links (certificate card, Home footer, Progress) */
+.hsk-cert-faq { margin: 2px 0 0; }
+.app-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 22px 0 4px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.app-footer a { color: var(--muted); text-decoration: none; padding: 6px 2px; }
+.app-footer a:hover, .app-footer a:focus-visible { color: var(--red); text-decoration: underline; }
