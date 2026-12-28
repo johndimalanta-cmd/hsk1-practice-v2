@@ -407,7 +407,7 @@ function hskCertCard(): string {
     + '<ol class="hsk-cert-steps">'
     + '<li>Practice with this app and pass the Mock Test here first.</li>'
     + '<li>Find an official test center (1,500+ centers worldwide, plus online home-based options where available) and register at ' + hskCertLink() + '.</li>'
-    + '<li>Take the exam. Online results post in about 15 days (computer/online) or about 1 month (paper), with a certificate number and QR code you can verify, followed by the printed score report in about 1–2 months.</li>'
+    + '<li>Take the exam. Online results post in about 15 days (computer/online) or about 1 month (paper), with a certificate number and QR code you can verify. In-person exams send a free printed score report to the test center (about 45–60 days), while <strong>online / Home Edition</strong> test takers get the <strong>downloadable official PDF score report</strong> (with the verification QR code) in their chinesetest.cn account in about 15 days, and can optionally request a mailed paper copy through the Extra Score Report service for a fee.</li>'
     + '</ol>'
     + '<p class="hsk-cert-pass-marks"><strong>Pass marks:</strong> HSK 1 requires <strong>120 / 200</strong>; HSK 2–4 require <strong>180 / 300</strong>.</p>'
     + hskCertSampleToggle()

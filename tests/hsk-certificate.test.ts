@@ -18,6 +18,11 @@ describe('How to Get Your HSK Certificate card + sample Score Report', () => {
   it('lists the pass marks', () => {
     expect(main).toContain('HSK 1 requires <strong>120 / 200</strong>; HSK 2–4 require <strong>180 / 300</strong>.');
   });
+  it('explains printed vs online / Home Edition score reports in step 3', () => {
+    expect(main).toContain('In-person exams send a free printed score report to the test center (about 45–60 days)');
+    expect(main).toContain('<strong>online / Home Edition</strong> test takers get the <strong>downloadable official PDF score report</strong> (with the verification QR code) in their chinesetest.cn account in about 15 days');
+    expect(main).toContain('Extra Score Report service for a fee');
+  });
   it('includes the SAMPLE facsimile with bilingual CTI header, watermark, seal and QR label', () => {
     for (const t of ['中文水平考试', 'Chinese Proficiency Test', 'HSK (Level 1) Examination Score Report', 'Chinese Testing International (CTI)', 'Sample Learner', 'H12026000000', 'Preview sample HSK Score Report', 'Verification QR', '样张']) {
       expect(main).toContain(t);
