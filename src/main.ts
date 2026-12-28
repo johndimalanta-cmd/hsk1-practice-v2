@@ -291,6 +291,137 @@ function render(html: string, tab?: Tab) {
   window.scrollTo(0, 0);
 }
 
+// ---------- HSK certificate guide + sample Score Report facsimile ----------
+const CHINESETEST_URL = 'https://www.chinesetest.cn/';
+let certSampleSeq = 0;
+
+function qrPatternSvg(x: number, y: number, size: number): string {
+  const n = 21;
+  const cell = size / n;
+  let seed = 20260516;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  const inFinder = (r: number, c: number) => (r < 8 && c < 8) || (r < 8 && c >= n - 8) || (r >= n - 8 && c < 8);
+  let out = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    if (inFinder(r, c)) continue;
+    if (rnd() > 0.52) out += '<rect x="' + (x + c * cell).toFixed(2) + '" y="' + (y + r * cell).toFixed(2) + '" width="' + (cell + 0.15).toFixed(2) + '" height="' + (cell + 0.15).toFixed(2) + '"/>';
+  }
+  const finder = (fr: number, fc: number) => {
+    const fx = x + fc * cell, fy = y + fr * cell;
+    return '<rect x="' + fx.toFixed(2) + '" y="' + fy.toFixed(2) + '" width="' + (7 * cell).toFixed(2) + '" height="' + (7 * cell).toFixed(2) + '"/>'
+      + '<rect fill="#fff" x="' + (fx + cell).toFixed(2) + '" y="' + (fy + cell).toFixed(2) + '" width="' + (5 * cell).toFixed(2) + '" height="' + (5 * cell).toFixed(2) + '"/>'
+      + '<rect x="' + (fx + 2 * cell).toFixed(2) + '" y="' + (fy + 2 * cell).toFixed(2) + '" width="' + (3 * cell).toFixed(2) + '" height="' + (3 * cell).toFixed(2) + '"/>';
+  };
+  return '<g fill="#2a211e">' + out + finder(0, 0) + finder(0, n - 7) + finder(n - 7, 0) + '</g>';
+}
+
+/** Clean custom-drawn SAMPLE facsimile of the bilingual CTI / CLEC HSK Examination Score Report (inline SVG, no images). */
+function hskCertSampleSvg(): string {
+  const uid = 'cert' + (++certSampleSeq);
+  const serif = "'Songti SC','STSong','Noto Serif SC','SimSun',serif";
+  const sans = "-apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC','Segoe UI',Roboto,sans-serif";
+  const row = (y: number, label: string, value: string) =>
+    '<text x="46" y="' + y + '" font-size="12.5" fill="#4a3f3a">' + label + '</text>'
+    + '<text x="214" y="' + y + '" font-size="13" font-weight="600" fill="#1f1a18">' + value + '</text>'
+    + '<line x1="208" y1="' + (y + 5) + '" x2="374" y2="' + (y + 5) + '" stroke="#cfc3b4" stroke-width="0.8"/>';
+  const scoreRow = (y: number, label: string, score: string, max: string, bold = false) =>
+    '<text x="58" y="' + y + '" font-size="13" ' + (bold ? 'font-weight="700" ' : '') + 'fill="#1f1a18">' + label + '</text>'
+    + '<text x="262" y="' + y + '" font-size="13.5" font-weight="700" text-anchor="middle" fill="' + (bold ? '#b42318' : '#1f1a18') + '">' + score + '</text>'
+    + '<text x="334" y="' + y + '" font-size="13" text-anchor="middle" fill="#4a3f3a">' + max + '</text>';
+  return '<svg class="hsk-cert-svg" viewBox="0 0 420 600" role="img" aria-label="Sample HSK Level 1 Examination Score Report facsimile for Sample Learner: Listening 92 of 100, Reading 86 of 100, total 178 of 200. Sample only, not a real certificate." xmlns="http://www.w3.org/2000/svg">'
+    + '<defs><clipPath id="' + uid + '-clip"><rect x="10" y="10" width="400" height="580" rx="4"/></clipPath></defs>'
+    + '<rect x="10" y="10" width="400" height="580" rx="4" fill="#fffdf8" stroke="#b9a58c" stroke-width="1.2"/>'
+    + '<rect x="18" y="18" width="384" height="564" rx="2" fill="none" stroke="#c8102e" stroke-width="1.6" opacity="0.75"/>'
+    + '<rect x="22" y="22" width="376" height="556" fill="none" stroke="#c8102e" stroke-width="0.6" opacity="0.45"/>'
+    + '<g font-family="' + serif + '" text-anchor="middle">'
+    + '<text x="210" y="58" font-size="25" font-weight="700" letter-spacing="6" fill="#1f1a18">中文水平考试</text>'
+    + '<text x="210" y="78" font-size="13" letter-spacing="1.2" fill="#3a302c" font-family="' + sans + '">Chinese Proficiency Test</text>'
+    + '<text x="210" y="108" font-size="18" font-weight="700" letter-spacing="2" fill="#1f1a18">HSK（一级）成绩报告</text>'
+    + '<text x="210" y="128" font-size="12.5" fill="#3a302c" font-family="' + sans + '">HSK (Level 1) Examination Score Report</text>'
+    + '<text x="210" y="150" font-size="11.5" fill="#6b5d55" font-family="' + sans + '">汉考国际 · Chinese Testing International (CTI)</text>'
+    + '</g>'
+    + '<line x1="46" y1="162" x2="374" y2="162" stroke="#c8102e" stroke-width="1" opacity="0.6"/>'
+    + '<g font-family="' + sans + '">'
+    + row(190, 'Name / 姓名', 'Sample Learner')
+    + row(216, 'Nationality / 国籍', 'United States')
+    + row(242, 'Exam Date / 考试时间', '2026-05-16')
+    + row(268, 'Certificate No. / 编号', 'H12026000000')
+    + '</g>'
+    + '<g font-family="' + sans + '">'
+    + '<rect x="46" y="292" width="328" height="30" fill="#f8efe2" stroke="#b9a58c" stroke-width="0.9"/>'
+    + '<text x="58" y="312" font-size="12.5" font-weight="700" fill="#1f1a18">Section / 部分</text>'
+    + '<text x="262" y="312" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1f1a18">Score / 分数</text>'
+    + '<text x="334" y="312" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1f1a18">Full / 满分</text>'
+    + '<rect x="46" y="322" width="328" height="120" fill="none" stroke="#b9a58c" stroke-width="0.9"/>'
+    + '<line x1="46" y1="352" x2="374" y2="352" stroke="#d9ccbb" stroke-width="0.8"/>'
+    + '<line x1="46" y1="382" x2="374" y2="382" stroke="#d9ccbb" stroke-width="0.8"/>'
+    + '<line x1="46" y1="412" x2="374" y2="412" stroke="#b9a58c" stroke-width="0.9"/>'
+    + '<line x1="226" y1="292" x2="226" y2="412" stroke="#d9ccbb" stroke-width="0.8"/>'
+    + '<line x1="300" y1="292" x2="300" y2="412" stroke="#d9ccbb" stroke-width="0.8"/>'
+    + scoreRow(342, 'Listening / 听力', '92', '100')
+    + scoreRow(372, 'Reading / 阅读', '86', '100')
+    + scoreRow(402, 'Total Score / 总分', '178', '200', true)
+    + '<text x="58" y="432" font-size="12" fill="#4a3f3a">Passing Score / 合格线: 120</text>'
+    + '</g>'
+    + '<line x1="46" y1="446" x2="374" y2="446" stroke="#c8102e" stroke-width="0.8" opacity="0.45"/>'
+    // red SAMPLE seal
+    + '<g transform="translate(112 512)" fill="none" stroke="#c8102e" opacity="0.82">'
+    + '<circle r="40" stroke-width="2.4"/><circle r="34" stroke-width="0.9"/>'
+    + '<path id="' + uid + '-arc" d="M -27 0 A 27 27 0 0 1 27 0" />'
+    + '<text font-family="' + sans + '" font-size="8.5" font-weight="700" letter-spacing="1.5" fill="#c8102e" stroke="none"><textPath href="#' + uid + '-arc" startOffset="50%" text-anchor="middle">CHINESE TESTING INTL.</textPath></text>'
+    + '<text y="5" text-anchor="middle" font-family="' + sans + '" font-size="15" font-weight="800" letter-spacing="1.5" fill="#c8102e" stroke="none">SAMPLE</text>'
+    + '<text y="20" text-anchor="middle" font-family="' + serif + '" font-size="11" font-weight="700" fill="#c8102e" stroke="none">样张</text>'
+    + '<text y="-12" text-anchor="middle" font-family="' + serif + '" font-size="9" fill="#c8102e" stroke="none">汉考国际</text>'
+    + '</g>'
+    // QR-style verification box
+    + '<g><rect x="282" y="462" width="92" height="92" rx="3" fill="#fff" stroke="#b9a58c" stroke-width="0.9"/>'
+    + qrPatternSvg(288, 468, 80)
+    + '<text x="328" y="570" text-anchor="middle" font-family="' + sans + '" font-size="10" fill="#4a3f3a">Verification QR · chinesetest.cn</text></g>'
+    + '<text x="112" y="570" text-anchor="middle" font-family="' + sans + '" font-size="10" fill="#8c817a">Facsimile for practice only</text>'
+    // diagonal watermark
+    + '<g clip-path="url(#' + uid + '-clip)" font-family="' + sans + '" text-anchor="middle" fill="#c8102e" opacity="0.11">'
+    + '<text x="210" y="300" font-size="64" font-weight="800" letter-spacing="8" transform="rotate(-32 210 300)">SAMPLE</text>'
+    + '<text x="210" y="352" font-size="40" font-weight="700" letter-spacing="14" transform="rotate(-32 210 352)">样张</text>'
+    + '</g>'
+    + '</svg>';
+}
+
+function hskCertSampleToggle(): string {
+  return '<details class="hsk-cert-sample-toggle">'
+    + '<summary><span class="hsk-cert-sample-ico" aria-hidden="true">▤</span><span>Preview sample HSK Score Report</span><span class="hsk-info-chev" aria-hidden="true">›</span></summary>'
+    + '<div class="hsk-cert-sample-body">' + hskCertSampleSvg()
+    + '<p class="hsk-cert-sample-note">Sample only · 样张. Your real report shows your own name, scores, certificate number, and verification QR code.</p></div>'
+    + '</details>';
+}
+
+function hskCertLink(): string {
+  return '<a class="hsk-cert-link" href="' + CHINESETEST_URL + '" target="_blank" rel="noopener noreferrer">chinesetest.cn</a>';
+}
+
+function hskCertCard(): string {
+  return '<details class="hsk-info hsk-cert" id="hsk-cert">'
+    + '<summary><span class="hsk-info-q" aria-hidden="true">证</span><span>How to Get Your HSK Certificate</span><span class="hsk-info-chev" aria-hidden="true">›</span></summary>'
+    + '<div class="hsk-info-body">'
+    + '<p>Pass the official exam and you earn an official <strong>HSK Examination Score Report</strong> from Chinese Testing International (CTI). It is accepted worldwide for Chinese university admissions, scholarships (valid 2 years), and career credentials.</p>'
+    + '<p><strong>How to take it:</strong></p>'
+    + '<ol class="hsk-cert-steps">'
+    + '<li>Practice with this app and pass the Mock Test here first.</li>'
+    + '<li>Find an official test center (1,500+ centers worldwide, plus online home-based options where available) and register at ' + hskCertLink() + '.</li>'
+    + '<li>Take the exam. Online results post in about 15 days (computer/online) or about 1 month (paper), with a certificate number and QR code you can verify, followed by the printed score report in about 1–2 months.</li>'
+    + '</ol>'
+    + '<p class="hsk-cert-pass-marks"><strong>Pass marks:</strong> HSK 1 requires <strong>120 / 200</strong>; HSK 2–4 require <strong>180 / 300</strong>.</p>'
+    + hskCertSampleToggle()
+    + '</div></details>';
+}
+
+function hskCertPassCallout(): string {
+  return '<div class="card hsk-cert-pass" id="hsk-cert-pass">'
+    + '<strong class="hsk-cert-pass-title">🎓 Ready for the official HSK certificate?</strong>'
+    + '<p>Great work passing the mock test! When you feel ready, register for the official exam at ' + hskCertLink() + ' to earn your official HSK Examination Score Report.</p>'
+    + hskCertSampleToggle()
+    + '</div>';
+}
+
 // ---------- Home ----------
 function renderHome() {
   const today = todayCount(state);
@@ -333,6 +464,7 @@ function renderHome() {
         <p><strong>Why HSK 3.0?</strong> The updated HSK 3.0 standard expands Level 1 from the older 150-word list to 300 everyday words—and this app covers all 6 core levels (${ALL_HSK_TOTAL_WORDS.toLocaleString()} verified words across HSK 1–6) so you can grow step by step.</p>
       </div>
     </details>
+    ${hskCertCard()}
     <div class="home-install-share">
       ${homeScreenGuideCard()}
       ${shareAppCard()}
@@ -801,7 +933,8 @@ function renderMockIntro() {
         <li><strong>Instant review</strong> · missed words join your review queue</li>
       </ul>
       <button class="btn btn-primary" id="start-mock">Start ${meta.title} Mock Test</button>
-    </div>`);
+    </div>
+    ${hskCertCard()}`);
   bindLevelSwitcher(renderMockIntro);
   document.getElementById('start-mock')?.addEventListener('click', startMock);
 }
@@ -885,6 +1018,7 @@ function renderResults() {
         <a class="btn btn-outline" href="#/home">Back to Home</a>
       </div>
     </div>
+    ${b.passed ? hskCertPassCallout() : ''}
     ${wrongWords.length ? `<h2 class="section-title">Missed words (${wrongWords.length})</h2>
       <div class="card list">${wrongWords.map((w) => `<div class="list-row"><span class="hz" lang="${zhLang()}">${esc(hz(w))}</span><div><strong>${py(w.pinyin)}</strong><small>${esc(shortMeaning(w.english))}</small></div><button class="round-btn small" data-speak="normal" data-word="${w.id}" aria-label="Play">${icon('speaker')}</button></div>`).join('')}</div>` : ''}`);
   document.getElementById('retake-mock')?.addEventListener('click', () => { location.hash = '#/mock'; startMock(); });

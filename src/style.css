@@ -666,3 +666,24 @@ h1, h2, p { margin: 0; }
 .install-steps li { margin-bottom: 10px; overflow-wrap: anywhere; }
 #install-android .install-tip { margin: 6px 0 0; }
 #android-install-btn { margin-top: 16px; min-height: 50px; font-size: 16px; width: 100%; }
+
+/* How to Get Your HSK Certificate (Home + Mock Test intro) + sample Score Report facsimile */
+.hsk-cert { margin-top: 12px; }
+.mock-intro + .hsk-cert { margin-top: 14px; }
+.hsk-cert .hsk-info-q { font-size: 13px; }
+.hsk-cert-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.hsk-cert-steps li::marker { color: var(--red); font-weight: 700; }
+.hsk-cert-pass-marks { background: var(--amber-soft); border-radius: 12px; padding: 8px 12px; color: #5a4a2a; }
+.hsk-cert-link { color: var(--red); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.hsk-cert-sample-toggle { margin-top: 4px; border: 1px solid var(--line); border-radius: 14px; background: #fffdf8; }
+.hsk-cert-sample-toggle summary { list-style: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-weight: 700; font-size: 14px; color: var(--red); cursor: pointer; border-radius: 14px; }
+.hsk-cert-sample-toggle summary::-webkit-details-marker { display: none; }
+.hsk-cert-sample-toggle summary .hsk-info-chev { color: var(--red); }
+.hsk-cert-sample-toggle[open] summary .hsk-info-chev { transform: rotate(90deg); }
+.hsk-cert-sample-ico { flex: none; font-size: 15px; line-height: 1; }
+.hsk-cert-sample-body { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 8px; }
+.hsk-cert-svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; border-radius: 6px; box-shadow: 0 2px 10px rgba(90, 60, 30, 0.10); }
+.hsk-cert-sample-note { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); text-align: center; }
+.hsk-cert-pass { margin-top: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; border: 1px solid #cfe8d9; background: linear-gradient(180deg, #f4fbf7 0%, #ffffff 100%); }
+.hsk-cert-pass-title { font-size: 16.5px; color: var(--green-ink); }
+.hsk-cert-pass p { font-size: 14.5px; color: #4a3f3a; }
