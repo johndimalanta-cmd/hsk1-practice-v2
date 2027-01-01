@@ -425,6 +425,21 @@ function hskCertPassCallout(): string {
     + '</div>';
 }
 
+
+// ---------- Home notice (dismissible, remembered on device) ----------
+const HOME_NOTICE_KEY = 'notice-2027-01-export-offline';
+const HOME_NOTICE_TEXT = 'New: Export word lists to Anki, Pleco, or a spreadsheet (Progress tab). The app now also works offline after one online visit \u2014 all 5,400 words, HSK 1\u20136, following the 2025 exam syllabus.';
+function homeNoticeHtml(): string {
+  try { if (localStorage.getItem(HOME_NOTICE_KEY)) return ''; } catch { /* storage unavailable: show notice */ }
+  return `<section class="card home-notice" id="home-notice"><p>${HOME_NOTICE_TEXT}</p><button type="button" class="home-notice-dismiss" id="home-notice-dismiss" aria-label="Dismiss notice">&times;</button></section>`;
+}
+function bindHomeNotice() {
+  document.getElementById('home-notice-dismiss')?.addEventListener('click', () => {
+    try { localStorage.setItem(HOME_NOTICE_KEY, 'dismissed'); } catch { /* ignore */ }
+    document.getElementById('home-notice')?.remove();
+  });
+}
+
 // ---------- Home ----------
 function renderHome() {
   const today = todayCount(state);
@@ -439,6 +454,7 @@ function renderHome() {
       <div class="avatar" aria-hidden="true">J</div>
     </header>
     <section class="greet"><div class="greet-row"><button class="greet-word" id="greet-word" lang="zh-Hant" aria-label="你好，我是約翰。跟我一起學中文吧。 Play in John's voice"><span class="greet-line">你好，我是約翰。</span><span class="greet-line">跟我一起學中文吧。</span></button><button class="greet-audio" id="greet-audio" aria-label="Play John's welcome message" aria-pressed="false">${icon('speaker', 'ico-speaker')}<span class="ico ico-pause hidden" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></span></button></div><p>Ready for today's practice?</p></section>
+    ${homeNoticeHtml()}
     <section class="goal-card">
       <div class="goal-top"><span>Daily goal</span><span class="streak-pill">🔥 ${streak}-day streak</span></div>
       <div class="goal-num">${Math.min(today, DAILY_GOAL)} <small>/ ${DAILY_GOAL} words</small></div>
@@ -480,6 +496,7 @@ function renderHome() {
       <a href="./faq.html" id="footer-faq-link">HSK Exam FAQ</a>
     </nav>`, 'home');
   bindShareButtons();
+  bindHomeNotice();
   document.getElementById('greet-word')?.addEventListener('click', playGreeting);
   document.getElementById('greet-audio')?.addEventListener('click', playGreeting);
   bindLevelSwitcher(renderHome, 'home');

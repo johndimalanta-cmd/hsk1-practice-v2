@@ -720,3 +720,7 @@ h1, h2, p { margin: 0; }
 .speak-reveal { min-height: 48px; font-size: 15.5px; }
 .speak-model { background: #f4fbf7; border: 1px solid #cfe8d9; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
 .speak-model-label { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--green-ink); }
+
+.home-notice { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.home-notice p { margin: 0; font-size: 14px; line-height: 1.5; }
+.home-notice-dismiss { flex: none; border: none; background: none; font-size: 20px; line-height: 1; color: var(--muted); cursor: pointer; padding: 2px 4px; }
