@@ -14,14 +14,14 @@ import {
 const root = resolve(__dirname, '..');
 const dataDir = resolve(root, 'public/data');
 
-describe('Phase 2: HSK 1–6 verified datasets', () => {
+describe('Phase 2: HSK 1–6 datasets', () => {
   const manifest = JSON.parse(readFileSync(resolve(dataDir, 'manifest.json'), 'utf8'));
 
-  it('manifest matches LEVELS metadata and sums to 5,157 verified words', () => {
-    expect(manifest.totalWords).toBe(5157);
-    expect(ALL_HSK_TOTAL_WORDS).toBe(5157);
+  it('manifest matches LEVELS metadata and sums to 5,128 words', () => {
+    expect(manifest.totalWords).toBe(5128);
+    expect(ALL_HSK_TOTAL_WORDS).toBe(5128);
     expect(manifest.levels).toHaveLength(6);
-    const expectedCounts = [300, 750, 953, 972, 1059, 1123];
+    const expectedCounts = [271, 750, 953, 972, 1059, 1123];
     manifest.levels.forEach((lvl: { level: number; wordCount: number }, i: number) => {
       expect(lvl.level).toBe(i + 1);
       expect(lvl.wordCount).toBe(expectedCounts[i]);
@@ -60,7 +60,7 @@ describe('Phase 2: HSK 1–6 verified datasets', () => {
     recordWord(s, 20001, true, '2026-12-23'); // HSK 2
     recordWord(s, 20002, true, '2026-12-23'); // HSK 2
     recordWord(s, 60001, true, '2026-12-23'); // HSK 6
-    expect(levelProgress(s, 1)).toEqual({ mastered: 1, total: 300, pct: 0 });
+    expect(levelProgress(s, 1)).toEqual({ mastered: 1, total: 271, pct: 0 });
     expect(levelProgress(s, 2)).toEqual({ mastered: 2, total: 750, pct: 0 });
     expect(levelProgress(s, 6)).toEqual({ mastered: 1, total: 1123, pct: 0 });
     expect(levelProgress(s, 3).mastered).toBe(0);

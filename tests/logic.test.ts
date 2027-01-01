@@ -20,9 +20,9 @@ class MemStorage implements StorageLike {
 }
 
 describe('wordlist integrity', () => {
-  it('has the 300 HSK 3.0 Level 1 exam words', () => {
-    expect(WORDS.length).toBe(300);
-    expect(TOTAL_WORDS).toBe(300);
+  it('has the 271 HSK 1 words', () => {
+    expect(WORDS.length).toBe(271);
+    expect(TOTAL_WORDS).toBe(271);
   });
   it('every word has hanzi, pinyin, English and a lesson 1-20', () => {
     for (const w of WORDS) {

@@ -21,7 +21,7 @@ export interface LevelMeta {
 }
 
 export const LEVELS: readonly LevelMeta[] = [
-  { level: 1, title: 'HSK 1', zh: '一级', subtitle: 'Foundations & everyday greetings', cefr: 'Pre-A1', wordCount: 300, lessonCount: 20, idStart: 1, idEnd: 300, file: 'data/hsk-1.json', guidesFile: 'data/hsk-1-guides.json' },
+  { level: 1, title: 'HSK 1', zh: '一级', subtitle: 'Foundations & everyday greetings', cefr: 'Pre-A1', wordCount: 271, lessonCount: 20, idStart: 1, idEnd: 300, file: 'data/hsk-1.json', guidesFile: 'data/hsk-1-guides.json' },
   { level: 2, title: 'HSK 2', zh: '二级', subtitle: 'Daily life & basic conversations', cefr: 'A1', wordCount: 750, lessonCount: 38, idStart: 20001, idEnd: 20750, file: 'data/hsk-2.json', guidesFile: 'data/hsk-2-guides.json' },
   { level: 3, title: 'HSK 3', zh: '三级', subtitle: 'Travel, study & work topics', cefr: 'A2', wordCount: 953, lessonCount: 48, idStart: 30001, idEnd: 30953, file: 'data/hsk-3.json', guidesFile: null },
   { level: 4, title: 'HSK 4', zh: '四级', subtitle: 'Fluent discussion on everyday themes', cefr: 'B1', wordCount: 972, lessonCount: 49, idStart: 40001, idEnd: 40972, file: 'data/hsk-4.json', guidesFile: null },
@@ -45,7 +45,7 @@ export function levelOfWordId(id: number): HskLevel | null {
 export function levelProgress(state: Pick<ProgressState, 'mastered'>, level: HskLevel): { mastered: number; total: number; pct: number } {
   const meta = getLevelMeta(level);
   const mastered = state.mastered.filter((id) => id >= meta.idStart && id <= meta.idEnd).length;
-  return { mastered, total: meta.wordCount, pct: Math.round((mastered / meta.wordCount) * 100) };
+  return { mastered, total: meta.wordCount, pct: Math.min(100, Math.round((mastered / meta.wordCount) * 100)) };
 }
 
 export function levelReadiness(state: ProgressState, level: HskLevel): number {

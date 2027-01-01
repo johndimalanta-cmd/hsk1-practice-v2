@@ -103,7 +103,7 @@ function ensureLevelLoaded(level: HskLevel, onReady: () => void, tab?: Tab) {
     return;
   }
   if (!wordsCached) {
-    render(`<div class="card loading-card"><strong>Loading HSK ${level}…</strong><p class="muted small">Fetching ${getLevelMeta(level).wordCount} verified words</p></div>`, tab);
+    render(`<div class="card loading-card"><strong>Loading HSK ${level}…</strong><p class="muted small">Fetching ${getLevelMeta(level).wordCount} words</p></div>`, tab);
   } else {
     onReady();
   }
@@ -462,7 +462,7 @@ function renderHome() {
       <summary><span class="hsk-info-q" aria-hidden="true">?</span><span>What is HSK 3.0?</span><span class="hsk-info-chev" aria-hidden="true">›</span></summary>
       <div class="hsk-info-body">
         <p><strong>What is HSK?</strong> HSK (汉语水平考试) is China's official standardized exam for Mandarin learners.</p>
-        <p><strong>Why HSK 3.0?</strong> The updated HSK 3.0 standard expands Level 1 from the older 150-word list to 300 everyday words—and this app covers all 6 core levels (${ALL_HSK_TOTAL_WORDS.toLocaleString()} verified words across HSK 1–6) so you can grow step by step.</p>
+        <p><strong>Why HSK 3.0?</strong> The updated HSK 3.0 standard expands Level 1 well beyond the older 150-word list—and this app covers all 6 core levels (${ALL_HSK_TOTAL_WORDS.toLocaleString()} words across HSK 1–6) so you can grow step by step.</p>
       </div>
     </details>
     ${hskCertCard()}

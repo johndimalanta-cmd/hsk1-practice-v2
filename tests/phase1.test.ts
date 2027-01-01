@@ -12,8 +12,8 @@ function memStorage(init: Record<string, string> = {}) {
 }
 
 describe('Traditional mapping', () => {
-  it('has all 300 HSK 1 words with a non-empty traditional form', () => {
-    expect(TOTAL_WORDS).toBe(300);
+  it('has all 271 HSK 1 words with a non-empty traditional form', () => {
+    expect(TOTAL_WORDS).toBe(271);
     for (const w of WORDS) {
       expect(typeof w.traditional).toBe('string');
       expect(w.traditional.length).toBeGreaterThan(0);
@@ -41,7 +41,6 @@ describe('Traditional mapping', () => {
     expect(t('岁')).toBe('歲');
     expect(t('后')).toBe('後');
     expect(t('几')).toBe('幾');
-    expect(t('只')).toBe('隻');
     expect(t('听')).toBe('聽');
     expect(t('这个')).toBe('這個');
     expect(t('那个')).toBe('那個');
@@ -62,9 +61,9 @@ describe('Lessons', () => {
     const ls = listLessons([]);
     expect(ls.length).toBe(20);
     expect(ls.map((l) => l.lesson)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
-    expect(ls.reduce((a, l) => a + l.total, 0)).toBe(300);
+    expect(ls.reduce((a, l) => a + l.total, 0)).toBe(271);
     expect(ls[0].lessonZh).toBe('你好！初次见面');
-    expect(ls[0].total).toBe(13);
+    expect(ls[0].total).toBe(11);
     for (const l of ls) { expect(l.lessonZh).toBeTruthy(); expect(l.lessonEn).toBeTruthy(); }
   });
   it('counts mastered words per lesson', () => {
@@ -77,7 +76,7 @@ describe('Lessons', () => {
   it('filters words to one lesson only', () => {
     for (let n = 1; n <= 20; n++) {
       const ws = lessonWords(n);
-      expect(ws.length).toBeGreaterThanOrEqual(10);
+      expect(ws.length).toBeGreaterThanOrEqual(7);
       expect(ws.every((w) => w.lesson === n)).toBe(true);
     }
     expect(lessonWords(99)).toEqual([]);

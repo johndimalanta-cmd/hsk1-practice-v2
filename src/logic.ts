@@ -11,7 +11,7 @@ export interface Word {
   lesson: number;
   lessonZh: string;
   lessonEn: string;
-  traditional: string; // Traditional characters (verified HSK 3.0 vocabulary data)
+  traditional: string; // Traditional characters
   note?: string; // Optional short usage/tone note shown on cards
 }
 

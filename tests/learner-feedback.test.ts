@@ -11,16 +11,15 @@ const QUOTE = '“This is very well designed!”';
 const BY = '— Early HSK 1 learner (30 cards completed in one sitting)';
 
 describe('喂 spoken-tone note', () => {
-  it('public/data/hsk-1.json has the note on 喂 only', () => {
-    const words = JSON.parse(read('public/data/hsk-1.json')) as Word[];
+  it('public/data/hsk-2.json has the note on 喂 only (喂 moved to its HSK 2 entry)', () => {
+    const words = JSON.parse(read('public/data/hsk-2.json')) as Word[];
     const wei = words.find((w) => w.hanzi === '喂')!;
-    expect(wei.pinyin).toBe('wèi');
+    expect(wei.pinyin).toBe('wéi');
     expect(wei.note).toBe(NOTE);
     expect(words.filter((w) => w.note).length).toBe(1);
   });
-  it('bundled HSK 1 words (what the app actually shows for HSK 1) carry the same note', () => {
-    expect(WORDS.find((w) => w.hanzi === '喂')!.note).toBe(NOTE);
-    expect(WORDS.filter((w) => w.note).length).toBe(1);
+  it('bundled HSK 1 words no longer duplicate 喂', () => {
+    expect(WORDS.find((w) => w.hanzi === '喂')).toBeUndefined();
   });
   it('renders the note on flashcard back, Smart Review back, lesson word rows and Writing Practice', () => {
     const main = read('src/main.ts');

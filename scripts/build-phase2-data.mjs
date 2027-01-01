@@ -129,4 +129,4 @@ const manifest = {
 };
 
 writeFileSync(resolve(OUT_DIR, 'manifest.json'), JSON.stringify(manifest, null, 2));
-console.log(`Total verified words across HSK 1-6: ${totalWords}`);
+console.log(`Total words across HSK 1-6: ${totalWords}`);

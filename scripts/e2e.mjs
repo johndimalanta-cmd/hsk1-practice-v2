@@ -94,7 +94,7 @@ await new Promise((r) => setTimeout(r, 200));
 const infoOpen = await page.$eval('#hsk-info', (e) => e.open);
 const infoText = await page.$eval('#hsk-info .hsk-info-body', (e) => e.innerText);
 ok('HSK 3.0 info collapsed by default', infoClosed && !infoVisibleClosed);
-ok('HSK 3.0 info expands with explanation', infoOpen && infoText.includes('汉语水平考试') && infoText.includes('150-word list to 300 everyday words'), infoText.slice(0, 80));
+ok('HSK 3.0 info expands with explanation', infoOpen && infoText.includes('汉语水平考试') && infoText.includes('150-word list'), infoText.slice(0, 80));
 await shot('home-hsk-info-open');
 await page.click('#hsk-info summary');
 await page.evaluate(() => window.scrollTo(0, 0));

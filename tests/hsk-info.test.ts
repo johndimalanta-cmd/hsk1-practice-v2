@@ -13,7 +13,7 @@ describe('What is HSK 3.0? info block', () => {
   it('explains what HSK is', () => {
     expect(main).toContain("HSK (汉语水平考试) is China's official standardized exam for Mandarin learners.");
   });
-  it('explains why HSK 3.0 and the 150 to 300 word change', () => {
-    expect(main).toContain('expands Level 1 from the older 150-word list to 300 everyday words');
+  it('explains why HSK 3.0 and the expansion beyond the 150-word list', () => {
+    expect(main).toContain('expands Level 1 well beyond the older 150-word list');
   });
 });
