@@ -95,7 +95,7 @@ describe('Home Screen guide: files', () => {
     expect(sw).toContain("'./install.html'");
     expect(sw).toContain("'./images/add-to-home-screen.jpg'");
     expect(sw).toContain("'./images/add-to-home-screen-android.svg'");
-    expect(sw).toContain("const CACHE = 'hsk1-practice-v2-phase6';");
+    expect(sw).toContain("const CACHE = 'hsk1-practice-v2-phase7';");
   });
   it('shows the Android infographic in-app, tappable full size', () => {
     const fn = main.slice(main.indexOf('function renderInstallGuide'), main.indexOf('function youtubeQrCard'));

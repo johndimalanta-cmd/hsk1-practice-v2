@@ -24,6 +24,7 @@ import {
 import { shareApp, shareFeedback } from './share';
 import { loadSpeakingPack, getCachedSpeakingPack, timingLabel, timerSeconds, type SpeakingItem } from './speaking';
 import { initAnalytics, canPromptInstall, promptInstall } from './analytics';
+import { buildExport, exportFilename, type ExportFormat, type ExportScope } from './export';
 
 initAnalytics();
 import { VIDEOS, CHANNEL_URL, SERIES_PLAYLIST_URL, watchUrl, thumbUrl } from './videos';
@@ -464,6 +465,7 @@ function renderHome() {
       <div class="hsk-info-body">
         <p><strong>What is HSK?</strong> HSK (汉语水平考试) is China's official standardized exam for Mandarin learners.</p>
         <p><strong>Why HSK 3.0?</strong> This app follows the 2025 HSK exam syllabus (《HSK考试大纲》), the list the current exam tests: Level 1 has 300 words, well beyond the older 150-word list, and all 6 core levels together have ${ALL_HSK_TOTAL_WORDS.toLocaleString()} words across HSK 1–6 so you can grow step by step.</p>
+        <p><strong>Dictionary credit.</strong> Some English meanings and Traditional forms come from CC-CEDICT, a Chinese-English dictionary published by MDBG, licensed under Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). Word-list downloads from the Progress page carry the same credit.</p>
       </div>
     </details>
     ${hskCertCard()}
@@ -1055,6 +1057,7 @@ function renderVideos() {
 
 // ---------- Progress ----------
 let backupNotice: { ok: boolean; text: string } | null = null;
+let exportNotice: { ok: boolean; text: string } | null = null;
 
 function renderProgress() {
   const meta = activeMeta();
@@ -1095,6 +1098,30 @@ function renderProgress() {
     ${state.scores.length ? `
       <h2 class="section-title">Recent scores</h2>
       <div class="card list">${state.scores.slice(0, 8).map((s) => `<div class="list-row"><div><strong>${s.type === 'mock' ? 'Mock Test' : s.type === 'listening' ? 'Listening' : 'Reading'}${s.level ? ` · HSK ${s.level}` : ''}</strong><small>${new Date(s.at).toLocaleDateString()}</small></div><strong class="score-pill">${s.type === 'mock' && s.scaled !== undefined ? `${s.scaled}/200` : `${s.correct}/${s.total}`}</strong></div>`).join('')}</div>` : ''}
+    <h2 class="section-title">Export word lists</h2>
+    <div class="card backup">
+      <p class="muted small">Download words to study in Anki or Pleco, or as a spreadsheet (CSV). Free, no account. The file includes a credit line for CC-CEDICT, the dictionary some meanings come from (CC BY-SA 4.0).</p>
+      <div class="export-controls">
+        <label class="export-field">Words
+          <select id="export-scope">
+            <option value="level">All of ${meta.title} (${meta.wordCount} words)</option>
+            <option value="lesson">One ${meta.title} lesson</option>
+            <option value="mistakes">My mistakes (${state.mistakes.length})</option>
+          </select>
+        </label>
+        <label class="export-field" id="export-lesson-field" hidden>Lesson
+          <select id="export-lesson">
+            ${Array.from({ length: meta.lessonCount }, (_, i) => `<option value="${i + 1}">Lesson ${i + 1}</option>`).join('')}
+          </select>
+        </label>
+      </div>
+      <div class="backup-actions">
+        <button class="btn btn-outline" data-export-format="anki">Download for Anki (.txt)</button>
+        <button class="btn btn-outline" data-export-format="pleco">Download for Pleco (.txt)</button>
+        <button class="btn btn-outline" data-export-format="csv">Download spreadsheet (.csv)</button>
+      </div>
+      ${exportNotice ? `<p class="backup-msg ${exportNotice.ok ? 'ok' : 'bad'}" role="status">${esc(exportNotice.text)}</p>` : ''}
+    </div>
     <h2 class="section-title">Backup &amp; restore</h2>
     <div class="card backup">
       <p class="muted small">Your progress is saved on this phone only. Export a backup file to move to a new phone or keep a copy. Nothing is sent anywhere.</p>
@@ -1121,6 +1148,46 @@ function renderProgress() {
       saveActiveLevel(storage, activeLevel);
       ensureLevelLoaded(activeLevel, renderProgress, 'progress');
     }
+  }));
+  const scopeSelect = document.getElementById('export-scope') as HTMLSelectElement | null;
+  const lessonField = document.getElementById('export-lesson-field');
+  scopeSelect?.addEventListener('change', () => {
+    if (lessonField) lessonField.hidden = scopeSelect.value !== 'lesson';
+  });
+  app.querySelectorAll<HTMLButtonElement>('[data-export-format]').forEach((b) => b.addEventListener('click', async () => {
+    const format = b.dataset.exportFormat as ExportFormat;
+    const scopeKind = scopeSelect?.value ?? 'level';
+    try {
+      let words: Word[] = [];
+      let scope: ExportScope;
+      if (scopeKind === 'mistakes') {
+        const levels = [...new Set(state.mistakes.map((id) => levelOfWordId(id)).filter((l): l is HskLevel => l !== null))];
+        await Promise.all(levels.map((l) => loadLevelWords(l)));
+        words = state.mistakes.map((id) => getWordById(id)).filter((w): w is Word => Boolean(w));
+        scope = { slug: 'mistakes', label: 'My mistakes' };
+        if (!words.length) {
+          exportNotice = { ok: false, text: 'No mistakes to export yet. Words you miss in practice will collect here.' };
+          renderProgress(); return;
+        }
+      } else if (scopeKind === 'lesson') {
+        const lesson = Number((document.getElementById('export-lesson') as HTMLSelectElement | null)?.value ?? 1);
+        words = (await loadLevelWords(activeLevel)).filter((w) => w.lesson === lesson);
+        scope = { slug: `hsk${activeLevel}-lesson${lesson}`, label: `${meta.title} Lesson ${lesson}` };
+      } else {
+        words = await loadLevelWords(activeLevel);
+        scope = { slug: `hsk${activeLevel}`, label: meta.title };
+      }
+      const blob = new Blob([buildExport(words, scope, format)], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = exportFilename(scope, format);
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      exportNotice = { ok: true, text: `Exported ${words.length} words (${scope.label}) for ${format === 'csv' ? 'a spreadsheet' : format === 'anki' ? 'Anki' : 'Pleco'}.` };
+    } catch {
+      exportNotice = { ok: false, text: 'Export did not work. Check your connection and try again.' };
+    }
+    renderProgress();
   }));
   const backupText = () => JSON.stringify(makeBackup(state, new Date(), {
     settings, activeLevel, writePrefs: loadWritePrefs(storage),

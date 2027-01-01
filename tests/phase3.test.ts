@@ -135,9 +135,9 @@ describe('Phase 3: responsive CSS, lazy hanzi-writer, service worker', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
     expect(pkg.dependencies['hanzi-writer']).toBeTruthy();
   });
-  it('bumps the service worker cache to phase6', () => {
+  it('bumps the service worker cache to phase7', () => {
     const sw = fs.readFileSync(path.join(root, 'public/sw.js'), 'utf8');
-    expect(sw).toContain("const CACHE = 'hsk1-practice-v2-phase6';");
+    expect(sw).toContain("const CACHE = 'hsk1-practice-v2-phase7';");
   });
   it('adds Write entry points on Home, Practice, lesson rows, lesson actions and card backs', () => {
     expect(main.match(/practiceCard\('#\/write'/g)?.length).toBe(2);

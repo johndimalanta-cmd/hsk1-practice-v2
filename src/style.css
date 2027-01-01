@@ -361,6 +361,9 @@ h1, h2, p { margin: 0; }
 .backup-msg { margin-top: 12px; font-weight: 600; font-size: 14.5px; }
 .backup-msg.ok { color: var(--green-ink); }
 .backup-msg.bad { color: var(--red); }
+.export-controls { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.export-field { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 14.5px; }
+.export-field select { font: inherit; font-weight: 600; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); min-height: 48px; }
 
 
 /* ---------- Phase 2: HSK 1-6 Level Switcher, Smart Review (SRS), Grammar & Examples ---------- */
