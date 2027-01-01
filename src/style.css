@@ -693,3 +693,27 @@ h1, h2, p { margin: 0; }
 .app-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 22px 0 4px; color: var(--muted); font-size: 14px; font-weight: 600; }
 .app-footer a { color: var(--muted); text-decoration: none; padding: 6px 2px; }
 .app-footer a:hover, .app-footer a:focus-visible { color: var(--red); text-decoration: underline; }
+
+/* HSK 3 Speaking */
+.speak-intro { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.speak-intro p { font-size: 15px; line-height: 1.5; color: #4a3f3a; }
+.speak-sets { display: flex; margin-bottom: 12px; }
+.speak-sets .seg-btn { flex: 1; font-size: 15px; min-height: 40px; }
+.speak-section { font-size: 20px; }
+.speak-item { padding: 16px 18px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 12px; }
+.speak-item-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.speak-timing { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 13.5px; font-weight: 600; }
+.speak-timing .ico { width: 16px; height: 16px; }
+.speak-timer-btn { margin-left: auto; }
+.speak-clock { font-weight: 800; color: var(--red); min-width: 44px; text-align: right; }
+.speak-zh { font-size: 24px; font-weight: 700; line-height: 1.45; }
+.speak-zh.small-zh { font-size: 19px; }
+.speak-py { color: var(--muted); font-size: 15.5px; line-height: 1.45; }
+.speak-en { color: #4a3f3a; font-size: 15px; line-height: 1.5; }
+.speak-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.speak-scene { background: var(--amber-soft); border-radius: 14px; padding: 12px 14px; }
+.speak-scene-label { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #8a6414; }
+.speak-scene p { font-size: 17px; font-weight: 600; margin-top: 4px; line-height: 1.45; }
+.speak-reveal { min-height: 48px; font-size: 15.5px; }
+.speak-model { background: #f4fbf7; border: 1px solid #cfe8d9; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.speak-model-label { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--green-ink); }

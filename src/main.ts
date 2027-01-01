@@ -22,6 +22,7 @@ import {
   loadWritePrefs, saveWritePrefs, animationSpeed, type WritePrefs,
 } from './phase3';
 import { shareApp, shareFeedback } from './share';
+import { loadSpeakingPack, getCachedSpeakingPack, timingLabel, timerSeconds, type SpeakingItem } from './speaking';
 import { initAnalytics, canPromptInstall, promptInstall } from './analytics';
 
 initAnalytics();
@@ -638,6 +639,7 @@ function renderPracticeHub() {
       ${practiceCard('#/mock', 'trophy', 'amber', 'Mock Test', '模拟考试', `40 questions · ${meta.title}`)}
       ${practiceCard('#/lessons', 'book', 'blue', 'Lessons', '课程', `${meta.lessonCount} lessons · search`)}
       ${practiceCard('#/write', 'pen', 'green', 'Writing', '写汉字', 'Stroke order · trace')}
+      ${practiceCard('#/speaking', 'speaker', 'blue', 'HSK 3 Speaking', '口语', '3 mock sets · 45 prompts')}
     </div>
     <p class="muted small scope-note">Flashcards, Listening, and Reading use <strong>All ${meta.wordCount} ${meta.title} words</strong> here. To practice one lesson, open <a href="#/lessons">Lessons</a>.</p>
     ${displayPrefsBar()}
@@ -1631,6 +1633,122 @@ function bindWriteControls(s: WriteSession, ch: string, token: number) {
   void ch;
 }
 
+
+// ---------- HSK 3 Speaking ----------
+let speakingSet = 1;
+const speakingRevealed = new Set<string>();
+const speakingTextShown = new Set<string>();
+let speakingTimer = 0;
+
+function stopSpeakingTimer() {
+  if (speakingTimer) { clearInterval(speakingTimer); speakingTimer = 0; }
+}
+
+function speakingTextHtml(t: SpeakingItem['prompt'], cls: string): string {
+  const zh = settings.script === 'trad' ? t.traditional : t.simplified;
+  return `<div class="${cls}" lang="${zhLang()}">${esc(zh)}</div>`
+    + (settings.hidePinyin ? '' : `<div class="speak-py">${py(t.pinyin)}</div>`)
+    + `<div class="speak-en">${esc(t.english)}</div>`;
+}
+
+function speakingItemHtml(item: SpeakingItem, indexInSection: number): string {
+  const revealed = speakingRevealed.has(item.id);
+  const zh = settings.script === 'trad' ? item.prompt.traditional : item.prompt.simplified;
+  let promptHtml = '';
+  if (item.section === 1) {
+    const shown = speakingTextShown.has(item.id);
+    promptHtml = `<p class="muted small">Listen, then repeat the sentence out loud. Text is hidden, like the exam.</p>
+      <div class="speak-actions">
+        <button type="button" class="chip-btn" data-speak-text="${esc(zh)}">${icon('speaker')} Play sentence</button>
+        <button type="button" class="chip-btn" data-speaking-show="${item.id}" aria-expanded="${shown}">${shown ? 'Hide text' : 'Show text'}</button>
+      </div>
+      ${shown ? speakingTextHtml(item.prompt, 'speak-zh') : ''}`;
+  } else if (item.section === 2) {
+    promptHtml = `<div class="speak-scene"><span class="speak-scene-label">Picture (scene description)</span><p>${esc(item.prompt.picture_scene_en ?? '')}</p></div>
+      ${speakingTextHtml(item.prompt, 'speak-zh small-zh')}
+      <p class="muted small">Say one sentence about the picture, out loud.</p>`;
+  } else {
+    promptHtml = `${speakingTextHtml(item.prompt, 'speak-zh')}
+      <div class="speak-actions"><button type="button" class="chip-btn" data-speak-text="${esc(zh)}">${icon('speaker')} Hear the question</button></div>`;
+  }
+  const modelZh = settings.script === 'trad' ? item.model_answer.traditional : item.model_answer.simplified;
+  return `<article class="card speak-item" data-speaking-item="${item.id}">
+    <div class="speak-item-head"><strong>${indexInSection + 1}.</strong><span class="speak-timing">${icon('clock')} ${esc(timingLabel(item))}</span>
+      <button type="button" class="chip-btn speak-timer-btn" data-speaking-timer="${item.id}">Start timer</button>
+      <span class="speak-clock" id="speak-clock-${item.id}" aria-live="polite"></span></div>
+    ${promptHtml}
+    <button type="button" class="btn btn-outline speak-reveal" data-speaking-reveal="${item.id}" aria-expanded="${revealed}">${revealed ? 'Hide model answer' : 'Show model answer'}</button>
+    ${revealed ? `<div class="speak-model"><span class="speak-model-label">Model answer · practice aid, not an official answer</span>
+      ${speakingTextHtml(item.model_answer, 'speak-zh')}
+      ${item.model_answer.note ? `<p class="muted small">${esc(item.model_answer.note)}</p>` : ''}
+      <div class="speak-actions"><button type="button" class="chip-btn" data-speak-text="${esc(modelZh)}">${icon('speaker')} Hear model answer</button></div></div>` : ''}
+  </article>`;
+}
+
+function renderSpeaking() {
+  const pack = getCachedSpeakingPack();
+  if (!pack) {
+    render(`${topbar('HSK 3 Speaking', '', '#/practice')}<div class="card loading-card"><strong>Loading speaking prompts…</strong><p class="muted small">3 mock sets · 45 prompts</p></div>`);
+    loadSpeakingPack().then(() => { if (route() === 'speaking') renderSpeaking(); })
+      .catch(() => { if (route() === 'speaking') toast('Could not load speaking prompts right now.'); });
+    return;
+  }
+  const set = pack.sets.find((x) => x.set === speakingSet) ?? pack.sets[0];
+  const sections = [1, 2, 3].map((sec) => {
+    const items = set.items.filter((i) => i.section === sec);
+    const head = items[0];
+    return `<h2 class="section-title speak-section">Section ${sec} · <span lang="${zhLang()}">${esc(head.section_zh)}</span> ${esc(head.section_en)}</h2>`
+      + items.map((item, i) => speakingItemHtml(item, i)).join('');
+  }).join('');
+  render(`
+    ${topbar('HSK 3 Speaking', '', '#/practice')}
+    <p class="page-sub zh-line">口语 · 3 mock sets · 45 prompts</p>
+    <section class="card speak-intro">
+      <p><strong>Exam format:</strong> 15 questions in about 15 minutes, including 6 minutes of preparation — 8 listen-and-repeat, 5 picture description (one sentence each), 2 answer-the-questions. Pass mark 60/100; scores are valid for two years.</p>
+      <p><strong>Pinyin is a learning aid here, not exam format</strong> — pinyin is printed at HSK 1–2 only and dropped from HSK 3. Use “Hide pinyin” below for exam conditions.</p>
+      <p>Model answers are practice aids, not official answers. Section 2 uses scene descriptions instead of pictures. Play buttons use your device's text-to-speech voice.</p>
+    </section>
+    <div class="seg speak-sets" role="group" aria-label="Mock set">
+      ${pack.sets.map((x) => `<button type="button" class="seg-btn ${x.set === speakingSet ? 'on' : ''}" data-speaking-set="${x.set}" aria-pressed="${x.set === speakingSet}">Mock set ${x.set}</button>`).join('')}
+    </div>
+    ${displayPrefsBar(switchToggle('pinyin-toggle', 'Hide pinyin', settings.hidePinyin))}
+    ${sections}
+    <a class="btn btn-outline review-link" href="#/practice">Back to Practice</a>`);
+  bindDisplayPrefs(renderSpeaking);
+  bindSpeak();
+  app.querySelectorAll<HTMLButtonElement>('[data-speaking-set]').forEach((b) => b.addEventListener('click', () => {
+    speakingSet = Number(b.dataset.speakingSet) || 1;
+    stopSpeakingTimer();
+    renderSpeaking();
+  }));
+  app.querySelectorAll<HTMLButtonElement>('[data-speaking-reveal]').forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.speakingReveal!;
+    if (speakingRevealed.has(id)) speakingRevealed.delete(id); else speakingRevealed.add(id);
+    renderSpeaking();
+    document.querySelector(`[data-speaking-item="${id}"]`)?.scrollIntoView({ block: 'start' });
+  }));
+  app.querySelectorAll<HTMLButtonElement>('[data-speaking-show]').forEach((b) => b.addEventListener('click', () => {
+    const id = b.dataset.speakingShow!;
+    if (speakingTextShown.has(id)) speakingTextShown.delete(id); else speakingTextShown.add(id);
+    renderSpeaking();
+    document.querySelector(`[data-speaking-item="${id}"]`)?.scrollIntoView({ block: 'start' });
+  }));
+  app.querySelectorAll<HTMLButtonElement>('[data-speaking-timer]').forEach((b) => b.addEventListener('click', () => {
+    const item = set.items.find((i) => i.id === b.dataset.speakingTimer);
+    if (!item) return;
+    stopSpeakingTimer();
+    let left = timerSeconds(item);
+    const clock = document.getElementById(`speak-clock-${item.id}`);
+    const tick = () => { if (clock) clock.textContent = left > 0 ? formatClock(left) : 'Time!'; };
+    tick();
+    speakingTimer = window.setInterval(() => {
+      left -= 1;
+      tick();
+      if (left <= 0) stopSpeakingTimer();
+    }, 1000);
+  }));
+}
+
 // ---------- Router ----------
 function route(): string {
   const h = location.hash.replace(/^#\/?/, '').split('?')[0];
@@ -1641,6 +1759,7 @@ let lastRoute = '';
 function router() {
   const r = route();
   stopSpeaking();
+  stopSpeakingTimer();
   if (r !== 'mock') stopMockTimer();
   if (r === 'write') {
     const wid = parseWriteParams(location.hash).wordId;
@@ -1692,6 +1811,7 @@ function router() {
       case 'results': renderResults(); break;
       case 'videos': renderVideos(); break;
       case 'progress': renderProgress(); break;
+      case 'speaking': renderSpeaking(); break;
       case 'install': renderInstallGuide(); break;
       default:
         if (lessonRoute) { renderLessonDetail(lessonRoute); break; }

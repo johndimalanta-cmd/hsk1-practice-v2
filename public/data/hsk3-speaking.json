@@ -1,0 +1,1040 @@
+{
+ "title": "HSK 3 Speaking — practice prompts",
+ "format": {
+  "source_official": "Chinese Testing International (CTI), HSK (Level 3) Speaking page, https://www.chinesetest.cn/HSKK/1 (checked 2026-12-31)",
+  "sections": [
+   {
+    "section": 1,
+    "zh": "听后重复",
+    "en": "Listen and Repeat",
+    "questions": 8
+   },
+   {
+    "section": 2,
+    "zh": "看图说话",
+    "en": "Picture Description",
+    "questions": 5
+   },
+   {
+    "section": 3,
+    "zh": "回答问题",
+    "en": "Answer the Questions",
+    "questions": 2
+   }
+  ],
+  "total_questions": 15,
+  "total_minutes": 15,
+  "prep_minutes_included": 6,
+  "per_item_timing": "Per-item timings (repeat 10s; picture 15s; questions 3 min prep + 90s answer each) are from CTI's official HSK 3.0 sample papers as reported by secondary sources checked 2026-12-31 (hsk.training, graphchinese.com, saymei.app); the CTI level page itself states only the totals above.",
+  "max_score": 100,
+  "pass_mark": 60,
+  "pass_mark_source": "CTI official page: 'The HSK (Level 3) Speaking has a maximum score of 100 points, and 60 points is the passing mark.' Scores valid two years.",
+  "notes": [
+   "Speaking starts at HSK 3; pinyin is printed at Levels 1-2 only and dropped from HSK 3. Pinyin here is a learning aid, not exam format — use Hide pinyin for exam conditions.",
+   "Model answers are practice aids written for this pack, not official answer keys.",
+   "Section 2 uses English scene descriptions instead of pictures.",
+   "Section 1 audio is your device's text-to-speech voice, not an official recording."
+  ]
+ },
+ "sets": [
+  {
+   "set": 1,
+   "items": [
+    {
+     "id": "s1-r1",
+     "set": 1,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "我每天早上七点起床。",
+      "traditional": "我每天早上七點起床。",
+      "pinyin": "Wǒ měitiān zǎoshang qī diǎn qǐchuáng.",
+      "english": "I get up at seven every morning."
+     },
+     "model_answer": {
+      "simplified": "我每天早上七点起床。",
+      "traditional": "我每天早上七點起床。",
+      "pinyin": "Wǒ měitiān zǎoshang qī diǎn qǐchuáng.",
+      "english": "I get up at seven every morning.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s1-r2",
+     "set": 1,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "她坐公共汽车去学校。",
+      "traditional": "她坐公共汽車去學校。",
+      "pinyin": "Tā zuò gōnggòng qìchē qù xuéxiào.",
+      "english": "She takes the bus to school."
+     },
+     "model_answer": {
+      "simplified": "她坐公共汽车去学校。",
+      "traditional": "她坐公共汽車去學校。",
+      "pinyin": "Tā zuò gōnggòng qìchē qù xuéxiào.",
+      "english": "She takes the bus to school.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s1-r3",
+     "set": 1,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "今天天气很好，我们去公园吧。",
+      "traditional": "今天天氣很好，我們去公園吧。",
+      "pinyin": "Jīntiān tiānqì hěn hǎo, wǒmen qù gōngyuán ba.",
+      "english": "The weather is nice today; let's go to the park."
+     },
+     "model_answer": {
+      "simplified": "今天天气很好，我们去公园吧。",
+      "traditional": "今天天氣很好，我們去公園吧。",
+      "pinyin": "Jīntiān tiānqì hěn hǎo, wǒmen qù gōngyuán ba.",
+      "english": "The weather is nice today; let's go to the park.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s1-r4",
+     "set": 1,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请把这本书放在桌子上。",
+      "traditional": "請把這本書放在桌子上。",
+      "pinyin": "Qǐng bǎ zhè běn shū fàng zài zhuōzi shang.",
+      "english": "Please put this book on the table."
+     },
+     "model_answer": {
+      "simplified": "请把这本书放在桌子上。",
+      "traditional": "請把這本書放在桌子上。",
+      "pinyin": "Qǐng bǎ zhè běn shū fàng zài zhuōzi shang.",
+      "english": "Please put this book on the table.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s1-r5",
+     "set": 1,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "我想买一件新衣服。",
+      "traditional": "我想買一件新衣服。",
+      "pinyin": "Wǒ xiǎng mǎi yí jiàn xīn yīfu.",
+      "english": "I want to buy a new piece of clothing."
+     },
+     "model_answer": {
+      "simplified": "我想买一件新衣服。",
+      "traditional": "我想買一件新衣服。",
+      "pinyin": "Wǒ xiǎng mǎi yí jiàn xīn yīfu.",
+      "english": "I want to buy a new piece of clothing.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s1-r6",
+     "set": 1,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "他昨天晚上十点才回家。",
+      "traditional": "他昨天晚上十點才回家。",
+      "pinyin": "Tā zuótiān wǎnshang shí diǎn cái huí jiā.",
+      "english": "He didn't get home until ten last night."
+     },
+     "model_answer": {
+      "simplified": "他昨天晚上十点才回家。",
+      "traditional": "他昨天晚上十點才回家。",
+      "pinyin": "Tā zuótiān wǎnshang shí diǎn cái huí jiā.",
+      "english": "He didn't get home until ten last night.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s1-r7",
+     "set": 1,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "这家饭馆的菜很好吃。",
+      "traditional": "這家飯館的菜很好吃。",
+      "pinyin": "Zhè jiā fànguǎn de cài hěn hǎochī.",
+      "english": "The food at this restaurant is delicious."
+     },
+     "model_answer": {
+      "simplified": "这家饭馆的菜很好吃。",
+      "traditional": "這家飯館的菜很好吃。",
+      "pinyin": "Zhè jiā fànguǎn de cài hěn hǎochī.",
+      "english": "The food at this restaurant is delicious.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s1-r8",
+     "set": 1,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "明天可能会下雨。",
+      "traditional": "明天可能會下雨。",
+      "pinyin": "Míngtiān kěnéng huì xià yǔ.",
+      "english": "It might rain tomorrow."
+     },
+     "model_answer": {
+      "simplified": "明天可能会下雨。",
+      "traditional": "明天可能會下雨。",
+      "pinyin": "Míngtiān kěnéng huì xià yǔ.",
+      "english": "It might rain tomorrow.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s1-p1",
+     "set": 1,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "A man riding a bicycle on a city street in the morning."
+     },
+     "model_answer": {
+      "simplified": "一个男人早上骑自行车去上班。",
+      "traditional": "一個男人早上騎自行車去上班。",
+      "pinyin": "Yí ge nánrén zǎoshang qí zìxíngchē qù shàngbān.",
+      "english": "A man rides a bicycle to work in the morning."
+     }
+    },
+    {
+     "id": "s1-p2",
+     "set": 1,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "A woman buying fruit at an outdoor market."
+     },
+     "model_answer": {
+      "simplified": "一个女人在市场买水果。",
+      "traditional": "一個女人在市場買水果。",
+      "pinyin": "Yí ge nǚrén zài shìchǎng mǎi shuǐguǒ.",
+      "english": "A woman is buying fruit at the market."
+     }
+    },
+    {
+     "id": "s1-p3",
+     "set": 1,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "Several children playing football on grass in a park."
+     },
+     "model_answer": {
+      "simplified": "几个孩子在公园里踢足球。",
+      "traditional": "幾個孩子在公園裡踢足球。",
+      "pinyin": "Jǐ ge háizi zài gōngyuán li tī zúqiú.",
+      "english": "Several children are playing football in the park."
+     }
+    },
+    {
+     "id": "s1-p4",
+     "set": 1,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "A family sitting around a table eating dinner together."
+     },
+     "model_answer": {
+      "simplified": "一家人坐在一起吃晚饭。",
+      "traditional": "一家人坐在一起吃晚飯。",
+      "pinyin": "Yì jiā rén zuò zài yìqǐ chī wǎnfàn.",
+      "english": "A family is sitting together eating dinner."
+     }
+    },
+    {
+     "id": "s1-p5",
+     "set": 1,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "A student reading a book at a desk in a classroom."
+     },
+     "model_answer": {
+      "simplified": "一个学生在教室里看书。",
+      "traditional": "一個學生在教室裡看書。",
+      "pinyin": "Yí ge xuésheng zài jiàoshì li kàn shū.",
+      "english": "A student is reading a book in the classroom."
+     }
+    },
+    {
+     "id": "s1-q1",
+     "set": 1,
+     "section": 3,
+     "section_zh": "回答问题",
+     "section_en": "Answer the Questions",
+     "answer_seconds": 90,
+     "prep_seconds": 180,
+     "prompt": {
+      "simplified": "请介绍一下你的朋友。",
+      "traditional": "請介紹一下你的朋友。",
+      "pinyin": "Qǐng jièshào yíxià nǐ de péngyou.",
+      "english": "Please introduce your friend."
+     },
+     "model_answer": {
+      "simplified": "我的朋友叫小明，他今年二十五岁。他在一家公司工作，平时很忙。他喜欢运动，周末常常去跑步或者打篮球。我们认识三年了，经常一起吃饭、聊天。他对我很好，我有什么问题，他都会帮我。",
+      "traditional": "我的朋友叫小明，他今年二十五歲。他在一家公司工作，平時很忙。他喜歡運動，週末常常去跑步或者打籃球。我們認識三年了，經常一起吃飯、聊天。他對我很好，我有什麼問題，他都會幫我。",
+      "pinyin": "Wǒ de péngyou jiào Xiǎomíng, tā jīnnián èrshíwǔ suì. Tā zài yì jiā gōngsī gōngzuò, píngshí hěn máng. Tā xǐhuan yùndòng, zhōumò chángcháng qù pǎobù huòzhě dǎ lánqiú. Wǒmen rènshi sān nián le, jīngcháng yìqǐ chī fàn, liáotiān. Tā duì wǒ hěn hǎo, wǒ yǒu shénme wèntí, tā dōu huì bāng wǒ.",
+      "english": "My friend is called Xiaoming and he is twenty-five this year. He works at a company and is usually busy. He likes exercise and often goes running or plays basketball at weekends. We have known each other for three years and often eat and chat together. He is very good to me; whatever problem I have, he helps me."
+     }
+    },
+    {
+     "id": "s1-q2",
+     "set": 1,
+     "section": 3,
+     "section_zh": "回答问题",
+     "section_en": "Answer the Questions",
+     "answer_seconds": 90,
+     "prep_seconds": 180,
+     "prompt": {
+      "simplified": "你周末喜欢做什么？为什么？",
+      "traditional": "你週末喜歡做什麼？為什麼？",
+      "pinyin": "Nǐ zhōumò xǐhuan zuò shénme? Wèishénme?",
+      "english": "What do you like to do at weekends? Why?"
+     },
+     "model_answer": {
+      "simplified": "我周末喜欢去公园散步，也喜欢在家看书。平时我工作很忙，没有时间休息。周末去公园，我可以看看花草，心情会很好。有时候我也会跟朋友一起吃饭。这样的周末很简单，但是我觉得很快乐。",
+      "traditional": "我週末喜歡去公園散步，也喜歡在家看書。平時我工作很忙，沒有時間休息。週末去公園，我可以看看花草，心情會很好。有時候我也會跟朋友一起吃飯。這樣的週末很簡單，但是我覺得很快樂。",
+      "pinyin": "Wǒ zhōumò xǐhuan qù gōngyuán sànbù, yě xǐhuan zài jiā kàn shū. Píngshí wǒ gōngzuò hěn máng, méiyǒu shíjiān xiūxi. Zhōumò qù gōngyuán, wǒ kěyǐ kànkan huācǎo, xīnqíng huì hěn hǎo. Yǒushíhou wǒ yě huì gēn péngyou yìqǐ chī fàn. Zhèyàng de zhōumò hěn jiǎndān, dànshì wǒ juéde hěn kuàilè.",
+      "english": "At weekends I like walking in the park and reading at home. I am busy with work on weekdays and have no time to rest. Going to the park at the weekend, I can look at the flowers and grass, and my mood improves. Sometimes I also eat with friends. Such a weekend is simple, but I find it very happy."
+     }
+    }
+   ]
+  },
+  {
+   "set": 2,
+   "items": [
+    {
+     "id": "s2-r1",
+     "set": 2,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "我打算下个月去北京旅游。",
+      "traditional": "我打算下個月去北京旅遊。",
+      "pinyin": "Wǒ dǎsuàn xià ge yuè qù Běijīng lǚyóu.",
+      "english": "I plan to travel to Beijing next month."
+     },
+     "model_answer": {
+      "simplified": "我打算下个月去北京旅游。",
+      "traditional": "我打算下個月去北京旅遊。",
+      "pinyin": "Wǒ dǎsuàn xià ge yuè qù Běijīng lǚyóu.",
+      "english": "I plan to travel to Beijing next month.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s2-r2",
+     "set": 2,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "火车站离这儿不太远。",
+      "traditional": "火車站離這兒不太遠。",
+      "pinyin": "Huǒchēzhàn lí zhèr bú tài yuǎn.",
+      "english": "The train station is not too far from here."
+     },
+     "model_answer": {
+      "simplified": "火车站离这儿不太远。",
+      "traditional": "火車站離這兒不太遠。",
+      "pinyin": "Huǒchēzhàn lí zhèr bú tài yuǎn.",
+      "english": "The train station is not too far from here.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s2-r3",
+     "set": 2,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请问，去机场怎么走？",
+      "traditional": "請問，去機場怎麼走？",
+      "pinyin": "Qǐngwèn, qù jīchǎng zěnme zǒu?",
+      "english": "Excuse me, how do I get to the airport?"
+     },
+     "model_answer": {
+      "simplified": "请问，去机场怎么走？",
+      "traditional": "請問，去機場怎麼走？",
+      "pinyin": "Qǐngwèn, qù jīchǎng zěnme zǒu?",
+      "english": "Excuse me, how do I get to the airport?",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s2-r4",
+     "set": 2,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "我的汉语说得越来越好。",
+      "traditional": "我的漢語說得越來越好。",
+      "pinyin": "Wǒ de Hànyǔ shuō de yuèláiyuè hǎo.",
+      "english": "My spoken Chinese is getting better and better."
+     },
+     "model_answer": {
+      "simplified": "我的汉语说得越来越好。",
+      "traditional": "我的漢語說得越來越好。",
+      "pinyin": "Wǒ de Hànyǔ shuō de yuèláiyuè hǎo.",
+      "english": "My spoken Chinese is getting better and better.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s2-r5",
+     "set": 2,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "老师让我们明天交作业。",
+      "traditional": "老師讓我們明天交作業。",
+      "pinyin": "Lǎoshī ràng wǒmen míngtiān jiāo zuòyè.",
+      "english": "The teacher told us to hand in our homework tomorrow."
+     },
+     "model_answer": {
+      "simplified": "老师让我们明天交作业。",
+      "traditional": "老師讓我們明天交作業。",
+      "pinyin": "Lǎoshī ràng wǒmen míngtiān jiāo zuòyè.",
+      "english": "The teacher told us to hand in our homework tomorrow.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s2-r6",
+     "set": 2,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "这条路一直走就到了。",
+      "traditional": "這條路一直走就到了。",
+      "pinyin": "Zhè tiáo lù yìzhí zǒu jiù dào le.",
+      "english": "Go straight along this road and you'll get there."
+     },
+     "model_answer": {
+      "simplified": "这条路一直走就到了。",
+      "traditional": "這條路一直走就到了。",
+      "pinyin": "Zhè tiáo lù yìzhí zǒu jiù dào le.",
+      "english": "Go straight along this road and you'll get there.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s2-r7",
+     "set": 2,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "我忘了带我的护照。",
+      "traditional": "我忘了帶我的護照。",
+      "pinyin": "Wǒ wàng le dài wǒ de hùzhào.",
+      "english": "I forgot to bring my passport."
+     },
+     "model_answer": {
+      "simplified": "我忘了带我的护照。",
+      "traditional": "我忘了帶我的護照。",
+      "pinyin": "Wǒ wàng le dài wǒ de hùzhào.",
+      "english": "I forgot to bring my passport.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s2-r8",
+     "set": 2,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "房间里有一张大床。",
+      "traditional": "房間裡有一張大床。",
+      "pinyin": "Fángjiān li yǒu yì zhāng dà chuáng.",
+      "english": "There is a big bed in the room."
+     },
+     "model_answer": {
+      "simplified": "房间里有一张大床。",
+      "traditional": "房間裡有一張大床。",
+      "pinyin": "Fángjiān li yǒu yì zhāng dà chuáng.",
+      "english": "There is a big bed in the room.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s2-p1",
+     "set": 2,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "A woman with a suitcase standing in an airport."
+     },
+     "model_answer": {
+      "simplified": "一个女人拿着行李箱站在机场里。",
+      "traditional": "一個女人拿著行李箱站在機場裡。",
+      "pinyin": "Yí ge nǚrén názhe xínglixiāng zhàn zài jīchǎng li.",
+      "english": "A woman is standing in the airport holding a suitcase."
+     }
+    },
+    {
+     "id": "s2-p2",
+     "set": 2,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "A man looking at a map on a street corner."
+     },
+     "model_answer": {
+      "simplified": "一个男人站在路边看地图。",
+      "traditional": "一個男人站在路邊看地圖。",
+      "pinyin": "Yí ge nánrén zhàn zài lùbiān kàn dìtú.",
+      "english": "A man is standing by the road looking at a map."
+     }
+    },
+    {
+     "id": "s2-p3",
+     "set": 2,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "Students sitting in a classroom listening to their teacher."
+     },
+     "model_answer": {
+      "simplified": "学生们在教室里听老师说话。",
+      "traditional": "學生們在教室裡聽老師說話。",
+      "pinyin": "Xuéshengmen zài jiàoshì li tīng lǎoshī shuōhuà.",
+      "english": "The students are listening to the teacher in the classroom."
+     }
+    },
+    {
+     "id": "s2-p4",
+     "set": 2,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "A person swimming in a swimming pool."
+     },
+     "model_answer": {
+      "simplified": "一个人在水里游泳。",
+      "traditional": "一個人在水裡游泳。",
+      "pinyin": "Yí ge rén zài shuǐ li yóuyǒng.",
+      "english": "A person is swimming in the water."
+     }
+    },
+    {
+     "id": "s2-p5",
+     "set": 2,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "A man washing a car outside his house."
+     },
+     "model_answer": {
+      "simplified": "一个男人在家门口洗汽车。",
+      "traditional": "一個男人在家門口洗汽車。",
+      "pinyin": "Yí ge nánrén zài jiā ménkǒu xǐ qìchē.",
+      "english": "A man is washing a car in front of his house."
+     }
+    },
+    {
+     "id": "s2-q1",
+     "set": 2,
+     "section": 3,
+     "section_zh": "回答问题",
+     "section_en": "Answer the Questions",
+     "answer_seconds": 90,
+     "prep_seconds": 180,
+     "prompt": {
+      "simplified": "你去过哪些地方旅游？你最喜欢哪里？",
+      "traditional": "你去過哪些地方旅遊？你最喜歡哪裡？",
+      "pinyin": "Nǐ qùguo nǎxiē dìfang lǚyóu? Nǐ zuì xǐhuan nǎli?",
+      "english": "Which places have you travelled to? Which did you like most?"
+     },
+     "model_answer": {
+      "simplified": "我去过北京、上海和西安。我最喜欢西安，因为那里有很多有名的老房子，吃的也很好吃。去年夏天，我跟朋友一起去的，我们住了三天，拍了很多照片。我希望以后还能再去一次。",
+      "traditional": "我去過北京、上海和西安。我最喜歡西安，因為那裡有很多有名的老房子，吃的也很好吃。去年夏天，我跟朋友一起去的，我們住了三天，拍了很多照片。我希望以後還能再去一次。",
+      "pinyin": "Wǒ qùguo Běijīng, Shànghǎi hé Xī'ān. Wǒ zuì xǐhuan Xī'ān, yīnwèi nàli yǒu hěn duō yǒumíng de lǎo fángzi, chī de yě hěn hǎochī. Qùnián xiàtiān, wǒ gēn péngyou yìqǐ qù de, wǒmen zhù le sān tiān, pāi le hěn duō zhàopiàn. Wǒ xīwàng yǐhòu hái néng zài qù yí cì.",
+      "english": "I have been to Beijing, Shanghai and Xi'an. I like Xi'an most, because there are many famous old buildings there and the food is delicious too. Last summer I went with a friend; we stayed three days and took many photos. I hope I can go again in the future."
+     }
+    },
+    {
+     "id": "s2-q2",
+     "set": 2,
+     "section": 3,
+     "section_zh": "回答问题",
+     "section_en": "Answer the Questions",
+     "answer_seconds": 90,
+     "prep_seconds": 180,
+     "prompt": {
+      "simplified": "你为什么学汉语？",
+      "traditional": "你為什麼學漢語？",
+      "pinyin": "Nǐ wèishénme xué Hànyǔ?",
+      "english": "Why do you study Chinese?"
+     },
+     "model_answer": {
+      "simplified": "我学汉语有两个原因。第一，我有很多中国朋友，我想用汉语跟他们聊天。第二，我的工作需要汉语，我常常跟中国客人说话。刚开始的时候，我觉得汉字很难，声调也不容易。但是我每天练习，现在说得越来越好了。我希望明年能去中国旅游。",
+      "traditional": "我學漢語有兩個原因。第一，我有很多中國朋友，我想用漢語跟他們聊天。第二，我的工作需要漢語，我常常跟中國客人說話。剛開始的時候，我覺得漢字很難，聲調也不容易。但是我每天練習，現在說得越來越好了。我希望明年能去中國旅遊。",
+      "pinyin": "Wǒ xué Hànyǔ yǒu liǎng ge yuányīn. Dì-yī, wǒ yǒu hěn duō Zhōngguó péngyou, wǒ xiǎng yòng Hànyǔ gēn tāmen liáotiān. Dì-èr, wǒ de gōngzuò xūyào Hànyǔ, wǒ chángcháng gēn Zhōngguó kèrén shuōhuà. Gāng kāishǐ de shíhou, wǒ juéde Hànzì hěn nán, shēngdiào yě bù róngyì. Dànshì wǒ měitiān liànxí, xiànzài shuō de yuèláiyuè hǎo le. Wǒ xīwàng míngnián néng qù Zhōngguó lǚyóu.",
+      "english": "I study Chinese for two reasons. First, I have many Chinese friends and I want to chat with them in Chinese. Second, my work needs Chinese; I often talk with Chinese customers. At the start I found characters hard and tones not easy either. But I practise every day and now speak better and better. I hope to travel to China next year."
+     }
+    }
+   ]
+  },
+  {
+   "set": 3,
+   "items": [
+    {
+     "id": "s3-r1",
+     "set": 3,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "他在一家公司工作了三年。",
+      "traditional": "他在一家公司工作了三年。",
+      "pinyin": "Tā zài yì jiā gōngsī gōngzuò le sān nián.",
+      "english": "He has worked at a company for three years."
+     },
+     "model_answer": {
+      "simplified": "他在一家公司工作了三年。",
+      "traditional": "他在一家公司工作了三年。",
+      "pinyin": "Tā zài yì jiā gōngsī gōngzuò le sān nián.",
+      "english": "He has worked at a company for three years.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s3-r2",
+     "set": 3,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "我有点儿不舒服，想休息。",
+      "traditional": "我有點兒不舒服，想休息。",
+      "pinyin": "Wǒ yǒudiǎnr bù shūfu, xiǎng xiūxi.",
+      "english": "I feel a little unwell and want to rest."
+     },
+     "model_answer": {
+      "simplified": "我有点儿不舒服，想休息。",
+      "traditional": "我有點兒不舒服，想休息。",
+      "pinyin": "Wǒ yǒudiǎnr bù shūfu, xiǎng xiūxi.",
+      "english": "I feel a little unwell and want to rest.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s3-r3",
+     "set": 3,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "医生让我多喝水。",
+      "traditional": "醫生讓我多喝水。",
+      "pinyin": "Yīshēng ràng wǒ duō hē shuǐ.",
+      "english": "The doctor told me to drink more water."
+     },
+     "model_answer": {
+      "simplified": "医生让我多喝水。",
+      "traditional": "醫生讓我多喝水。",
+      "pinyin": "Yīshēng ràng wǒ duō hē shuǐ.",
+      "english": "The doctor told me to drink more water.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s3-r4",
+     "set": 3,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "这双鞋太贵了，便宜一点儿吧。",
+      "traditional": "這雙鞋太貴了，便宜一點兒吧。",
+      "pinyin": "Zhè shuāng xié tài guì le, piányi yìdiǎnr ba.",
+      "english": "These shoes are too expensive; make them a bit cheaper."
+     },
+     "model_answer": {
+      "simplified": "这双鞋太贵了，便宜一点儿吧。",
+      "traditional": "這雙鞋太貴了，便宜一點兒吧。",
+      "pinyin": "Zhè shuāng xié tài guì le, piányi yìdiǎnr ba.",
+      "english": "These shoes are too expensive; make them a bit cheaper.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s3-r5",
+     "set": 3,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "她每天下班以后去跑步。",
+      "traditional": "她每天下班以後去跑步。",
+      "pinyin": "Tā měitiān xiàbān yǐhòu qù pǎobù.",
+      "english": "She goes running every day after work."
+     },
+     "model_answer": {
+      "simplified": "她每天下班以后去跑步。",
+      "traditional": "她每天下班以後去跑步。",
+      "pinyin": "Tā měitiān xiàbān yǐhòu qù pǎobù.",
+      "english": "She goes running every day after work.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s3-r6",
+     "set": 3,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请给我一杯热茶。",
+      "traditional": "請給我一杯熱茶。",
+      "pinyin": "Qǐng gěi wǒ yì bēi rè chá.",
+      "english": "Please give me a cup of hot tea."
+     },
+     "model_answer": {
+      "simplified": "请给我一杯热茶。",
+      "traditional": "請給我一杯熱茶。",
+      "pinyin": "Qǐng gěi wǒ yì bēi rè chá.",
+      "english": "Please give me a cup of hot tea.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s3-r7",
+     "set": 3,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "我们下午三点开会。",
+      "traditional": "我們下午三點開會。",
+      "pinyin": "Wǒmen xiàwǔ sān diǎn kāihuì.",
+      "english": "We have a meeting at three this afternoon."
+     },
+     "model_answer": {
+      "simplified": "我们下午三点开会。",
+      "traditional": "我們下午三點開會。",
+      "pinyin": "Wǒmen xiàwǔ sān diǎn kāihuì.",
+      "english": "We have a meeting at three this afternoon.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s3-r8",
+     "set": 3,
+     "section": 1,
+     "section_zh": "听后重复",
+     "section_en": "Listen and Repeat",
+     "answer_seconds": 10,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "他把手机忘在办公室了。",
+      "traditional": "他把手機忘在辦公室了。",
+      "pinyin": "Tā bǎ shǒujī wàng zài bàngōngshì le.",
+      "english": "He left his phone at the office."
+     },
+     "model_answer": {
+      "simplified": "他把手机忘在办公室了。",
+      "traditional": "他把手機忘在辦公室了。",
+      "pinyin": "Tā bǎ shǒujī wàng zài bàngōngshì le.",
+      "english": "He left his phone at the office.",
+      "note": "Repeat the sentence exactly as heard."
+     }
+    },
+    {
+     "id": "s3-p1",
+     "set": 3,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "A doctor talking with a patient in a hospital room."
+     },
+     "model_answer": {
+      "simplified": "医生在医院里跟病人说话。",
+      "traditional": "醫生在醫院裡跟病人說話。",
+      "pinyin": "Yīshēng zài yīyuàn li gēn bìngrén shuōhuà.",
+      "english": "The doctor is talking with a patient in the hospital."
+     }
+    },
+    {
+     "id": "s3-p2",
+     "set": 3,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "A woman trying on clothes in a shop."
+     },
+     "model_answer": {
+      "simplified": "一个女人在商店里试衣服。",
+      "traditional": "一個女人在商店裡試衣服。",
+      "pinyin": "Yí ge nǚrén zài shāngdiàn li shì yīfu.",
+      "english": "A woman is trying on clothes in a shop."
+     }
+    },
+    {
+     "id": "s3-p3",
+     "set": 3,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "A man cooking in a kitchen."
+     },
+     "model_answer": {
+      "simplified": "一个男人在做饭。",
+      "traditional": "一個男人在做飯。",
+      "pinyin": "Yí ge nánrén zài zuò fàn.",
+      "english": "A man is cooking."
+     }
+    },
+    {
+     "id": "s3-p4",
+     "set": 3,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "People sitting around a table in an office meeting."
+     },
+     "model_answer": {
+      "simplified": "几个人在办公室里开会。",
+      "traditional": "幾個人在辦公室裡開會。",
+      "pinyin": "Jǐ ge rén zài bàngōngshì li kāihuì.",
+      "english": "Several people are having a meeting in the office."
+     }
+    },
+    {
+     "id": "s3-p5",
+     "set": 3,
+     "section": 2,
+     "section_zh": "看图说话",
+     "section_en": "Picture Description",
+     "answer_seconds": 15,
+     "prep_seconds": 0,
+     "prompt": {
+      "simplified": "请看图说一句话。",
+      "traditional": "請看圖說一句話。",
+      "pinyin": "Qǐng kàn tú shuō yí jù huà.",
+      "english": "Please look at the picture and say one sentence.",
+      "picture_scene_en": "An old man walking a dog in the morning."
+     },
+     "model_answer": {
+      "simplified": "一个老人早上带狗散步。",
+      "traditional": "一個老人早上帶狗散步。",
+      "pinyin": "Yí ge lǎorén zǎoshang dài gǒu sànbù.",
+      "english": "An old man is walking his dog in the morning."
+     }
+    },
+    {
+     "id": "s3-q1",
+     "set": 3,
+     "section": 3,
+     "section_zh": "回答问题",
+     "section_en": "Answer the Questions",
+     "answer_seconds": 90,
+     "prep_seconds": 180,
+     "prompt": {
+      "simplified": "请介绍一下你的工作或者学习。",
+      "traditional": "請介紹一下你的工作或者學習。",
+      "pinyin": "Qǐng jièshào yíxià nǐ de gōngzuò huòzhě xuéxí.",
+      "english": "Please introduce your work or your studies."
+     },
+     "model_answer": {
+      "simplified": "我在一所学校工作，我是老师，每天教学生汉语。我的学生来自很多国家，他们都很努力。早上八点我到学校，下午五点回家。工作虽然有点儿忙，但是我很喜欢，因为我能帮助学生进步。周末的时候，我会准备下个星期的课。",
+      "traditional": "我在一所學校工作，我是老師，每天教學生漢語。我的學生來自很多國家，他們都很努力。早上八點我到學校，下午五點回家。工作雖然有點兒忙，但是我很喜歡，因為我能幫助學生進步。週末的時候，我會準備下個星期的課。",
+      "pinyin": "Wǒ zài yì suǒ xuéxiào gōngzuò, wǒ shì lǎoshī, měitiān jiāo xuésheng Hànyǔ. Wǒ de xuésheng láizì hěn duō guójiā, tāmen dōu hěn nǔlì. Zǎoshang bā diǎn wǒ dào xuéxiào, xiàwǔ wǔ diǎn huí jiā. Gōngzuò suīrán yǒudiǎnr máng, dànshì wǒ hěn xǐhuan, yīnwèi wǒ néng bāngzhù xuésheng jìnbù. Zhōumò de shíhou, wǒ huì zhǔnbèi xià ge xīngqī de kè.",
+      "english": "I work at a school. I am a teacher and teach students Chinese every day. My students come from many countries and they all work hard. I arrive at school at eight in the morning and go home at five in the afternoon. Although the work is a bit busy, I like it because I can help students improve. At weekends I prepare next week's lessons."
+     }
+    },
+    {
+     "id": "s3-q2",
+     "set": 3,
+     "section": 3,
+     "section_zh": "回答问题",
+     "section_en": "Answer the Questions",
+     "answer_seconds": 90,
+     "prep_seconds": 180,
+     "prompt": {
+      "simplified": "你平时怎么运动？",
+      "traditional": "你平時怎麼運動？",
+      "pinyin": "Nǐ píngshí zěnme yùndòng?",
+      "english": "How do you usually exercise?"
+     },
+     "model_answer": {
+      "simplified": "我平时每天早上跑步二十分钟，下班以后有时候去游泳。周末我喜欢跟朋友打篮球。运动以后，我觉得身体很舒服，晚上睡觉也睡得好。以前我不喜欢运动，常常觉得累。现在我已经习惯了，每天不运动就觉得不舒服。",
+      "traditional": "我平時每天早上跑步二十分鐘，下班以後有時候去游泳。週末我喜歡跟朋友打籃球。運動以後，我覺得身體很舒服，晚上睡覺也睡得好。以前我不喜歡運動，常常覺得累。現在我已經習慣了，每天不運動就覺得不舒服。",
+      "pinyin": "Wǒ píngshí měitiān zǎoshang pǎobù èrshí fēnzhōng, xiàbān yǐhòu yǒushíhou qù yóuyǒng. Zhōumò wǒ xǐhuan gēn péngyou dǎ lánqiú. Yùndòng yǐhòu, wǒ juéde shēntǐ hěn shūfu, wǎnshang shuìjiào yě shuì de hǎo. Yǐqián wǒ bù xǐhuan yùndòng, chángcháng juéde lèi. Xiànzài wǒ yǐjīng xíguàn le, měitiān bù yùndòng jiù juéde bù shūfu.",
+      "english": "I usually run for twenty minutes every morning, and sometimes go swimming after work. At weekends I like playing basketball with friends. After exercising I feel comfortable and sleep well at night. Before, I did not like exercise and often felt tired. Now I am used to it, and if I don't exercise one day I feel uncomfortable."
+     }
+    }
+   ]
+  }
+ ]
+}
