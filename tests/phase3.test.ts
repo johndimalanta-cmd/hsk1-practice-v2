@@ -38,7 +38,7 @@ describe('Phase 3: CJK character extraction', () => {
       expect(wordChars(w, 'simp').length).toBeGreaterThan(0);
       expect(wordChars(w, 'trad').length).toBeGreaterThan(0);
     }
-    expect(n).toBe(5128);
+    expect(n).toBe(5371);
   });
 });
 
@@ -64,7 +64,7 @@ describe('Phase 3: writing deck selection', () => {
   const hsk1 = load(1);
   it('by level: all words of the level in order', () => {
     const deck = buildWritingDeck(hsk1);
-    expect(deck).toHaveLength(271);
+    expect(deck).toHaveLength(514);
     expect(deck[0].id).toBe(hsk1[0].id);
   });
   it('by lesson: only that lesson', () => {
@@ -76,8 +76,8 @@ describe('Phase 3: writing deck selection', () => {
     const target = hsk1.find((w) => w.hanzi === '你好')!;
     const deck = buildWritingDeck(hsk1, { wordId: target.id });
     expect(deck[0].id).toBe(target.id);
-    expect(deck).toHaveLength(271);
-    expect(new Set(deck.map((w) => w.id)).size).toBe(271);
+    expect(deck).toHaveLength(514);
+    expect(new Set(deck.map((w) => w.id)).size).toBe(514);
   });
   it('word outside requested lesson falls back to the whole level', () => {
     const target = hsk1.find((w) => w.lesson === 5)!;

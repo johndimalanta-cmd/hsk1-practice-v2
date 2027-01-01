@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "source": "HSK 3.0 (Level 1 curated from Let's Learn Chinese; Levels 2–6 from drkameleon/complete-hsk-vocabulary, Traditional cross-checked with CC-CEDICT)",
-  "totalWords": 5128,
+  "source": "HSK 3.0 (Level 1 follows the GF0025-2021 list via drkameleon/complete-hsk-vocabulary, plus a few everyday extras; Levels 2–6 from drkameleon/complete-hsk-vocabulary, Traditional cross-checked with CC-CEDICT)",
+  "totalWords": 5371,
   "levels": [
     {
       "level": 1,
@@ -10,10 +10,10 @@
       "subtitle": "Foundations & everyday greetings",
       "cefr": "Pre-A1",
       "guidesFile": "data/hsk-1-guides.json",
-      "wordCount": 271,
-      "lessonCount": 20,
+      "wordCount": 514,
+      "lessonCount": 36,
       "idStart": 1,
-      "idEnd": 300,
+      "idEnd": 543,
       "file": "data/hsk-1.json"
     },
     {

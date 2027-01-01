@@ -17,11 +17,11 @@ const dataDir = resolve(root, 'public/data');
 describe('Phase 2: HSK 1–6 datasets', () => {
   const manifest = JSON.parse(readFileSync(resolve(dataDir, 'manifest.json'), 'utf8'));
 
-  it('manifest matches LEVELS metadata and sums to 5,128 words', () => {
-    expect(manifest.totalWords).toBe(5128);
-    expect(ALL_HSK_TOTAL_WORDS).toBe(5128);
+  it('manifest matches LEVELS metadata and sums to 5,371 words', () => {
+    expect(manifest.totalWords).toBe(5371);
+    expect(ALL_HSK_TOTAL_WORDS).toBe(5371);
     expect(manifest.levels).toHaveLength(6);
-    const expectedCounts = [271, 750, 953, 972, 1059, 1123];
+    const expectedCounts = [514, 750, 953, 972, 1059, 1123];
     manifest.levels.forEach((lvl: { level: number; wordCount: number }, i: number) => {
       expect(lvl.level).toBe(i + 1);
       expect(lvl.wordCount).toBe(expectedCounts[i]);
@@ -60,10 +60,45 @@ describe('Phase 2: HSK 1–6 datasets', () => {
     recordWord(s, 20001, true, '2026-12-23'); // HSK 2
     recordWord(s, 20002, true, '2026-12-23'); // HSK 2
     recordWord(s, 60001, true, '2026-12-23'); // HSK 6
-    expect(levelProgress(s, 1)).toEqual({ mastered: 1, total: 271, pct: 0 });
+    expect(levelProgress(s, 1)).toEqual({ mastered: 1, total: 514, pct: 0 });
     expect(levelProgress(s, 2)).toEqual({ mastered: 2, total: 750, pct: 0 });
     expect(levelProgress(s, 6)).toEqual({ mastered: 1, total: 1123, pct: 0 });
     expect(levelProgress(s, 3).mastered).toBe(0);
+  });
+});
+
+describe('Option A: completed GF0025-2021 Level 1', () => {
+  const hsk1 = JSON.parse(readFileSync(resolve(dataDir, 'hsk-1.json'), 'utf8')) as Word[];
+  it('has 514 complete entries, unique hanzi, new IDs 301-543, extras kept', () => {
+    expect(hsk1).toHaveLength(514);
+    expect(new Set(hsk1.map((w) => w.hanzi)).size).toBe(514);
+    for (const w of hsk1) {
+      for (const f of ['hanzi','traditional','pinyin','english','pos','lessonZh','lessonEn'] as const) {
+        expect(String(w[f] ?? '').trim().length, `${w.hanzi}.${f}`).toBeGreaterThan(0);
+      }
+      expect(w.traditional.length).toBe(w.hanzi.length);
+    }
+    const added = hsk1.filter((w) => w.id >= 301);
+    expect(added).toHaveLength(243);
+    expect(Math.min(...added.map((w) => w.id))).toBe(301);
+    expect(Math.max(...added.map((w) => w.id))).toBe(543);
+    expect(added.every((w) => w.lesson >= 21 && w.lesson <= 36)).toBe(true);
+    for (const h of ['不要','没事','哪个','那个','你好','玩','一下','这个']) {
+      expect(hsk1.some((w) => w.hanzi === h), h).toBe(true);
+    }
+    // spot-check readings that must not be surname/variant forms
+    const py = (h: string) => hsk1.find((w) => w.hanzi === h)!.pinyin;
+    expect(py('地')).toBe('de'); expect(py('差')).toBe('chà'); expect(py('干')).toBe('gàn');
+    expect(py('教')).toBe('jiāo'); expect(py('行')).toBe('xíng'); expect(py('重')).toBe('zhòng');
+    expect(py('洗手间')).toBe('xǐshǒujiān');
+  });
+  it('old saved progress and v1/v2 backups with pre-A IDs still parse', () => {
+    const s = emptyState(); recordWord(s, 1, true, '2026-12-31'); recordWord(s, 20001, true, '2026-12-31');
+    const parsed = parseBackup(JSON.stringify(makeBackup(s, new Date('2026-12-31T12:00:00Z'))), sanitizeState);
+    expect(parsed.ok).toBe(true);
+    if (parsed.ok) expect(parsed.state.mastered).toEqual([1, 20001]);
+    expect(levelProgress(s, 1)).toEqual({ mastered: 1, total: 514, pct: 0 });
+    expect(levelOfWordId(543)).toBe(1); expect(levelOfWordId(544)).toBeNull();
   });
 });
 
@@ -142,10 +177,10 @@ describe('Phase 2: HSK 1 & HSK 2 Grammar Notes & Example Sentences', () => {
   const g1 = JSON.parse(readFileSync(resolve(dataDir, 'hsk-1-guides.json'), 'utf8')) as LessonGuide[];
   const g2 = JSON.parse(readFileSync(resolve(dataDir, 'hsk-2-guides.json'), 'utf8')) as LessonGuide[];
 
-  it('covers all 20 HSK 1 lessons (60 examples) and all 38 HSK 2 lessons (76 examples)', () => {
-    expect(g1).toHaveLength(20);
+  it('covers all 36 HSK 1 lessons (108 examples) and all 38 HSK 2 lessons (76 examples)', () => {
+    expect(g1).toHaveLength(36);
     expect(g2).toHaveLength(38);
-    expect(g1.reduce((n, g) => n + g.examples.length, 0)).toBe(60);
+    expect(g1.reduce((n, g) => n + g.examples.length, 0)).toBe(108);
     expect(g2.reduce((n, g) => n + g.examples.length, 0)).toBe(76);
 
     for (const [lvl, guides] of [[1, g1], [2, g2]] as [HskLevel, LessonGuide[]][]) {

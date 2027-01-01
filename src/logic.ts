@@ -28,7 +28,7 @@ export const DAILY_GOAL = 20;
 export const STORAGE_KEY = 'hsk1-practice-v1';
 
 export const LEVEL_ID_RANGES: ReadonlyArray<{ level: 1 | 2 | 3 | 4 | 5 | 6; start: number; end: number }> = [
-  { level: 1, start: 1, end: 300 },
+  { level: 1, start: 1, end: 543 },
   { level: 2, start: 20001, end: 20750 },
   { level: 3, start: 30001, end: 30953 },
   { level: 4, start: 40001, end: 40972 },

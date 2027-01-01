@@ -59,19 +59,19 @@ ok('PWA manifest loads', manifest.status === 200 && manifest.href.includes('/hsk
 const sw = await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return !!r; });
 ok('service worker registered (offline PWA)', sw);
 
-// ---- Practice hub keeps All 271 default ----
+// ---- Practice hub keeps All 514 default ----
 await go('#/practice');
 const pt = await text();
-ok('Practice hub keeps 4 modes + Lessons + All 271 note', ['Flashcards', 'Listening', 'Reading', 'Mock Test', 'Lessons'].every((x) => pt.includes(x)) && pt.includes('All 271 words'));
+ok('Practice hub keeps 4 modes + Lessons + All 514 note', ['Flashcards', 'Listening', 'Reading', 'Mock Test', 'Lessons'].every((x) => pt.includes(x)) && pt.includes('All 514 words'));
 await overflow('practice');
 
 // ---- Lessons ----
 await go('#/lessons');
 const lessonCount = await page.$$eval('.lesson-row[data-lesson]', (els) => els.length);
-ok('Lessons screen lists all 20 lessons', lessonCount === 20, String(lessonCount));
+ok('Lessons screen lists all 36 lessons', lessonCount === 36, String(lessonCount));
 const l1 = await page.$eval('.lesson-row[data-lesson="1"]', (e) => e.innerText);
 ok('Lesson 1 shows number, Chinese + English title, word count, mastered', l1.includes('1') && l1.includes('你好！初次见面') && l1.includes('First conversations') && l1.includes('13 words') && l1.includes('0 / 13 mastered'), l1.replace(/\n/g, ' | '));
-ok('All 271 Words option on Lessons', (await text()).includes('All 271 Words'));
+ok('All 514 Words option on Lessons', (await text()).includes('All 514 Words'));
 ok('Search box at top of Lessons', !!(await page.$('#word-search')));
 await overflow('lessons');
 await shot('lessons');
@@ -86,7 +86,7 @@ const none = await search('zzzzqq');
 ok('search no match shows message', none.length === 0 && (await text()).includes('No words match'));
 await shot('search');
 await search('');
-ok('clearing search restores 20 lessons', (await page.$$eval('.lesson-row[data-lesson]', (e) => e.length)) === 20);
+ok('clearing search restores 36 lessons', (await page.$$eval('.lesson-row[data-lesson]', (e) => e.length)) === 36);
 
 // ---- Lesson detail ----
 await go('#/lesson/1');

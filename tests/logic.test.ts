@@ -20,18 +20,18 @@ class MemStorage implements StorageLike {
 }
 
 describe('wordlist integrity', () => {
-  it('has the 271 HSK 1 words', () => {
-    expect(WORDS.length).toBe(271);
-    expect(TOTAL_WORDS).toBe(271);
+  it('has the 514 HSK 1 words', () => {
+    expect(WORDS.length).toBe(514);
+    expect(TOTAL_WORDS).toBe(514);
   });
-  it('every word has hanzi, pinyin, English and a lesson 1-20', () => {
+  it('every word has hanzi, pinyin, English and a lesson 1-36', () => {
     for (const w of WORDS) {
       expect(w.hanzi.trim()).not.toBe('');
       expect(/[\u4e00-\u9fff]/.test(w.hanzi)).toBe(true);
       expect(w.pinyin.trim()).not.toBe('');
       expect(w.english.trim()).not.toBe('');
       expect(w.lesson).toBeGreaterThanOrEqual(1);
-      expect(w.lesson).toBeLessThanOrEqual(20);
+      expect(w.lesson).toBeLessThanOrEqual(36);
     }
   });
   it('has unique ids and unique hanzi', () => {

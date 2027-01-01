@@ -15,5 +15,6 @@ describe('What is HSK 3.0? info block', () => {
   });
   it('explains why HSK 3.0 and the expansion beyond the 150-word list', () => {
     expect(main).toContain('expands Level 1 well beyond the older 150-word list');
+    expect(main).toContain('Level 1 here follows the GF0025-2021 Level 1 list, plus a few everyday extras');
   });
 });
