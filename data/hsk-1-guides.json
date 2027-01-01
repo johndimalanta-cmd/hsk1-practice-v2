@@ -896,5 +896,600 @@
         ]
       }
     ]
+  },
+  {
+    "lesson": 21,
+    "grammarTitle": "Directions with 边 (biān)",
+    "grammarNote": "Put 边 after a direction or position word to say 'the ... side': 东边 (east side), 左边 (left side). Use 在 to say where something is: 学校在东边.",
+    "pattern": "X + 边 / 地方 + 在 + 方向边",
+    "examples": [
+      {
+        "hanzi": "学校在东边，图书馆在西边。",
+        "traditional": "學校在東邊，圖書館在西邊。",
+        "pinyin": "Xuéxiào zài dōngbiān, túshūguǎn zài xībiān.",
+        "english": "The school is on the east side, and the library is on the west side.",
+        "words": [
+          "东边",
+          "西边"
+        ]
+      },
+      {
+        "hanzi": "洗手间在左边。",
+        "traditional": "洗手間在左邊。",
+        "pinyin": "Xǐshǒujiān zài zuǒbiān.",
+        "english": "The restroom is on the left.",
+        "words": [
+          "左边",
+          "洗手间"
+        ]
+      },
+      {
+        "hanzi": "他在我旁边。",
+        "traditional": "他在我旁邊。",
+        "pinyin": "Tā zài wǒ pángbiān.",
+        "english": "He is beside me.",
+        "words": [
+          "旁边"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 22,
+    "grammarTitle": "Last time, next time & how often",
+    "grammarNote": "上次 is last time and 下次 is next time. 常常 (often) and 有时候 (sometimes) go before the verb. 先 means first, and 最后 means finally / last.",
+    "pattern": "上次 / 下次 / 常常 / 有时候 + Verb",
+    "examples": [
+      {
+        "hanzi": "上次我没来，下次我来。",
+        "traditional": "上次我沒來，下次我來。",
+        "pinyin": "Shàngcì wǒ méi lái, xiàcì wǒ lái.",
+        "english": "Last time I didn't come; next time I'll come.",
+        "words": [
+          "上次",
+          "下次"
+        ]
+      },
+      {
+        "hanzi": "我常常去图书馆，有时候在家学习。",
+        "traditional": "我常常去圖書館，有時候在家學習。",
+        "pinyin": "Wǒ chángcháng qù túshūguǎn, yǒushíhou zài jiā xuéxí.",
+        "english": "I often go to the library, and sometimes I study at home.",
+        "words": [
+          "常常",
+          "有时候",
+          "在家"
+        ]
+      },
+      {
+        "hanzi": "先吃饭，最后喝茶。",
+        "traditional": "先吃飯，最後喝茶。",
+        "pinyin": "Xiān chīfàn, zuìhòu hē chá.",
+        "english": "First eat, and finally drink tea.",
+        "words": [
+          "先",
+          "最后",
+          "吃饭"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 23,
+    "grammarTitle": "Family words & 别人 (others)",
+    "grammarNote": "哥/姐/弟/妹 are short forms for older/younger brother and sister. 别人 means other people. Add 们 only for people: 朋友们, 学生们.",
+    "pattern": "哥 / 姐 / 弟 / 妹 · 别人",
+    "examples": [
+      {
+        "hanzi": "我爷爷奶奶住在北京。",
+        "traditional": "我爺爺奶奶住在北京。",
+        "pinyin": "Wǒ yéye nǎinai zhù zài Běijīng.",
+        "english": "My grandparents live in Beijing.",
+        "words": [
+          "爷爷",
+          "奶奶",
+          "北京"
+        ]
+      },
+      {
+        "hanzi": "她是我姐姐，不是别人。",
+        "traditional": "她是我姐姐，不是別人。",
+        "pinyin": "Tā shì wǒ jiějie, bù shì biéren.",
+        "english": "She is my older sister, not someone else.",
+        "words": [
+          "姐",
+          "别人"
+        ]
+      },
+      {
+        "hanzi": "那个女孩儿是我的学生。",
+        "traditional": "那個女孩兒是我的學生。",
+        "pinyin": "Nàge nǚháir shì wǒ de xuésheng.",
+        "english": "That girl is my student.",
+        "words": [
+          "女孩儿"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 24,
+    "grammarTitle": "Study verbs: 记住, 记得, 明白",
+    "grammarNote": "记住 is to remember (and keep in mind), 记得 is to remember a fact, and 明白 is to understand. 准备 + verb means get ready to do something.",
+    "pattern": "记住 / 记得 / 明白 / 准备 + Verb",
+    "examples": [
+      {
+        "hanzi": "请记住这个字。",
+        "traditional": "請記住這個字。",
+        "pinyin": "Qǐng jìzhu zhège zì.",
+        "english": "Please remember this character.",
+        "words": [
+          "记住"
+        ]
+      },
+      {
+        "hanzi": "我记得他的名字。",
+        "traditional": "我記得他的名字。",
+        "pinyin": "Wǒ jìde tā de míngzi.",
+        "english": "I remember his name.",
+        "words": [
+          "记得"
+        ]
+      },
+      {
+        "hanzi": "明天考试，我准备好了。",
+        "traditional": "明天考試，我準備好了。",
+        "pinyin": "Míngtiān kǎoshì, wǒ zhǔnbèi hǎo le.",
+        "english": "There's an exam tomorrow, and I'm ready.",
+        "words": [
+          "考试",
+          "准备"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 25,
+    "grammarTitle": "Getting on & off: 上车 / 下车",
+    "grammarNote": "上车 is get on a vehicle and 下车 is get off. 坐 + vehicle means take that transport: 坐汽车, 坐火车. Buy a 票 (ticket) first: 机票, 车票.",
+    "pattern": "上车 / 下车 / 坐 + 车 / 买 + 票",
+    "examples": [
+      {
+        "hanzi": "我们在这儿下车。",
+        "traditional": "我們在這兒下車。",
+        "pinyin": "Wǒmen zài zhèr xiàchē.",
+        "english": "We get off here.",
+        "words": [
+          "下车"
+        ]
+      },
+      {
+        "hanzi": "他打车去机场。",
+        "traditional": "他打車去機場。",
+        "pinyin": "Tā dǎchē qù jīchǎng.",
+        "english": "He takes a taxi to the airport.",
+        "words": [
+          "打车",
+          "机场"
+        ]
+      },
+      {
+        "hanzi": "我买了两张机票。",
+        "traditional": "我買了兩張機票。",
+        "pinyin": "Wǒ mǎi le liǎng zhāng jīpiào.",
+        "english": "I bought two plane tickets.",
+        "words": [
+          "机票"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 26,
+    "grammarTitle": "At home: 在家, 家里 & rooms",
+    "grammarNote": "在家 means be at home. 家里 means at home / in the family. 间 is the measure word for rooms: 一间房间. 楼上 is upstairs and 楼下 is downstairs.",
+    "pattern": "在家 / 家里 / 一间 + 房间 / 楼上 · 楼下",
+    "examples": [
+      {
+        "hanzi": "我今天在家，不上班。",
+        "traditional": "我今天在家，不上班。",
+        "pinyin": "Wǒ jīntiān zài jiā, bù shàngbān.",
+        "english": "I'm at home today and not going to work.",
+        "words": [
+          "在家"
+        ]
+      },
+      {
+        "hanzi": "我家有三间房间。",
+        "traditional": "我家有三間房間。",
+        "pinyin": "Wǒ jiā yǒu sān jiān fángjiān.",
+        "english": "My home has three rooms.",
+        "words": [
+          "间",
+          "房子"
+        ]
+      },
+      {
+        "hanzi": "洗手间在楼下。",
+        "traditional": "洗手間在樓下。",
+        "pinyin": "Xǐshǒujiān zài lóuxià.",
+        "english": "The restroom is downstairs.",
+        "words": [
+          "洗手间",
+          "楼下"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 27,
+    "grammarTitle": "Hungry, thirsty, tired: 饿 / 渴 / 累",
+    "grammarNote": "饿 (hungry), 渴 (thirsty), and 累 (tired) work like adjectives: 我很饿, 我渴了. Say 我想吃饭 / 我想喝水 for what you want.",
+    "pattern": "我很 + 饿 / 渴 / 累 · 我想 + 吃饭 / 喝水",
+    "examples": [
+      {
+        "hanzi": "我饿了，想吃饭。",
+        "traditional": "我餓了，想吃飯。",
+        "pinyin": "Wǒ è le, xiǎng chīfàn.",
+        "english": "I'm hungry and want to eat.",
+        "words": [
+          "饿",
+          "吃饭"
+        ]
+      },
+      {
+        "hanzi": "她渴了，喝了很多水。",
+        "traditional": "她渴了，喝了很多水。",
+        "pinyin": "Tā kě le, hē le hěn duō shuǐ.",
+        "english": "She was thirsty and drank a lot of water.",
+        "words": [
+          "渴"
+        ]
+      },
+      {
+        "hanzi": "他身体很好，不累。",
+        "traditional": "他身體很好，不累。",
+        "pinyin": "Tā shēntǐ hěn hǎo, bù lèi.",
+        "english": "He is in good health and not tired.",
+        "words": [
+          "身体",
+          "累"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 28,
+    "grammarTitle": "Places: 地方, 地点 & 在哪儿",
+    "grammarNote": "地方 is a place in general and 地点 is a specific location. Ask 地方在哪儿? and answer with 在 + place. 国外 means abroad, outside the country.",
+    "pattern": "地方 / 地点 + 在哪儿? · 在 + 地方",
+    "examples": [
+      {
+        "hanzi": "这个地方很好。",
+        "traditional": "這個地方很好。",
+        "pinyin": "Zhège dìfang hěn hǎo.",
+        "english": "This place is very nice.",
+        "words": [
+          "地方"
+        ]
+      },
+      {
+        "hanzi": "他在国外学习。",
+        "traditional": "他在國外學習。",
+        "pinyin": "Tā zài guówài xuéxí.",
+        "english": "He studies abroad.",
+        "words": [
+          "国外"
+        ]
+      },
+      {
+        "hanzi": "商场在马路旁边。",
+        "traditional": "商場在馬路旁邊。",
+        "pinyin": "Shāngchǎng zài mǎlù pángbiān.",
+        "english": "The mall is beside the road.",
+        "words": [
+          "商场",
+          "马路",
+          "旁边"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 29,
+    "grammarTitle": "Everyday action verbs",
+    "grammarNote": "Many daily verbs pair with an object: 打开门 (open the door), 洗手 (wash hands), 用电脑 (use a computer). 找到 means find after looking, and 得到 means get / obtain.",
+    "pattern": "打开 / 洗 / 用 / 找到 + Object",
+    "examples": [
+      {
+        "hanzi": "请打开门。",
+        "traditional": "請打開門。",
+        "pinyin": "Qǐng dǎkāi mén.",
+        "english": "Please open the door.",
+        "words": [
+          "打开",
+          "门"
+        ]
+      },
+      {
+        "hanzi": "我找到我的钱包了。",
+        "traditional": "我找到我的錢包了。",
+        "pinyin": "Wǒ zhǎodào wǒ de qiánbāo le.",
+        "english": "I found my wallet.",
+        "words": [
+          "找到",
+          "钱包"
+        ]
+      },
+      {
+        "hanzi": "他每天用手机上网。",
+        "traditional": "他每天用手機上網。",
+        "pinyin": "Tā měitiān yòng shǒujī shàngwǎng.",
+        "english": "He uses his phone to go online every day.",
+        "words": [
+          "用",
+          "上网"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 30,
+    "grammarTitle": "Coming & going: 进来, 出去, 回来",
+    "grammarNote": "进来 is come in and 出去 is go out — direction depends on where the speaker is. 回来 is come back and 回去 is go back. 过 can mean pass or cross: 过马路.",
+    "pattern": "进来 / 出去 / 回来 / 回去 / 过 + 地方",
+    "examples": [
+      {
+        "hanzi": "请进来，坐下吧。",
+        "traditional": "請進來，坐下吧。",
+        "pinyin": "Qǐng jìnlái, zuòxià ba.",
+        "english": "Please come in and sit down.",
+        "words": [
+          "进来",
+          "坐下"
+        ]
+      },
+      {
+        "hanzi": "他出去了，一会儿回来。",
+        "traditional": "他出去了，一會兒回來。",
+        "pinyin": "Tā chūqù le, yíhuìr huílái.",
+        "english": "He went out and will be back in a little while.",
+        "words": [
+          "出去",
+          "一会儿",
+          "回来"
+        ]
+      },
+      {
+        "hanzi": "过马路要小心。",
+        "traditional": "過馬路要小心。",
+        "pinyin": "Guò mǎlù yào xiǎoxīn.",
+        "english": "Be careful when crossing the road.",
+        "words": [
+          "过",
+          "马路"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 31,
+    "grammarTitle": "Speaking & understanding: 告诉, 听到, 明白",
+    "grammarNote": "告诉 + person + thing means tell someone something. 听到 is hear (and catch it), and 明白 is understand. 没什么 is a soft reply: it's nothing.",
+    "pattern": "告诉 + 人 + 事 · 听到 / 明白",
+    "examples": [
+      {
+        "hanzi": "他告诉我他明天来。",
+        "traditional": "他告訴我他明天來。",
+        "pinyin": "Tā gàosu wǒ tā míngtiān lái.",
+        "english": "He told me he is coming tomorrow.",
+        "words": [
+          "告诉"
+        ]
+      },
+      {
+        "hanzi": "我听到了，也明白了。",
+        "traditional": "我聽到了，也明白了。",
+        "pinyin": "Wǒ tīngdào le, yě míngbai le.",
+        "english": "I heard it and understood it.",
+        "words": [
+          "听到",
+          "明白"
+        ]
+      },
+      {
+        "hanzi": "谢谢你！— 没什么。",
+        "traditional": "謝謝你！— 沒什麼。",
+        "pinyin": "Xièxie nǐ! — Méi shénme.",
+        "english": "Thank you! — It's nothing.",
+        "words": [
+          "没什么"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 32,
+    "grammarTitle": "Likes & hobbies: 爱好, 玩儿, 打球",
+    "grammarNote": "爱好 is a hobby, and 我的爱好是... says what it is. 玩儿 is play / have fun, and 打球 is play ball. 生气 means get angry — the opposite of having fun!",
+    "pattern": "我的爱好是... · 玩儿 / 打球",
+    "examples": [
+      {
+        "hanzi": "我的爱好是唱歌。",
+        "traditional": "我的愛好是唱歌。",
+        "pinyin": "Wǒ de àihào shì chànggē.",
+        "english": "My hobby is singing.",
+        "words": [
+          "爱好",
+          "唱歌"
+        ]
+      },
+      {
+        "hanzi": "孩子们在外边玩儿。",
+        "traditional": "孩子們在外邊玩兒。",
+        "pinyin": "Háizimen zài wàibian wánr.",
+        "english": "The children are playing outside.",
+        "words": [
+          "玩儿"
+        ]
+      },
+      {
+        "hanzi": "别生气，开玩笑呢。",
+        "traditional": "別生氣，開玩笑呢。",
+        "pinyin": "Bié shēngqì, kāi wánxiào ne.",
+        "english": "Don't be angry, I'm just joking.",
+        "words": [
+          "生气",
+          "开玩笑"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 33,
+    "grammarTitle": "Describing: 快, 慢, 难, 重要",
+    "grammarNote": "快 (fast), 慢 (slow), 难 (difficult), and 重要 (important) go after 很 or 不: 很难, 不重要. 比 compares: A 比 B 快 means A is faster than B.",
+    "pattern": "很 / 不 + 形容词 · A 比 B + 形容词",
+    "examples": [
+      {
+        "hanzi": "汉语不难，很有用。",
+        "traditional": "漢語不難，很有用。",
+        "pinyin": "Hànyǔ bù nán, hěn yǒuyòng.",
+        "english": "Chinese is not difficult and is very useful.",
+        "words": [
+          "难",
+          "有用"
+        ]
+      },
+      {
+        "hanzi": "他比我高。",
+        "traditional": "他比我高。",
+        "pinyin": "Tā bǐ wǒ gāo.",
+        "english": "He is taller than me.",
+        "words": [
+          "比",
+          "高"
+        ]
+      },
+      {
+        "hanzi": "这件事很重要。",
+        "traditional": "這件事很重要。",
+        "pinyin": "Zhè jiàn shì hěn zhòngyào.",
+        "english": "This matter is very important.",
+        "words": [
+          "重要"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 34,
+    "grammarTitle": "Together & other: 一起, 一块儿, 别的",
+    "grammarNote": "一起 and 一块儿 both mean together, before the verb: 我们一起去. 别的 means other: 别的书, 别的人. 还有 adds one more thing: 还有水.",
+    "pattern": "一起 / 一块儿 + Verb · 别的 + Noun",
+    "examples": [
+      {
+        "hanzi": "我们一起学习中文。",
+        "traditional": "我們一起學習中文。",
+        "pinyin": "Wǒmen yìqǐ xuéxí Zhōngwén.",
+        "english": "We study Chinese together.",
+        "words": [
+          "一起"
+        ]
+      },
+      {
+        "hanzi": "你还要别的吗？",
+        "traditional": "你還要別的嗎？",
+        "pinyin": "Nǐ hái yào biéde ma?",
+        "english": "Do you want anything else?",
+        "words": [
+          "别的"
+        ]
+      },
+      {
+        "hanzi": "他和我一样，是学生。",
+        "traditional": "他和我一樣，是學生。",
+        "pinyin": "Tā hé wǒ yíyàng, shì xuésheng.",
+        "english": "He is a student, just like me.",
+        "words": [
+          "一样"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 35,
+    "grammarTitle": "Asking & helping: 请进, 帮忙, 回答",
+    "grammarNote": "请进 (please come in) and 请坐 (please sit) are polite invitations. 帮忙 is help out, and 回答 is answer a question. 是不是 asks is it or isn't it?",
+    "pattern": "请进 / 请坐 · 帮忙 / 回答 + 问题",
+    "examples": [
+      {
+        "hanzi": "请进，请坐。",
+        "traditional": "請進，請坐。",
+        "pinyin": "Qǐng jìn, qǐng zuò.",
+        "english": "Please come in and have a seat.",
+        "words": [
+          "请进",
+          "请坐"
+        ]
+      },
+      {
+        "hanzi": "你能帮我一个忙吗？",
+        "traditional": "你能幫我一個忙嗎？",
+        "pinyin": "Nǐ néng bāng wǒ yí ge máng ma?",
+        "english": "Can you do me a favor?",
+        "words": [
+          "帮",
+          "帮忙"
+        ]
+      },
+      {
+        "hanzi": "他回答了老师的问题。",
+        "traditional": "他回答了老師的問題。",
+        "pinyin": "Tā huídá le lǎoshī de wèntí.",
+        "english": "He answered the teacher's question.",
+        "words": [
+          "回答"
+        ]
+      }
+    ]
+  },
+  {
+    "lesson": 36,
+    "grammarTitle": "Grammar glue: 就, 最, 着, 地",
+    "grammarNote": "最 makes the superlative: 最好 (best). 就 can mean then / right away. 着 after a verb shows an ongoing state: 坐着. 地 links how you do something: 慢慢地走.",
+    "pattern": "最 + 形容词 · Verb + 着 · 副词 + 地 + Verb",
+    "examples": [
+      {
+        "hanzi": "这是最好的书。",
+        "traditional": "這是最好的書。",
+        "pinyin": "Zhè shì zuìhǎo de shū.",
+        "english": "This is the best book.",
+        "words": [
+          "最好",
+          "最"
+        ]
+      },
+      {
+        "hanzi": "他坐着看书。",
+        "traditional": "他坐著看書。",
+        "pinyin": "Tā zuòzhe kàn shū.",
+        "english": "He is sitting and reading.",
+        "words": [
+          "着"
+        ]
+      },
+      {
+        "hanzi": "不用等，我马上就去。",
+        "traditional": "不用等，我馬上就去。",
+        "pinyin": "Búyòng děng, wǒ mǎshàng jiù qù.",
+        "english": "No need to wait; I'll go right away.",
+        "words": [
+          "不用",
+          "马上",
+          "就"
+        ]
+      }
+    ]
   }
 ]
