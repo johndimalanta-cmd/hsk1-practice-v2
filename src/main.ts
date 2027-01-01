@@ -1097,10 +1097,11 @@ function renderProgress() {
       <div class="card list">${state.scores.slice(0, 8).map((s) => `<div class="list-row"><div><strong>${s.type === 'mock' ? 'Mock Test' : s.type === 'listening' ? 'Listening' : 'Reading'}${s.level ? ` · HSK ${s.level}` : ''}</strong><small>${new Date(s.at).toLocaleDateString()}</small></div><strong class="score-pill">${s.type === 'mock' && s.scaled !== undefined ? `${s.scaled}/200` : `${s.correct}/${s.total}`}</strong></div>`).join('')}</div>` : ''}
     <h2 class="section-title">Backup &amp; restore</h2>
     <div class="card backup">
-      <p class="muted small">Progress and spaced-repetition schedules stay on this phone. Save a backup file before switching devices or clearing Safari.</p>
+      <p class="muted small">Your progress is saved on this phone only. Export a backup file to move to a new phone or keep a copy. Nothing is sent anywhere.</p>
       <div class="backup-actions">
-        <button class="btn btn-outline" id="export-btn">Save backup file</button>
-        <button class="btn btn-outline" id="import-btn">Restore from backup</button>
+        <button class="btn btn-outline" id="export-btn">Export progress file</button>
+        <button class="btn btn-outline" id="copy-backup-btn">Copy backup text</button>
+        <button class="btn btn-outline" id="import-btn">Import progress file</button>
         <input type="file" id="import-file" accept=".json,application/json" hidden />
       </div>
       ${backupNotice ? `<p class="backup-msg ${backupNotice.ok ? 'ok' : 'bad'}" role="status">${esc(backupNotice.text)}</p>` : ''}
@@ -1121,14 +1122,35 @@ function renderProgress() {
       ensureLevelLoaded(activeLevel, renderProgress, 'progress');
     }
   }));
+  const backupText = () => JSON.stringify(makeBackup(state, new Date(), {
+    settings, activeLevel, writePrefs: loadWritePrefs(storage),
+  }), null, 2);
   document.getElementById('export-btn')?.addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(makeBackup(state), null, 2)], { type: 'application/json' });
+    const blob = new Blob([backupText()], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url; a.download = backupFilename();
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    backupNotice = { ok: true, text: 'Backup file saved. Keep it somewhere safe (like iCloud Drive or Files).' };
+    backupNotice = { ok: true, text: 'Progress file exported. Keep it somewhere safe (like iCloud Drive or Files).' };
+    renderProgress();
+  });
+  document.getElementById('copy-backup-btn')?.addEventListener('click', async () => {
+    const text = backupText();
+    try {
+      await navigator.clipboard.writeText(text);
+      backupNotice = { ok: true, text: 'Backup text copied. Paste it into a note or file to keep it.' };
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let copied = false;
+      try { copied = document.execCommand('copy'); } catch { copied = false; }
+      ta.remove();
+      backupNotice = copied
+        ? { ok: true, text: 'Backup text copied. Paste it into a note or file to keep it.' }
+        : { ok: false, text: 'Copy did not work on this phone. Use Export progress file instead.' };
+    }
     renderProgress();
   });
   const fileInput = document.getElementById('import-file') as HTMLInputElement | null;
@@ -1139,10 +1161,24 @@ function renderProgress() {
     f.text().then((txt) => {
       const res = parseBackup(txt, sanitizeState);
       if (!res.ok) { backupNotice = { ok: false, text: res.error }; renderProgress(); return; }
-      state = res.state; save();
-      const srsCount = state.srs ? Object.keys(state.srs).length : 0;
-      backupNotice = { ok: true, text: `Progress restored: ${state.mastered.length} mastered words, ${state.streak}-day streak${srsCount ? `, ${srsCount} SRS cards` : ''}.` };
-      renderProgress();
+      const incoming = res.state;
+      const srsCount = incoming.srs ? Object.keys(incoming.srs).length : 0;
+      const when = res.exportedAt ? new Date(res.exportedAt).toLocaleDateString() : null;
+      const summary = [
+        when ? `Exported ${when}.` : null,
+        `${incoming.mastered.length} mastered words, ${incoming.streak}-day streak${srsCount ? `, ${srsCount} review cards` : ''}.`,
+        res.settings ? 'Display settings included.' : null,
+      ].filter(Boolean).join(' ');
+      if (!confirm(`Import this progress? ${summary} It will replace the progress on this phone (${state.mastered.length} mastered words).`)) {
+        backupNotice = { ok: false, text: 'Import cancelled. Your progress on this phone was not changed.' };
+        renderProgress(); return;
+      }
+      state = incoming; save();
+      if (res.settings) { settings = res.settings; savePrefs(); setSpeechLang(speechLang(settings.script)); }
+      if (res.activeLevel !== null) { activeLevel = res.activeLevel as HskLevel; saveActiveLevel(storage, activeLevel); }
+      if (res.writePrefs) { writePrefs = res.writePrefs; saveWritePrefs(storage, res.writePrefs); }
+      backupNotice = { ok: true, text: `Progress imported: ${state.mastered.length} mastered words, ${state.streak}-day streak${srsCount ? `, ${srsCount} review cards` : ''}.` };
+      ensureLevelLoaded(activeLevel, renderProgress, 'progress');
     }).catch(() => { backupNotice = { ok: false, text: 'Could not read that file. Please try again.' }; renderProgress(); });
   });
   document.getElementById('reset-btn')?.addEventListener('click', () => {

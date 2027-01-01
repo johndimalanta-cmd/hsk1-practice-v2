@@ -177,8 +177,8 @@ describe('Progress backup export/import', () => {
     const r = parseBackup(JSON.stringify(s), sanitizeState);
     expect(r.ok && r.state).toEqual(s);
   });
-  it('names the file with a timestamp', () => {
-    expect(backupFilename(new Date(2026, 11, 23, 17, 5))).toBe('hsk1-progress-backup-2026-12-23-1705.json');
+  it('names the file with the date', () => {
+    expect(backupFilename(new Date(2026, 11, 23, 17, 5))).toBe('lets-learn-chinese-progress-2026-12-23.json');
   });
   it('rejects invalid files with a clear error', () => {
     expect(parseBackup('not json', sanitizeState).ok).toBe(false);
@@ -189,6 +189,43 @@ describe('Progress backup export/import', () => {
     expect(parseBackup(JSON.stringify({ ...sample(), answered: -3 }), sanitizeState).ok).toBe(false);
     expect(parseBackup(JSON.stringify({ ...sample(), scores: [{ type: 'x' }] }), sanitizeState).ok).toBe(false);
     expect(parseBackup(JSON.stringify({ ...sample(), version: 2 }), sanitizeState).ok).toBe(false);
+  });
+
+  it('exports all learner state (settings, level, writing prefs) and imports it back', () => {
+    const s = sample();
+    const extras = {
+      settings: { script: 'trad' as const, toneColors: false, hidePinyin: true },
+      activeLevel: 3,
+      writePrefs: { mode: 'trace' as const, speed: 'slow' as const, outline: false },
+    };
+    const b = makeBackup(s, new Date('2026-12-31T12:00:00Z'), extras);
+    expect(b.version).toBe(2);
+    const r = parseBackup(JSON.stringify(b), sanitizeState);
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.state).toEqual(s);
+      expect(r.settings).toEqual(extras.settings);
+      expect(r.activeLevel).toBe(3);
+      expect(r.writePrefs).toEqual(extras.writePrefs);
+    }
+  });
+  it('still imports a version 1 progress-only backup', () => {
+    const s = sample();
+    const v1 = { app: 'hsk1-practice', kind: 'progress-backup', version: 1, exportedAt: '2026-12-23T12:00:00.000Z', progress: s };
+    const r = parseBackup(JSON.stringify(v1), sanitizeState);
+    expect(r.ok).toBe(true);
+    if (r.ok) { expect(r.state).toEqual(s); expect(r.settings).toBeNull(); expect(r.activeLevel).toBeNull(); expect(r.writePrefs).toBeNull(); }
+  });
+  it('rejects invalid extras and newer backup versions without partial data', () => {
+    const s = sample();
+    const base = { app: 'hsk1-practice', kind: 'progress-backup', version: 2, exportedAt: '2026-12-31T12:00:00.000Z', progress: s };
+    expect(parseBackup(JSON.stringify({ ...base, version: 3 }), sanitizeState).ok).toBe(false);
+    expect(parseBackup(JSON.stringify({ ...base, settings: { script: 'xx' } }), sanitizeState).ok).toBe(false);
+    expect(parseBackup(JSON.stringify({ ...base, settings: 'trad' }), sanitizeState).ok).toBe(false);
+    expect(parseBackup(JSON.stringify({ ...base, activeLevel: 7 }), sanitizeState).ok).toBe(false);
+    expect(parseBackup(JSON.stringify({ ...base, activeLevel: 2.5 }), sanitizeState).ok).toBe(false);
+    expect(parseBackup(JSON.stringify({ ...base, writePrefs: { mode: 'draw' } }), sanitizeState).ok).toBe(false);
+    expect(parseBackup(JSON.stringify({ ...base, writePrefs: { outline: 'yes' } }), sanitizeState).ok).toBe(false);
   });
   it('drops unknown word ids on import', () => {
     const r = parseBackup(JSON.stringify({ ...sample(), mastered: [1, 9999] }), sanitizeState);

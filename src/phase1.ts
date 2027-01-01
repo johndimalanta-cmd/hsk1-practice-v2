@@ -194,49 +194,112 @@ export function saveSettings(storage: StorageLike | null, s: DisplaySettings): v
 }
 
 // ---------- Progress backup ----------
+// Version 2 exports ALL learner state: progress (mastery, mistakes, SRS, streak,
+// daily counts, scores) plus display settings, active level, and writing prefs.
+// Version 1 files (progress only) and raw progress objects still import.
+// The analytics first-open flag is deliberately excluded: it is a device
+// counting marker, not learner state, and must not move between phones.
 export const BACKUP_APP = 'hsk1-practice';
+
+export interface BackupWritePrefs { mode: 'watch' | 'trace'; speed: 'normal' | 'slow'; outline: boolean; }
+
+export interface BackupExtras {
+  settings?: DisplaySettings;
+  activeLevel?: number;
+  writePrefs?: BackupWritePrefs;
+}
 
 export interface BackupFile {
   app: typeof BACKUP_APP;
   kind: 'progress-backup';
-  version: 1;
+  version: 2;
   exportedAt: string;
   progress: ProgressState;
+  settings?: DisplaySettings;
+  activeLevel?: number;
+  writePrefs?: BackupWritePrefs;
 }
 
-export function makeBackup(state: ProgressState, now: Date = new Date()): BackupFile {
-  return { app: BACKUP_APP, kind: 'progress-backup', version: 1, exportedAt: now.toISOString(), progress: JSON.parse(JSON.stringify(state)) as ProgressState };
+export function makeBackup(state: ProgressState, now: Date = new Date(), extras: BackupExtras = {}): BackupFile {
+  const b: BackupFile = { app: BACKUP_APP, kind: 'progress-backup', version: 2, exportedAt: now.toISOString(), progress: JSON.parse(JSON.stringify(state)) as ProgressState };
+  if (extras.settings) b.settings = { ...extras.settings };
+  if (extras.activeLevel !== undefined) b.activeLevel = extras.activeLevel;
+  if (extras.writePrefs) b.writePrefs = { ...extras.writePrefs };
+  return b;
 }
 
 export function backupFilename(now: Date = new Date()): string {
   const p = (n: number) => String(n).padStart(2, '0');
-  return `hsk1-progress-backup-${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}-${p(now.getHours())}${p(now.getMinutes())}.json`;
+  return `lets-learn-chinese-progress-${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}.json`;
 }
 
-export type BackupResult = { ok: true; state: ProgressState; exportedAt: string | null } | { ok: false; error: string };
+export type BackupResult =
+  | { ok: true; state: ProgressState; exportedAt: string | null; settings: DisplaySettings | null; activeLevel: number | null; writePrefs: BackupWritePrefs | null }
+  | { ok: false; error: string };
 
 const isIdArray = (v: unknown) => Array.isArray(v) && v.every((x) => typeof x === 'number' && Number.isInteger(x));
 const isCount = (v: unknown) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 
 /**
- * Validates a backup file's text. Accepts the exported wrapper ({ app, kind, progress }) or a raw
- * saved progress object. Returns a cleaned state (unknown word ids dropped) or a clear error.
+ * Validates a backup file's text. Accepts the exported wrapper ({ app, kind, progress, ... })
+ * at version 1 or 2, or a raw saved progress object. Returns a cleaned state
+ * (unknown word ids dropped) plus any settings/level/write prefs, or a clear
+ * error. Nothing is applied by this function, so a bad file changes nothing.
  */
 export function parseBackup(text: string, sanitize: (p: Partial<ProgressState>) => ProgressState): BackupResult {
   let data: unknown;
-  try { data = JSON.parse(text); } catch { return { ok: false, error: 'That file isn’t valid JSON. Please choose an HSK 1 progress backup file.' }; }
-  if (!data || typeof data !== 'object' || Array.isArray(data)) return { ok: false, error: 'That file isn’t an HSK 1 progress backup.' };
-  const obj = data as Record<string, unknown>;
+  try { data = JSON.parse(text); } catch { return { ok: false, error: 'That file isn’t valid JSON. Please choose a Let’s Learn Chinese progress backup file.' }; }
+  if (!isObj(data)) return { ok: false, error: 'That file isn’t a Let’s Learn Chinese progress backup.' };
+  const obj = data;
   let exportedAt: string | null = null;
   let prog: unknown = obj;
+  let settings: DisplaySettings | null = null;
+  let activeLevel: number | null = null;
+  let writePrefs: BackupWritePrefs | null = null;
   if ('progress' in obj || 'kind' in obj || 'app' in obj) {
     if (obj.app !== undefined && obj.app !== BACKUP_APP) return { ok: false, error: 'That backup is from a different app.' };
-    if (obj.kind !== undefined && obj.kind !== 'progress-backup') return { ok: false, error: 'That file isn’t an HSK 1 progress backup.' };
+    if (obj.kind !== undefined && obj.kind !== 'progress-backup') return { ok: false, error: 'That file isn’t a Let’s Learn Chinese progress backup.' };
+    if (obj.version !== undefined && obj.version !== 1 && obj.version !== 2) return { ok: false, error: 'This backup was made by a newer version of the app.' };
     prog = obj.progress;
     exportedAt = typeof obj.exportedAt === 'string' ? obj.exportedAt : null;
+    if (obj.settings !== undefined) {
+      if (!isObj(obj.settings)) return { ok: false, error: 'The backup has invalid display settings.' };
+      const st = obj.settings;
+      if ((st.script !== undefined && st.script !== 'simp' && st.script !== 'trad')
+        || (st.toneColors !== undefined && typeof st.toneColors !== 'boolean')
+        || (st.hidePinyin !== undefined && typeof st.hidePinyin !== 'boolean')) {
+        return { ok: false, error: 'The backup has invalid display settings.' };
+      }
+      settings = {
+        script: st.script === 'trad' ? 'trad' : 'simp',
+        toneColors: typeof st.toneColors === 'boolean' ? st.toneColors : true,
+        hidePinyin: typeof st.hidePinyin === 'boolean' ? st.hidePinyin : false,
+      };
+    }
+    if (obj.activeLevel !== undefined) {
+      if (typeof obj.activeLevel !== 'number' || !Number.isInteger(obj.activeLevel) || obj.activeLevel < 1 || obj.activeLevel > 6) {
+        return { ok: false, error: 'The backup has an invalid HSK level.' };
+      }
+      activeLevel = obj.activeLevel;
+    }
+    if (obj.writePrefs !== undefined) {
+      if (!isObj(obj.writePrefs)) return { ok: false, error: 'The backup has invalid writing settings.' };
+      const wp = obj.writePrefs;
+      if ((wp.mode !== undefined && wp.mode !== 'watch' && wp.mode !== 'trace')
+        || (wp.speed !== undefined && wp.speed !== 'normal' && wp.speed !== 'slow')
+        || (wp.outline !== undefined && typeof wp.outline !== 'boolean')) {
+        return { ok: false, error: 'The backup has invalid writing settings.' };
+      }
+      writePrefs = {
+        mode: wp.mode === 'trace' ? 'trace' : 'watch',
+        speed: wp.speed === 'slow' ? 'slow' : 'normal',
+        outline: wp.outline !== false,
+      };
+    }
   }
-  if (!prog || typeof prog !== 'object' || Array.isArray(prog)) return { ok: false, error: 'The backup has no progress data inside.' };
-  const p = prog as Record<string, unknown>;
+  if (!isObj(prog)) return { ok: false, error: 'The backup has no progress data inside.' };
+  const p = prog;
   if (p.version !== undefined && p.version !== 1) return { ok: false, error: 'This backup was made by a newer version of the app.' };
   if (!isIdArray(p.mastered) || !isIdArray(p.mistakes)) return { ok: false, error: 'The backup is missing its mastered words or mistakes list.' };
   if (!isCount(p.answered) || !isCount(p.correct) || !isCount(p.streak)) return { ok: false, error: 'The backup has invalid score or streak numbers.' };
@@ -244,11 +307,11 @@ export function parseBackup(text: string, sanitize: (p: Partial<ProgressState>) 
   if (Array.isArray(p.scores) && !p.scores.every((r) => r && typeof r === 'object' && isCount((r as Record<string, unknown>).correct) && isCount((r as Record<string, unknown>).total) && typeof (r as Record<string, unknown>).at === 'string' && ['listening', 'reading', 'mock'].includes(String((r as Record<string, unknown>).type)))) {
     return { ok: false, error: 'The backup has an invalid score history.' };
   }
-  if (p.srs !== undefined && (!p.srs || typeof p.srs !== 'object' || Array.isArray(p.srs))) {
+  if (p.srs !== undefined && !isObj(p.srs)) {
     return { ok: false, error: 'The backup has invalid spaced-repetition data.' };
   }
   const state = sanitize(p as Partial<ProgressState>);
-  return { ok: true, state, exportedAt };
+  return { ok: true, state, exportedAt, settings, activeLevel, writePrefs };
 }
 
 export { STORAGE_KEY, emptyState };
