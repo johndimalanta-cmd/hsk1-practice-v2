@@ -1,5 +1,5 @@
 // Simple offline cache for HSK 1–6 Practice (GitHub Pages subpath friendly: all paths relative).
-const CACHE = 'hsk1-practice-v2-phase5';
+const CACHE = 'hsk1-practice-v2-phase6';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest', './icons/apple-touch-icon.png', './install.html', './images/add-to-home-screen.jpg', './images/add-to-home-screen-android.svg'])).then(() => self.skipWaiting()));
 });
