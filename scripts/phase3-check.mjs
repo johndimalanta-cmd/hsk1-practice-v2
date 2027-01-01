@@ -118,7 +118,7 @@ for (const vp of VPS) {
 
   // ---- Lessons across levels + search ----
   await go('#/lessons');
-  const expected = [[1, 21, '300 words'], [2, 39, '750 words'], [3, 49, '953 words'], [4, 50, '972 words'], [5, 54, '1059 words'], [6, 58, '1123 words']];
+  const expected = [[1, 21, '300 words'], [2, 11, '200 words'], [3, 26, '500 words'], [4, 51, '1000 words'], [5, 81, '1600 words'], [6, 91, '1800 words']];
   for (const [lvl, rows, words] of expected) {
     await page.click('[data-level="' + lvl + '"]');
     await page.waitForFunction((e) => document.body.innerText.includes(e) && document.querySelectorAll('.lesson-row').length > 5, { timeout: 10000 }, words);

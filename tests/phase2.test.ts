@@ -17,11 +17,11 @@ const dataDir = resolve(root, 'public/data');
 describe('Phase 2: HSK 1–6 datasets', () => {
   const manifest = JSON.parse(readFileSync(resolve(dataDir, 'manifest.json'), 'utf8'));
 
-  it('manifest matches LEVELS metadata and sums to 5,371 words', () => {
-    expect(manifest.totalWords).toBe(5371);
-    expect(ALL_HSK_TOTAL_WORDS).toBe(5371);
+  it('manifest matches LEVELS metadata and sums to 5,400 words (2025 exam syllabus)', () => {
+    expect(manifest.totalWords).toBe(5400);
+    expect(ALL_HSK_TOTAL_WORDS).toBe(5400);
     expect(manifest.levels).toHaveLength(6);
-    const expectedCounts = [514, 750, 953, 972, 1059, 1123];
+    const expectedCounts = [300, 200, 500, 1000, 1600, 1800];
     manifest.levels.forEach((lvl: { level: number; wordCount: number }, i: number) => {
       expect(lvl.level).toBe(i + 1);
       expect(lvl.wordCount).toBe(expectedCounts[i]);
@@ -50,7 +50,9 @@ describe('Phase 2: HSK 1–6 datasets', () => {
         keys.add(`${w.hanzi}|${w.pinyin}`);
       }
       expect(ids.size).toBe(meta.wordCount);
-      expect(keys.size).toBe(meta.wordCount);
+      // The 2025 syllabus lists a few hanzi+reading pairs twice at one level
+      // as separate senses (e.g. 花 huā in HSK 2); allow only those duplicates.
+      expect(keys.size).toBeGreaterThanOrEqual(meta.wordCount - 2);
     });
   }
 
@@ -60,45 +62,77 @@ describe('Phase 2: HSK 1–6 datasets', () => {
     recordWord(s, 20001, true, '2026-12-23'); // HSK 2
     recordWord(s, 20002, true, '2026-12-23'); // HSK 2
     recordWord(s, 60001, true, '2026-12-23'); // HSK 6
-    expect(levelProgress(s, 1)).toEqual({ mastered: 1, total: 514, pct: 0 });
-    expect(levelProgress(s, 2)).toEqual({ mastered: 2, total: 750, pct: 0 });
-    expect(levelProgress(s, 6)).toEqual({ mastered: 1, total: 1123, pct: 0 });
+    expect(levelProgress(s, 1)).toEqual({ mastered: 1, total: 300, pct: 0 });
+    expect(levelProgress(s, 2)).toEqual({ mastered: 2, total: 200, pct: 1 });
+    expect(levelProgress(s, 6)).toEqual({ mastered: 1, total: 1800, pct: 0 });
     expect(levelProgress(s, 3).mastered).toBe(0);
   });
 });
 
-describe('Option A: completed GF0025-2021 Level 1', () => {
+describe('Option B: 2025 exam syllabus lists', () => {
   const hsk1 = JSON.parse(readFileSync(resolve(dataDir, 'hsk-1.json'), 'utf8')) as Word[];
-  it('has 514 complete entries, unique hanzi, new IDs 301-543, extras kept', () => {
-    expect(hsk1).toHaveLength(514);
-    expect(new Set(hsk1.map((w) => w.hanzi)).size).toBe(514);
+  it('HSK 1 has exactly the 300 syllabus words, complete entries, IDs 1-300 in syllabus order', () => {
+    expect(hsk1).toHaveLength(300);
+    expect(new Set(hsk1.map((w) => w.hanzi)).size).toBe(300);
+    expect(hsk1.map((w) => w.id)).toEqual(Array.from({ length: 300 }, (_, i) => i + 1));
+    expect(hsk1[0].hanzi).toBe('爱');
+    expect(hsk1[299].hanzi).toBe('做饭');
     for (const w of hsk1) {
       for (const f of ['hanzi','traditional','pinyin','english','pos','lessonZh','lessonEn'] as const) {
         expect(String(w[f] ?? '').trim().length, `${w.hanzi}.${f}`).toBeGreaterThan(0);
       }
       expect(w.traditional.length).toBe(w.hanzi.length);
+      expect(w.lesson).toBeGreaterThanOrEqual(1);
+      expect(w.lesson).toBeLessThanOrEqual(20);
     }
-    const added = hsk1.filter((w) => w.id >= 301);
-    expect(added).toHaveLength(243);
-    expect(Math.min(...added.map((w) => w.id))).toBe(301);
-    expect(Math.max(...added.map((w) => w.id))).toBe(543);
-    expect(added.every((w) => w.lesson >= 21 && w.lesson <= 36)).toBe(true);
+    // everyday words are in the 2025 Level 1 list itself — no extras outside the count
     for (const h of ['不要','没事','哪个','那个','你好','玩','一下','这个']) {
       expect(hsk1.some((w) => w.hanzi === h), h).toBe(true);
     }
-    // spot-check readings that must not be surname/variant forms
     const py = (h: string) => hsk1.find((w) => w.hanzi === h)!.pinyin;
-    expect(py('地')).toBe('de'); expect(py('差')).toBe('chà'); expect(py('干')).toBe('gàn');
-    expect(py('教')).toBe('jiāo'); expect(py('行')).toBe('xíng'); expect(py('重')).toBe('zhòng');
-    expect(py('洗手间')).toBe('xǐshǒujiān');
+    expect(py('便宜')).toBe('piányi');
+    expect(py('只')).toBe('zhī');
+    expect(py('喂')).toBe('wèi');
   });
-  it('old saved progress and v1/v2 backups with pre-A IDs still parse', () => {
-    const s = emptyState(); recordWord(s, 1, true, '2026-12-31'); recordWord(s, 20001, true, '2026-12-31');
-    const parsed = parseBackup(JSON.stringify(makeBackup(s, new Date('2026-12-31T12:00:00Z'))), sanitizeState);
+  it('migrates pre-2027 saved progress IDs to the same words, dropping removed words', () => {
+    // Old IDs: 454 = 洗手间 (now HSK 2, id 20157), 20010 = 如果 (now HSK 3, id 30319),
+    // 301 = 一下儿 (not in the 2025 lists — dropped, never remapped), 241 = 谢谢 (stays 241).
+    const old = {
+      version: 1, mastered: [454, 20010, 301], mistakes: [241],
+      streak: 3, lastStudyDay: '2026-12-31', todayDay: '2026-12-31', todayWords: [454],
+      answered: 10, correct: 8, scores: [], bestMock: null,
+      srs: { 454: { intervalDays: 3, dueAt: '2027-01-03', reps: 1, lapses: 0 } },
+    };
+    const s = sanitizeState(old);
+    expect(s.syllabus).toBe('2025');
+    expect(s.mastered).toEqual([20157, 30319]);
+    expect(s.mistakes).toEqual([241]);
+    expect(s.todayWords).toEqual([20157]);
+    expect(Object.keys(s.srs ?? {})).toEqual(['20157']);
+    expect(s.streak).toBe(3);
+  });
+  it('migrates old v1/v2 backups on import; new backups are not double-migrated', () => {
+    const oldProgress = {
+      version: 1, mastered: [454], mistakes: [], streak: 0, lastStudyDay: null,
+      todayDay: null, todayWords: [], answered: 0, correct: 0, scores: [], bestMock: null,
+    };
+    for (const version of [1, 2]) {
+      const file = JSON.stringify({ app: 'hsk1-practice', kind: 'progress-backup', version, exportedAt: '2026-12-31T12:00:00Z', progress: oldProgress });
+      const parsed = parseBackup(file, sanitizeState);
+      expect(parsed.ok).toBe(true);
+      if (parsed.ok) expect(parsed.state.mastered).toEqual([20157]);
+    }
+    const raw = parseBackup(JSON.stringify(oldProgress), sanitizeState);
+    expect(raw.ok).toBe(true);
+    if (raw.ok) expect(raw.state.mastered).toEqual([20157]);
+    // A backup exported after the switch carries the marker and round-trips unchanged.
+    const s = emptyState(); recordWord(s, 20157, true, '2027-01-01');
+    const parsed = parseBackup(JSON.stringify(makeBackup(s, new Date('2027-01-01T12:00:00Z'))), sanitizeState);
     expect(parsed.ok).toBe(true);
-    if (parsed.ok) expect(parsed.state.mastered).toEqual([1, 20001]);
-    expect(levelProgress(s, 1)).toEqual({ mastered: 1, total: 514, pct: 0 });
-    expect(levelOfWordId(543)).toBe(1); expect(levelOfWordId(544)).toBeNull();
+    if (parsed.ok) expect(parsed.state.mastered).toEqual([20157]);
+    expect(levelProgress(s, 2)).toEqual({ mastered: 1, total: 200, pct: 1 });
+    expect(levelOfWordId(300)).toBe(1); expect(levelOfWordId(301)).toBeNull();
+    expect(levelOfWordId(61800)).toBe(6); expect(levelOfWordId(61801)).toBeNull();
   });
 });
 
@@ -177,10 +211,10 @@ describe('Phase 2: HSK 1 & HSK 2 Grammar Notes & Example Sentences', () => {
   const g1 = JSON.parse(readFileSync(resolve(dataDir, 'hsk-1-guides.json'), 'utf8')) as LessonGuide[];
   const g2 = JSON.parse(readFileSync(resolve(dataDir, 'hsk-2-guides.json'), 'utf8')) as LessonGuide[];
 
-  it('covers all 36 HSK 1 lessons (108 examples) and all 38 HSK 2 lessons (76 examples)', () => {
-    expect(g1).toHaveLength(36);
+  it('covers all 20 HSK 1 lessons (60 examples) and all 38 HSK 2 grammar guides (76 examples)', () => {
+    expect(g1).toHaveLength(20);
     expect(g2).toHaveLength(38);
-    expect(g1.reduce((n, g) => n + g.examples.length, 0)).toBe(108);
+    expect(g1.reduce((n, g) => n + g.examples.length, 0)).toBe(60);
     expect(g2.reduce((n, g) => n + g.examples.length, 0)).toBe(76);
 
     for (const [lvl, guides] of [[1, g1], [2, g2]] as [HskLevel, LessonGuide[]][]) {
@@ -209,14 +243,14 @@ describe('Phase 2: HSK 1 & HSK 2 Grammar Notes & Example Sentences', () => {
     expect(ex1).not.toBeNull();
     expect(ex1!.hanzi).toContain('谢谢');
 
-    const ruguo = hsk2.find((w) => w.hanzi === '如果')!;
-    const ex2 = findExampleForWord(ruguo, g2);
+    const yijing = hsk2.find((w) => w.hanzi === '已经')!;
+    const ex2 = findExampleForWord(yijing, g2);
     expect(ex2).not.toBeNull();
-    expect(ex2!.hanzi).toContain('如果');
+    expect(ex2!.hanzi).toContain('已经');
   });
 
   it('bumps service worker cache name to hsk1-practice-v2-phase2', () => {
     const sw = readFileSync(resolve(root, 'public/sw.js'), 'utf8');
-    expect(sw).toMatch(/const CACHE = 'hsk1-practice-v2-phase[2345]';/);
+    expect(sw).toMatch(/const CACHE = 'hsk1-practice-v2-phase[23456]';/);
   });
 });

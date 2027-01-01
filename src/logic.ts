@@ -1,5 +1,6 @@
 // Pure quiz, scoring, and progress logic (no DOM), shared by the app and the tests.
 import wordsJson from './words.json';
+import { OLD_TO_NEW_ID } from './id-migration';
 
 export interface Word {
   id: number;
@@ -27,13 +28,15 @@ export const TOTAL_WORDS = WORDS.length;
 export const DAILY_GOAL = 20;
 export const STORAGE_KEY = 'hsk1-practice-v1';
 
+// Word IDs follow the 2025 HSK exam syllabus: each level's IDs run in
+// syllabus order (HSK 1: 1-300, HSK 2: 20001-20200, ... HSK 6: 60001-61800).
 export const LEVEL_ID_RANGES: ReadonlyArray<{ level: 1 | 2 | 3 | 4 | 5 | 6; start: number; end: number }> = [
-  { level: 1, start: 1, end: 543 },
-  { level: 2, start: 20001, end: 20750 },
-  { level: 3, start: 30001, end: 30953 },
-  { level: 4, start: 40001, end: 40972 },
-  { level: 5, start: 50001, end: 51059 },
-  { level: 6, start: 60001, end: 61123 },
+  { level: 1, start: 1, end: 300 },
+  { level: 2, start: 20001, end: 20200 },
+  { level: 3, start: 30001, end: 30500 },
+  { level: 4, start: 40001, end: 41000 },
+  { level: 5, start: 50001, end: 51600 },
+  { level: 6, start: 60001, end: 61800 },
 ];
 
 export function isValidWordId(id: number): boolean {
@@ -156,6 +159,8 @@ export interface ScoreRecord {
 
 export interface ProgressState {
   version: 1;
+  /** Word-ID scheme: '2025' = 2025 exam syllabus IDs. Absent = pre-2027 IDs, migrated on load/import. */
+  syllabus?: '2025';
   mastered: number[];
   mistakes: number[];
   streak: number;
@@ -176,7 +181,7 @@ export interface StorageLike {
 }
 
 export function emptyState(): ProgressState {
-  return { version: 1, mastered: [], mistakes: [], streak: 0, lastStudyDay: null, todayDay: null, todayWords: [], answered: 0, correct: 0, scores: [], bestMock: null };
+  return { version: 1, syllabus: '2025', mastered: [], mistakes: [], streak: 0, lastStudyDay: null, todayDay: null, todayWords: [], answered: 0, correct: 0, scores: [], bestMock: null };
 }
 
 export function dayKey(d: Date = new Date()): string {
@@ -222,9 +227,34 @@ function cleanSrs(v: unknown): Record<number, SrsCard> | undefined {
   return count > 0 ? out : undefined;
 }
 
-/** Cleans a parsed progress object (from storage or a backup file) into a valid state. */
+const migrateId = (id: unknown): number | null =>
+  typeof id === 'number' && OLD_TO_NEW_ID.has(id) ? OLD_TO_NEW_ID.get(id)! : null;
+const migrateIds = (v: unknown): number[] =>
+  Array.isArray(v) ? v.map(migrateId).filter((x): x is number => x !== null) : [];
+function migrateSrs(v: unknown): Record<number, unknown> | undefined {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return undefined;
+  const out: Record<number, unknown> = {};
+  for (const [k, card] of Object.entries(v as Record<string, unknown>)) {
+    const nid = migrateId(Number(k));
+    if (nid !== null && !(nid in out)) out[nid] = card;
+  }
+  return out;
+}
+
+/**
+ * Cleans a parsed progress object (from storage or a backup file) into a valid state.
+ * Pre-2027 state (no syllabus marker) has its word IDs migrated through
+ * OLD_TO_NEW_ID first; words with no 2025-syllabus counterpart drop out.
+ */
 export function sanitizeState(input: unknown): ProgressState {
-  const p = (input && typeof input === 'object' ? input : {}) as Partial<ProgressState>;
+  const raw = (input && typeof input === 'object' ? input : {}) as Partial<ProgressState>;
+  const p: Partial<ProgressState> = raw.syllabus === '2025' ? raw : {
+    ...raw,
+    mastered: migrateIds(raw.mastered),
+    mistakes: migrateIds(raw.mistakes),
+    todayWords: migrateIds(raw.todayWords),
+    srs: migrateSrs(raw.srs) as ProgressState['srs'],
+  };
   const s = emptyState();
   s.mastered = cleanIds(p.mastered);
   s.mistakes = cleanIds(p.mistakes).filter((id) => !s.mastered.includes(id));
@@ -246,7 +276,10 @@ export function loadState(storage: StorageLike | null): ProgressState {
   try {
     const raw = storage.getItem(STORAGE_KEY);
     if (!raw) return emptyState();
-    return sanitizeState(JSON.parse(raw));
+    const parsed = JSON.parse(raw) as Partial<ProgressState>;
+    const state = sanitizeState(parsed);
+    if (parsed.syllabus !== '2025') saveState(storage, state); // persist one-time ID migration
+    return state;
   } catch {
     return emptyState();
   }

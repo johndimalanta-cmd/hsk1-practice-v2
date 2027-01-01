@@ -21,12 +21,12 @@ export interface LevelMeta {
 }
 
 export const LEVELS: readonly LevelMeta[] = [
-  { level: 1, title: 'HSK 1', zh: '一级', subtitle: 'Foundations & everyday greetings', cefr: 'Pre-A1', wordCount: 514, lessonCount: 36, idStart: 1, idEnd: 543, file: 'data/hsk-1.json', guidesFile: 'data/hsk-1-guides.json' },
-  { level: 2, title: 'HSK 2', zh: '二级', subtitle: 'Daily life & basic conversations', cefr: 'A1', wordCount: 750, lessonCount: 38, idStart: 20001, idEnd: 20750, file: 'data/hsk-2.json', guidesFile: 'data/hsk-2-guides.json' },
-  { level: 3, title: 'HSK 3', zh: '三级', subtitle: 'Travel, study & work topics', cefr: 'A2', wordCount: 953, lessonCount: 48, idStart: 30001, idEnd: 30953, file: 'data/hsk-3.json', guidesFile: null },
-  { level: 4, title: 'HSK 4', zh: '四级', subtitle: 'Fluent discussion on everyday themes', cefr: 'B1', wordCount: 972, lessonCount: 49, idStart: 40001, idEnd: 40972, file: 'data/hsk-4.json', guidesFile: null },
-  { level: 5, title: 'HSK 5', zh: '五级', subtitle: 'Reading news & expressing viewpoints', cefr: 'B2', wordCount: 1059, lessonCount: 53, idStart: 50001, idEnd: 51059, file: 'data/hsk-5.json', guidesFile: null },
-  { level: 6, title: 'HSK 6', zh: '六级', subtitle: 'Advanced comprehension & expression', cefr: 'C1', wordCount: 1123, lessonCount: 57, idStart: 60001, idEnd: 61123, file: 'data/hsk-6.json', guidesFile: null },
+  { level: 1, title: 'HSK 1', zh: '一级', subtitle: 'Foundations & everyday greetings', cefr: 'Pre-A1', wordCount: 300, lessonCount: 20, idStart: 1, idEnd: 300, file: 'data/hsk-1.json', guidesFile: 'data/hsk-1-guides.json' },
+  { level: 2, title: 'HSK 2', zh: '二级', subtitle: 'Daily life & basic conversations', cefr: 'A1', wordCount: 200, lessonCount: 10, idStart: 20001, idEnd: 20200, file: 'data/hsk-2.json', guidesFile: 'data/hsk-2-guides.json' },
+  { level: 3, title: 'HSK 3', zh: '三级', subtitle: 'Travel, study & work topics', cefr: 'A2', wordCount: 500, lessonCount: 25, idStart: 30001, idEnd: 30500, file: 'data/hsk-3.json', guidesFile: null },
+  { level: 4, title: 'HSK 4', zh: '四级', subtitle: 'Fluent discussion on everyday themes', cefr: 'B1', wordCount: 1000, lessonCount: 50, idStart: 40001, idEnd: 41000, file: 'data/hsk-4.json', guidesFile: null },
+  { level: 5, title: 'HSK 5', zh: '五级', subtitle: 'Reading news & expressing viewpoints', cefr: 'B2', wordCount: 1600, lessonCount: 80, idStart: 50001, idEnd: 51600, file: 'data/hsk-5.json', guidesFile: null },
+  { level: 6, title: 'HSK 6', zh: '六级', subtitle: 'Advanced comprehension & expression', cefr: 'C1', wordCount: 1800, lessonCount: 90, idStart: 60001, idEnd: 61800, file: 'data/hsk-6.json', guidesFile: null },
 ];
 
 export const ALL_HSK_TOTAL_WORDS = LEVELS.reduce((sum, l) => sum + l.wordCount, 0);

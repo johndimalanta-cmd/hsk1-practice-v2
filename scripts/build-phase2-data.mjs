@@ -1,3 +1,5 @@
+// SUPERSEDED Jan 2027: word data now follows the 2025 HSK exam syllabus.
+// Do not run — this generated the old GF0025-2021-based lists.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 

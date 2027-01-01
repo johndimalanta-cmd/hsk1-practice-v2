@@ -38,7 +38,7 @@ describe('Phase 3: CJK character extraction', () => {
       expect(wordChars(w, 'simp').length).toBeGreaterThan(0);
       expect(wordChars(w, 'trad').length).toBeGreaterThan(0);
     }
-    expect(n).toBe(5371);
+    expect(n).toBe(5400);
   });
 });
 
@@ -64,7 +64,7 @@ describe('Phase 3: writing deck selection', () => {
   const hsk1 = load(1);
   it('by level: all words of the level in order', () => {
     const deck = buildWritingDeck(hsk1);
-    expect(deck).toHaveLength(514);
+    expect(deck).toHaveLength(300);
     expect(deck[0].id).toBe(hsk1[0].id);
   });
   it('by lesson: only that lesson', () => {
@@ -76,8 +76,8 @@ describe('Phase 3: writing deck selection', () => {
     const target = hsk1.find((w) => w.hanzi === '你好')!;
     const deck = buildWritingDeck(hsk1, { wordId: target.id });
     expect(deck[0].id).toBe(target.id);
-    expect(deck).toHaveLength(514);
-    expect(new Set(deck.map((w) => w.id)).size).toBe(514);
+    expect(deck).toHaveLength(300);
+    expect(new Set(deck.map((w) => w.id)).size).toBe(300);
   });
   it('word outside requested lesson falls back to the whole level', () => {
     const target = hsk1.find((w) => w.lesson === 5)!;
@@ -135,9 +135,9 @@ describe('Phase 3: responsive CSS, lazy hanzi-writer, service worker', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
     expect(pkg.dependencies['hanzi-writer']).toBeTruthy();
   });
-  it('bumps the service worker cache to phase5', () => {
+  it('bumps the service worker cache to phase6', () => {
     const sw = fs.readFileSync(path.join(root, 'public/sw.js'), 'utf8');
-    expect(sw).toContain("const CACHE = 'hsk1-practice-v2-phase5';");
+    expect(sw).toContain("const CACHE = 'hsk1-practice-v2-phase6';");
   });
   it('adds Write entry points on Home, Practice, lesson rows, lesson actions and card backs', () => {
     expect(main.match(/practiceCard\('#\/write'/g)?.length).toBe(2);

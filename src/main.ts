@@ -463,7 +463,7 @@ function renderHome() {
       <summary><span class="hsk-info-q" aria-hidden="true">?</span><span>What is HSK 3.0?</span><span class="hsk-info-chev" aria-hidden="true">›</span></summary>
       <div class="hsk-info-body">
         <p><strong>What is HSK?</strong> HSK (汉语水平考试) is China's official standardized exam for Mandarin learners.</p>
-        <p><strong>Why HSK 3.0?</strong> The updated HSK 3.0 standard expands Level 1 well beyond the older 150-word list. Level 1 here follows the GF0025-2021 Level 1 list, plus a few everyday extras—and this app covers all 6 core levels (${ALL_HSK_TOTAL_WORDS.toLocaleString()} words across HSK 1–6) so you can grow step by step.</p>
+        <p><strong>Why HSK 3.0?</strong> This app follows the 2025 HSK exam syllabus (《HSK考试大纲》), the list the current exam tests: Level 1 has 300 words, well beyond the older 150-word list, and all 6 core levels together have ${ALL_HSK_TOTAL_WORDS.toLocaleString()} words across HSK 1–6 so you can grow step by step.</p>
       </div>
     </details>
     ${hskCertCard()}

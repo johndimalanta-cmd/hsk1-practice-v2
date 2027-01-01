@@ -83,11 +83,11 @@ await shot('home');
 await go('#/lessons');
 const expectedMeta = [
   { lvl: 1, words: '300 words', lessons: 20 },
-  { lvl: 2, words: '750 words', lessons: 38 },
-  { lvl: 3, words: '953 words', lessons: 48 },
-  { lvl: 4, words: '972 words', lessons: 49 },
-  { lvl: 5, words: '1059 words', lessons: 53 },
-  { lvl: 6, words: '1123 words', lessons: 57 },
+  { lvl: 2, words: '200 words', lessons: 10 },
+  { lvl: 3, words: '500 words', lessons: 25 },
+  { lvl: 4, words: '1000 words', lessons: 50 },
+  { lvl: 5, words: '1600 words', lessons: 80 },
+  { lvl: 6, words: '1800 words', lessons: 90 },
 ];
 for (const m of expectedMeta) {
   await page.click(`[data-level="${m.lvl}"]`);
